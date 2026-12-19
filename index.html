@@ -1,39 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="cyan">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Abinash Dash — Senior Discipline Engineer (Motor Control) at Valeo. Specializing in FOC, PMSM/BLDC, Infineon AURIX, 800V Traction Inverters, and Power Electronics." />
   <title>Abinash Dash | Senior Discipline Engineer — Motor Control</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="is-loading">
 
-  <!-- Scroll Progress Indicator -->
+  <!-- =================================================
+       EV / POWER ELECTRONICS / MOTOR CONTROL PRELOADER
+  ================================================== -->
+  <div id="ev-loader" class="ev-loader" aria-label="Initializing EV Motor Control Portfolio">
+    <div class="loader-grid-bg" aria-hidden="true"></div>
+    <div class="loader-shell">
+      <div class="loader-top-bar">
+        <span class="loader-chip mono"><span class="pulse-dot"></span> 800V TRACTION INVERTER // BOOT</span>
+        <button type="button" id="skip-loader" class="skip-btn mono">Skip Intro →</button>
+      </div>
+
+      <div class="loader-visual-row">
+        <!-- Animated 3-Phase PMSM & Inverter Graphic -->
+        <div class="rotor-stage">
+          <svg class="motor-svg" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+            <circle cx="90" cy="90" r="78" stroke="var(--accent)" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="6 6" class="stator-ring" />
+            <circle cx="90" cy="90" r="60" stroke="var(--accent-2)" stroke-opacity="0.45" stroke-width="2" />
+            <g class="rotor-spin">
+              <circle cx="90" cy="90" r="38" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="18 10" />
+              <line x1="90" y1="36" x2="90" y2="144" stroke="var(--accent)" stroke-width="2" stroke-opacity="0.7" />
+              <line x1="36" y1="90" x2="144" y2="90" stroke="var(--accent-2)" stroke-width="2" stroke-opacity="0.7" />
+              <circle cx="90" cy="52" r="5" fill="var(--accent)" />
+              <circle cx="90" cy="128" r="5" fill="var(--accent-2)" />
+            </g>
+            <circle cx="90" cy="90" r="10" fill="var(--bg-base)" stroke="var(--accent)" stroke-width="2.5" />
+          </svg>
+          <span class="rotor-label mono">PMSM FOC CORE</span>
+        </div>
+
+        <!-- Live Oscilloscope Sweep Canvas -->
+        <div class="scope-box">
+          <div class="scope-header mono">
+            <span>CH1: Ia</span>
+            <span>CH2: Ib</span>
+            <span>CH3: Ic (SVPWM)</span>
+            <span class="scope-freq">20 kHz</span>
+          </div>
+          <canvas id="loader-scope" width="380" height="120"></canvas>
+        </div>
+      </div>
+
+      <div class="loader-identity">
+        <p class="loader-name">ABINASH <span>DASH</span></p>
+        <p class="loader-sub mono" id="loader-status">INITIALIZING 800V DC-LINK BUS...</p>
+      </div>
+
+      <div class="loader-progress-wrap">
+        <div class="loader-progress-track">
+          <div class="loader-progress-fill" id="loader-bar"></div>
+        </div>
+        <span class="loader-percent mono" id="loader-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Blended Transparent Power Electronics / 3-Phase Waveform Background -->
+  <!-- Blended Transparent Ambient Color-Grade & 3-Phase Waveform Layer -->
+  <div class="ambient-glow" aria-hidden="true">
+    <span class="glow-orb orb-1"></span>
+    <span class="glow-orb orb-2"></span>
+    <span class="glow-orb orb-3"></span>
+  </div>
   <canvas id="ev-canvas" class="ev-bg-canvas" aria-hidden="true"></canvas>
 
-  <!-- Sticky Navigation Bar -->
+  <!-- =================================================
+       NAVIGATION BAR
+  ================================================== -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="#about" class="logo">
         <span class="logo-mark">AD</span>
         <span class="logo-text">Abinash<span>Dash</span></span>
       </a>
-
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
 
       <nav class="nav-links" id="nav-links">
         <a href="#about" class="nav-link active">About</a>
@@ -43,13 +99,30 @@
         <a href="#innovation" class="nav-link">Innovation</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </nav>
+
+      <div class="nav-right">
+        <!-- Interactive Color-Grade Switcher -->
+        <div class="theme-switcher" title="Switch Color Grade" role="group" aria-label="Color Grade Theme">
+          <button type="button" class="theme-dot active" data-set-theme="cyan" aria-label="EV Cyan Grade"></button>
+          <button type="button" class="theme-dot" data-set-theme="amber" aria-label="800V Amber Grade"></button>
+          <button type="button" class="theme-dot" data-set-theme="emerald" aria-label="Emerald Drive Grade"></button>
+        </div>
+
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero / About Section -->
+    <!-- =================================================
+         HERO / ABOUT SECTION
+    ================================================== -->
     <section id="about" class="hero">
-      <div class="hero-pcb-overlay" aria-hidden="true"></div>
+      <div class="hero-pcb-grid" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content">
@@ -58,11 +131,11 @@
               <span>Senior Discipline Engineer – Motor Control @ Valeo &bull; Bangalore</span>
             </div>
 
-            <h1>Abinash Dash</h1>
+            <h1>Abinash <span class="gradient-text">Dash</span></h1>
             <p class="hero-subtitle">Motor Control, EV Power Electronics &amp; Embedded Systems</p>
 
             <p class="hero-lead">
-              Motor control and systems engineer with <strong>4+ years of full-stack EV experience</strong>—from Field-Oriented Control (FOC) and SVPWM algorithm design in MATLAB/Simulink to interrupt-driven Embedded C on <strong>Infineon AURIX</strong>, <strong>800 V traction inverter</strong> protection, HIL/dyno calibration, and oscilloscope-level power electronics debug.
+              Motor control and systems engineer with <strong>4+ years of full-stack EV experience</strong>—bridging Field-Oriented Control (FOC) and SVPWM algorithm design in MATLAB/Simulink, interrupt-driven Embedded C on <strong>Infineon AURIX</strong>, <strong>800 V traction inverter</strong> protection, HIL/dyno calibration, and oscilloscope-level power electronics debug.
             </p>
 
             <div class="hero-actions">
@@ -72,16 +145,16 @@
               </a>
               <a href="https://www.linkedin.com/in/abinashdash18/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                <span>LinkedIn</span>
+                <span>LinkedIn Profile</span>
               </a>
-              <a href="#why-connect" class="btn btn-ghost">Why Connect? ↓</a>
+              <a href="#why-connect" class="btn btn-ghost">5 Reasons to Connect ↓</a>
             </div>
           </div>
 
-          <!-- Profile Portrait -->
+          <!-- Profile Portrait with Glow Frame -->
           <div class="hero-visual">
             <div class="portrait-frame">
-              <div class="portrait-accent" aria-hidden="true"></div>
+              <div class="portrait-glow" aria-hidden="true"></div>
               <img src="profile.jpg" alt="Abinash Dash — Senior Discipline Engineer, Motor Control" class="portrait-img" />
               <div class="portrait-badge">
                 <div class="badge-icon">
@@ -89,28 +162,28 @@
                 </div>
                 <div>
                   <span class="badge-title">FOC &amp; 800 V EV Drives</span>
-                  <span class="badge-sub">Valeo &bull; AURIX &bull; PMSM/BLDC</span>
+                  <span class="badge-sub mono">VALEO &bull; AURIX &bull; PMSM</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Engineering Metrics Bar -->
+        <!-- Telemetry Metrics Bar -->
         <div class="metrics-bar reveal">
-          <div class="metric-card">
+          <div class="metric-card spotlight-card">
             <span class="metric-value mono">4+ Yrs</span>
             <span class="metric-label">Automotive EV &amp; Motor Control</span>
           </div>
-          <div class="metric-card">
+          <div class="metric-card spotlight-card">
             <span class="metric-value mono">800 V</span>
             <span class="metric-label">Traction Inverter &amp; Protection Systems</span>
           </div>
-          <div class="metric-card">
+          <div class="metric-card spotlight-card">
             <span class="metric-value mono">+15%</span>
             <span class="metric-label">Linear Modulation Gain via SVPWM</span>
           </div>
-          <div class="metric-card">
+          <div class="metric-card spotlight-card">
             <span class="metric-value mono">3 + 1</span>
             <span class="metric-label">IEEE / Q2 Papers &amp; Invention Disclosure</span>
           </div>
@@ -118,41 +191,43 @@
       </div>
     </section>
 
-    <!-- 5 Strong Points: Why Connect With Me -->
-    <section id="why-connect" class="section why-section">
+    <!-- =================================================
+         5 STRONG POINTS: WHY CONNECT WITH ME
+    ================================================== -->
+    <section id="why-connect" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <p class="section-tag">Value Proposition</p>
-          <h2>5 Reasons to Connect With Me</h2>
+          <p class="section-tag mono">01 // VALUE PROPOSITION</p>
+          <h2>5 Reasons to <span class="gradient-text">Connect With Me</span></h2>
           <p class="section-desc">Bridging control theory, automotive embedded firmware, and power electronics hardware to deliver production-ready EV drive systems.</p>
         </div>
 
         <div class="pillars-grid">
-          <article class="pillar-card reveal">
+          <article class="pillar-card spotlight-card reveal">
             <span class="pillar-num mono">01</span>
             <h3>Full-Stack FOC &amp; Embedded Mastery</h3>
             <p>End-to-end execution from MATLAB/Simulink plant modeling and SVPWM zero-sequence injection to interrupt-driven Embedded C on Infineon AURIX microcontrollers.</p>
           </article>
 
-          <article class="pillar-card reveal">
+          <article class="pillar-card spotlight-card reveal">
             <span class="pillar-num mono">02</span>
             <h3>800 V Traction Inverter &amp; Safety</h3>
             <p>Proven ownership of stator/rotor thermal protection, torque derating, L2/L3 requirements, ISO 26262 functional safety, and ASPICE-compliant automotive deliveries.</p>
           </article>
 
-          <article class="pillar-card reveal">
+          <article class="pillar-card spotlight-card reveal">
             <span class="pillar-num mono">03</span>
             <h3>Power Electronics &amp; Hardware Debug</h3>
             <p>Hands-on circuit design across DC-DC topologies, MOSFET gate drivers, PCB layout reviews, EMC test readiness, and oscilloscope-level I2C/SPI signal integrity.</p>
           </article>
 
-          <article class="pillar-card reveal">
+          <article class="pillar-card spotlight-card reveal">
             <span class="pillar-num mono">04</span>
             <h3>HIL-to-Dyno Calibration Precision</h3>
             <p>Deep validation experience across dSPACE HIL, dyno, and ILB benches using ETAS INCA &amp; COMPAS—closing thermal estimation error to within 15% of telemetry.</p>
           </article>
 
-          <article class="pillar-card pillar-wide reveal">
+          <article class="pillar-card spotlight-card reveal">
             <span class="pillar-num mono">05</span>
             <h3>Published EV Innovator &amp; IP Creator</h3>
             <p>Author of 3 peer-reviewed IEEE/Q2 journal publications and an Invention Disclosure in low-speed regenerative braking—bringing research-grade rigor to production engineering.</p>
@@ -161,68 +236,105 @@
       </div>
     </section>
 
-    <!-- Work Experience Section -->
-    <section id="work-exp" class="section section-alt">
+    <!-- =================================================
+         WORK EXPERIENCE (INTERACTIVE CONSOLE + FULL VIEW)
+    ================================================== -->
+    <section id="work-exp" class="section section-tinted">
       <div class="container">
-        <div class="section-header reveal">
-          <p class="section-tag">Career Trajectory</p>
-          <h2>Work Experience</h2>
-          <p class="section-desc">Progressive technical ownership across Tier-1 automotive OEM suppliers and EV drivetrain innovators.</p>
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <p class="section-tag mono">02 // CAREER TRAJECTORY</p>
+            <h2>Work <span class="gradient-text">Experience</span></h2>
+            <p class="section-desc">Select an organization below to inspect responsibilities, awards, and technical stack.</p>
+          </div>
+          <button type="button" id="toggle-exp-mode" class="mode-toggle-btn mono">View All Timeline</button>
         </div>
 
-        <div class="timeline">
-          <!-- Valeo -->
-          <article class="timeline-item reveal">
-            <div class="timeline-marker current" aria-hidden="true"></div>
-            <div class="timeline-card current-card">
-              <div class="timeline-top">
+        <div class="exp-console reveal" id="exp-console">
+          <!-- Interactive Company Tabs -->
+          <div class="exp-tabs" role="tablist" aria-label="Work Experience Organizations">
+            <button type="button" class="exp-tab active" data-exp="valeo" role="tab" aria-selected="true">
+              <span class="exp-tab-top">
+                <strong>Valeo</strong>
+                <span class="live-tag mono">CURRENT</span>
+              </span>
+              <span class="exp-tab-role">Senior Discipline Engineer – Motor Control</span>
+              <span class="exp-tab-date mono">Oct 2026 – Present</span>
+            </button>
+
+            <button type="button" class="exp-tab" data-exp="ltts" role="tab" aria-selected="false">
+              <span class="exp-tab-top">
+                <strong>L&amp;T Technology Services</strong>
+              </span>
+              <span class="exp-tab-role">Motor Control Engineer</span>
+              <span class="exp-tab-date mono">Oct 2025 – Oct 2026</span>
+            </button>
+
+            <button type="button" class="exp-tab" data-exp="borgwarner" role="tab" aria-selected="false">
+              <span class="exp-tab-top">
+                <strong>BorgWarner</strong>
+              </span>
+              <span class="exp-tab-role">Systems Engineer</span>
+              <span class="exp-tab-date mono">Mar 2025 – Sep 2025</span>
+            </button>
+
+            <button type="button" class="exp-tab" data-exp="vitesco" role="tab" aria-selected="false">
+              <span class="exp-tab-top">
+                <strong>Vitesco Technologies</strong>
+                <span class="award-star mono">★ AWARDS</span>
+              </span>
+              <span class="exp-tab-role">Lead System Engineer</span>
+              <span class="exp-tab-date mono">Jul 2022 – Mar 2025</span>
+            </button>
+
+            <button type="button" class="exp-tab" data-exp="falco" role="tab" aria-selected="false">
+              <span class="exp-tab-top">
+                <strong>Falco eMotors</strong>
+              </span>
+              <span class="exp-tab-role">Hardware Intern</span>
+              <span class="exp-tab-date mono">Aug 2021 – May 2022</span>
+            </button>
+          </div>
+
+          <!-- Detail Panels -->
+          <div class="exp-panels">
+            <!-- Valeo -->
+            <article class="exp-panel active spotlight-card" data-panel="valeo">
+              <div class="panel-header">
                 <div>
                   <h3>Senior Discipline Engineer – Motor Control</h3>
-                  <p class="company-name">Valeo</p>
+                  <p class="company-accent">Valeo &bull; Automotive EV Powertrain</p>
                 </div>
-                <div class="timeline-badges">
-                  <span class="date-pill active-pill mono">Oct 2026 – Present</span>
-                  <span class="role-focus">Automotive EV Motor Control</span>
-                </div>
+                <span class="date-badge mono">Oct 2026 – Present</span>
               </div>
-
               <ul class="exp-list">
-                <li>Driving motor control discipline engineering for next-generation automotive electric propulsion and inverter platforms.</li>
-                <li>Architecting and optimizing high-efficiency PMSM/BLDC control algorithms, real-time embedded integration, and system-level validation against automotive safety and performance targets.</li>
+                <li>Leading motor control discipline engineering for next-generation automotive electric propulsion and high-voltage inverter platforms.</li>
+                <li>Architecting and optimizing high-efficiency PMSM/BLDC control algorithms, real-time embedded integration, and system-level validation against stringent automotive safety and performance targets.</li>
               </ul>
-
               <div class="tech-row">
-                <span>Motor Control</span>
+                <span>Motor Control Architecture</span>
                 <span>EV Powertrain</span>
                 <span>FOC / SVPWM</span>
                 <span>Automotive Systems</span>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- L&T Technology Services -->
-          <article class="timeline-item reveal">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-top">
+            <!-- L&T Technology Services -->
+            <article class="exp-panel spotlight-card" data-panel="ltts">
+              <div class="panel-header">
                 <div>
                   <h3>Motor Control Engineer</h3>
-                  <p class="company-name">L&amp;T Technology Services</p>
+                  <p class="company-accent">L&amp;T Technology Services &bull; Embedded FOC &amp; Hardware</p>
                 </div>
-                <div class="timeline-badges">
-                  <span class="date-pill mono">Oct 2025 – Oct 2026</span>
-                  <span class="role-focus">Embedded FOC &amp; Hardware</span>
-                </div>
+                <span class="date-badge mono">Oct 2025 – Oct 2026</span>
               </div>
-
               <ul class="exp-list">
                 <li>Built the complete <strong>Field-Oriented Control (FOC)</strong> chain in MATLAB/Simulink (Clarke/Park transforms, d-q current regulation, inverse Park, SVPWM) and deployed it in interrupt-driven <strong>Embedded C</strong> on an <strong>Infineon AURIX</strong> microcontroller.</li>
                 <li>Implemented <strong>Space Vector PWM</strong> with min-max zero-sequence injection, extending linear modulation range by <strong>~15%</strong> over sinusoidal PWM, alongside voltage-based dead-time compensation and PWM-ADC synchronization.</li>
-                <li>Tuned d- and q-axis current PI regulators to the machine's electrical time constant and verified rotor electrical angle tracking across the full speed range.</li>
+                <li>Tuned d- and q-axis current PI regulators to the machine's electrical time constant and verified rotor electrical angle tracking across the full speed envelope.</li>
                 <li>Owned circuit design for a next-generation Fire Alarm Control Panel (FACP) communicator board: buck-boost power stage, op-amp active filtering, MOSFET gate driver circuitry, board bring-up, and <strong>EMC test qualification</strong>.</li>
                 <li>Conducted schematic, PCB layout, and netlist reviews prior to fabrication, and validated <strong>I2C/SPI signal integrity</strong> (rise/fall time, setup/hold timing) via oscilloscope measurements.</li>
               </ul>
-
               <div class="tech-row">
                 <span>Infineon AURIX</span>
                 <span>Embedded C</span>
@@ -231,30 +343,22 @@
                 <span>MOSFET Gate Drivers</span>
                 <span>I2C / SPI</span>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- BorgWarner -->
-          <article class="timeline-item reveal">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-top">
+            <!-- BorgWarner -->
+            <article class="exp-panel spotlight-card" data-panel="borgwarner">
+              <div class="panel-header">
                 <div>
                   <h3>Systems Engineer</h3>
-                  <p class="company-name">BorgWarner</p>
+                  <p class="company-accent">BorgWarner &bull; DC-DC Converters &amp; HIL Validation</p>
                 </div>
-                <div class="timeline-badges">
-                  <span class="date-pill mono">Mar 2025 – Sep 2025</span>
-                  <span class="role-focus">DC-DC Converters &amp; HIL</span>
-                </div>
+                <span class="date-badge mono">Mar 2025 – Sep 2025</span>
               </div>
-
               <ul class="exp-list">
                 <li>Designed <strong>DC-DC converters</strong> across Buck, Boost, Buck-Boost, Flyback, and Push-Pull topologies, sizing power stage components and developing closed-loop voltage/current compensators for stability and efficiency.</li>
                 <li>Validated Field-Oriented Control algorithms in MATLAB/Simulink and on <strong>HIL</strong>, correlating simulation outputs against HIL behavior for torque accuracy and drive efficiency.</li>
-                <li>Led system testing for thermal protection features (switching device, AC/DC busbar, DC link temperature) across motor-sim, dyno, and ILB platforms, driving root cause analysis for bench failures.</li>
+                <li>Led system testing for thermal protection features (switching device, AC/DC busbar, DC link temperature) across motor-sim, dyno, and ILB platforms, driving root cause analysis for hardware/software bench failures.</li>
               </ul>
-
               <div class="tech-row">
                 <span>DC-DC Topologies</span>
                 <span>Closed-Loop Control</span>
@@ -262,28 +366,21 @@
                 <span>Thermal Protection</span>
                 <span>Dyno &amp; ILB</span>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Vitesco Technologies -->
-          <article class="timeline-item reveal">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-top">
+            <!-- Vitesco Technologies -->
+            <article class="exp-panel spotlight-card" data-panel="vitesco">
+              <div class="panel-header">
                 <div>
                   <h3>Lead System Engineer</h3>
-                  <p class="company-name">Vitesco Technologies</p>
+                  <p class="company-accent">Vitesco Technologies &bull; 800 V Traction Inverter</p>
                 </div>
-                <div class="timeline-badges">
-                  <span class="date-pill mono">Jul 2022 – Mar 2025</span>
-                  <span class="role-focus">800 V Traction Inverter</span>
-                </div>
+                <span class="date-badge mono">Jul 2022 – Mar 2025</span>
               </div>
 
-              <!-- Awards Banner -->
               <div class="award-banner">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-                <span><strong>Awards:</strong> Spot Award &amp; Limelight Award — 800 V Traction Inverter Base &amp; Customer Projects</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                <span><strong>Honors &amp; Awards:</strong> Spot Award &amp; Limelight Award — 800 V Traction Inverter Base &amp; Customer Projects</span>
               </div>
 
               <ul class="exp-list">
@@ -292,7 +389,6 @@
                 <li>Built PMSM plant models and FOC/SVPWM simulations in MATLAB/Simulink, and validated software diagnostics for over-temperature, over-speed, and sensor out-of-range monitors.</li>
                 <li>Calibrated thermal parameters in <strong>COMPAS</strong> across speed-torque and coolant profiles, closing software-estimated vs. telemetry-measured rotor temperature deviation to <strong>within 15%</strong>.</li>
               </ul>
-
               <div class="tech-row">
                 <span>800 V Inverter</span>
                 <span>ASPICE</span>
@@ -301,121 +397,120 @@
                 <span>DOORS / Polarion</span>
                 <span>dSPACE HIL</span>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Falco eMotors -->
-          <article class="timeline-item reveal">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-top">
+            <!-- Falco eMotors -->
+            <article class="exp-panel spotlight-card" data-panel="falco">
+              <div class="panel-header">
                 <div>
                   <h3>Hardware Intern</h3>
-                  <p class="company-name">Falco eMotors</p>
+                  <p class="company-accent">Falco eMotors &bull; BLDC Motor Drives &amp; PCB Engineering</p>
                 </div>
-                <div class="timeline-badges">
-                  <span class="date-pill mono">Aug 2021 – May 2022</span>
-                  <span class="role-focus">BLDC Drives &amp; PCB</span>
-                </div>
+                <span class="date-badge mono">Aug 2021 – May 2022</span>
               </div>
-
               <ul class="exp-list">
                 <li>Designed and verified a <strong>BLDC motor drive</strong> using trapezoidal commutation in MATLAB/Simulink, alongside bench testing, firmware coding, and motor tuning across BLDC and PMSM configurations.</li>
                 <li>Produced schematic designs in <strong>KiCad and OrCAD</strong> and performed PCB-level debugging and root cause troubleshooting.</li>
                 <li>Authored Hall sensor switching logic test procedures and test cases, <strong>reducing test time by 30%</strong> with higher repeatability.</li>
               </ul>
-
               <div class="tech-row">
                 <span>BLDC Drives</span>
                 <span>Trapezoidal Commutation</span>
                 <span>KiCad &amp; OrCAD</span>
                 <span>PCB Debug</span>
               </div>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Education Section -->
+    <!-- =================================================
+         EDUCATION & CERTIFICATIONS
+    ================================================== -->
     <section id="education" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <p class="section-tag">Academic Foundation</p>
-          <h2>Education &amp; Certifications</h2>
+          <p class="section-tag mono">03 // ACADEMIC FOUNDATION</p>
+          <h2>Education &amp; <span class="gradient-text">Certifications</span></h2>
         </div>
 
         <div class="cards-grid two-col">
-          <article class="edu-card reveal">
-            <div class="edu-header">
+          <article class="glass-card spotlight-card reveal">
+            <div class="card-top">
               <span class="badge">Postgraduate</span>
               <span class="cgpa-pill mono">8.5 CGPA</span>
             </div>
             <h3>M.Tech, Power Electronics &amp; Drives</h3>
-            <h4>Manipal Institute of Technology, Manipal</h4>
+            <h4 class="card-sub">Manipal Institute of Technology, Manipal</h4>
             <p>Specialized in electric motor drives, power converter topologies, and advanced digital control algorithms for electric vehicle propulsion.</p>
           </article>
 
-          <article class="edu-card reveal">
-            <div class="edu-header">
+          <article class="glass-card spotlight-card reveal">
+            <div class="card-top">
               <span class="badge">Undergraduate</span>
               <span class="cgpa-pill mono">8.12 CGPA</span>
             </div>
             <h3>B.Tech, Electrical Engineering</h3>
-            <h4>College of Engineering &amp; Technology, Bhubaneswar</h4>
+            <h4 class="card-sub">College of Engineering &amp; Technology, Bhubaneswar</h4>
             <p>Core academic foundation in electrical machines, power systems, analog/digital electronics, and control systems engineering.</p>
           </article>
         </div>
 
         <div class="cert-panel reveal">
-          <div class="cert-panel-header">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-            <span>Professional Certifications</span>
+          <div class="cert-panel-header mono">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <span>VERIFIED CERTIFICATIONS</span>
           </div>
           <div class="cert-grid">
-            <div class="cert-item">
+            <div class="cert-item spotlight-card">
               <strong>System Engineering (Basics)</strong>
-              <span>MathWorks</span>
+              <span class="mono">MathWorks</span>
             </div>
-            <div class="cert-item">
+            <div class="cert-item spotlight-card">
               <strong>Mastering EV Cooling: Advanced Thermal Management</strong>
-              <span>Coursera</span>
+              <span class="mono">Coursera</span>
             </div>
-            <div class="cert-item">
+            <div class="cert-item spotlight-card">
               <strong>Safety First: EV Maintenance</strong>
-              <span>Coursera</span>
+              <span class="mono">Coursera</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Skills Section -->
-    <section id="skills" class="section section-alt">
+    <!-- =================================================
+         INTERACTIVE SKILLS MATRIX
+    ================================================== -->
+    <section id="skills" class="section section-tinted">
       <div class="container">
         <div class="section-header reveal">
-          <p class="section-tag">Interactive Technical Matrix</p>
-          <h2>Skills &amp; Competencies</h2>
-          <p class="section-desc">Filter by domain to explore my hands-on stack across motor control, embedded firmware, power electronics, and automotive validation.</p>
+          <p class="section-tag mono">04 // INTERACTIVE TECHNICAL MATRIX</p>
+          <h2>Skills &amp; <span class="gradient-text">Competencies</span></h2>
+          <p class="section-desc">Filter across core engineering domains to inspect tools, hardware platforms, and automotive compliance standards.</p>
         </div>
 
-        <!-- Filter Buttons -->
         <div class="filter-bar reveal" role="tablist" aria-label="Skill categories">
-          <button class="filter-btn active" data-filter="all">All Domains</button>
-          <button class="filter-btn" data-filter="motor">Motor Control</button>
-          <button class="filter-btn" data-filter="embedded">Embedded &amp; HIL</button>
-          <button class="filter-btn" data-filter="power">Power Electronics</button>
-          <button class="filter-btn" data-filter="systems">Systems &amp; Safety</button>
+          <button type="button" class="filter-btn active" data-skill-filter="all">All Domains</button>
+          <button type="button" class="filter-btn" data-skill-filter="motor">Motor Control</button>
+          <button type="button" class="filter-btn" data-skill-filter="embedded">Embedded &amp; HIL</button>
+          <button type="button" class="filter-btn" data-skill-filter="power">Power Electronics</button>
+          <button type="button" class="filter-btn" data-skill-filter="systems">Systems &amp; Safety</button>
         </div>
 
         <div class="cards-grid two-col" id="skills-grid">
-          <div class="skill-card reveal" data-category="motor">
+          <div class="glass-card spotlight-card reveal" data-skill-cat="motor">
             <div class="skill-card-head">
               <div class="icon-box">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               </div>
-              <h3>Motor Control &amp; Control Design</h3>
+              <div>
+                <h3>Motor Control &amp; Control Design</h3>
+                <span class="skill-level mono">CORE SPECIALTY</span>
+              </div>
             </div>
+            <div class="meter-track"><div class="meter-fill" style="--level: 96%;"></div></div>
             <div class="skill-tags">
               <span>Field-Oriented Control (FOC)</span>
               <span>Trapezoidal Commutation</span>
@@ -428,13 +523,17 @@
             </div>
           </div>
 
-          <div class="skill-card reveal" data-category="embedded">
+          <div class="glass-card spotlight-card reveal" data-skill-cat="embedded">
             <div class="skill-card-head">
               <div class="icon-box">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
               </div>
-              <h3>Embedded, Simulation &amp; HIL</h3>
+              <div>
+                <h3>Embedded, Simulation &amp; HIL</h3>
+                <span class="skill-level mono">MCU &amp; MODEL-BASED</span>
+              </div>
             </div>
+            <div class="meter-track"><div class="meter-fill" style="--level: 92%;"></div></div>
             <div class="skill-tags">
               <span>Embedded C</span>
               <span>Infineon AURIX</span>
@@ -447,13 +546,17 @@
             </div>
           </div>
 
-          <div class="skill-card reveal" data-category="power">
+          <div class="glass-card spotlight-card reveal" data-skill-cat="power">
             <div class="skill-card-head">
               <div class="icon-box">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
               </div>
-              <h3>Power Electronics &amp; Hardware</h3>
+              <div>
+                <h3>Power Electronics &amp; Hardware</h3>
+                <span class="skill-level mono">SCHEMATIC TO BENCH</span>
+              </div>
             </div>
+            <div class="meter-track"><div class="meter-fill" style="--level: 90%;"></div></div>
             <div class="skill-tags">
               <span>DC-DC (Buck, Boost, Buck-Boost, Flyback, Push-Pull)</span>
               <span>DC-AC Inverters</span>
@@ -466,13 +569,17 @@
             </div>
           </div>
 
-          <div class="skill-card reveal" data-category="systems">
+          <div class="glass-card spotlight-card reveal" data-skill-cat="systems">
             <div class="skill-card-head">
               <div class="icon-box">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
-              <h3>Systems, Calibration &amp; Standards</h3>
+              <div>
+                <h3>Systems, Calibration &amp; Standards</h3>
+                <span class="skill-level mono">AUTOMOTIVE COMPLIANCE</span>
+              </div>
             </div>
+            <div class="meter-track"><div class="meter-fill" style="--level: 94%;"></div></div>
             <div class="skill-tags">
               <span>ISO 26262 Functional Safety</span>
               <span>ASPICE</span>
@@ -488,17 +595,26 @@
       </div>
     </section>
 
-    <!-- Innovation & Publications Section -->
+    <!-- =================================================
+         INNOVATION & PUBLICATIONS
+    ================================================== -->
     <section id="innovation" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <p class="section-tag">Research, IP &amp; Publications</p>
-          <h2>Innovation</h2>
-          <p class="section-desc">Peer-reviewed publications and intellectual property advancing electric vehicle drives and regenerative braking.</p>
+          <p class="section-tag mono">05 // RESEARCH, IP &amp; PUBLICATIONS</p>
+          <h2>Innovation &amp; <span class="gradient-text">Publications</span></h2>
+          <p class="section-desc">Peer-reviewed IEEE/journal papers and original intellectual property advancing EV propulsion and regenerative braking.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Innovation categories">
+          <button type="button" class="filter-btn active" data-pub-filter="all">All (4)</button>
+          <button type="button" class="filter-btn" data-pub-filter="ip">Invention Disclosure</button>
+          <button type="button" class="filter-btn" data-pub-filter="journal">Q2 Journal</button>
+          <button type="button" class="filter-btn" data-pub-filter="ieee">IEEE Conferences</button>
         </div>
 
         <div class="cards-grid two-col">
-          <article class="innovation-card featured reveal">
+          <article class="glass-card innovation-card featured spotlight-card reveal" data-pub-cat="ip">
             <div class="card-top">
               <span class="badge badge-solid">Invention Disclosure</span>
               <span class="card-meta mono">Intellectual Property</span>
@@ -509,11 +625,11 @@
             </p>
             <div class="impact-line">
               <span><strong>Domain:</strong> EV Propulsion &amp; Energy Recovery</span>
-              <span class="ip-tag mono">IP Filed</span>
+              <span class="ip-tag mono">IP FILED</span>
             </div>
           </article>
 
-          <article class="innovation-card reveal">
+          <article class="glass-card innovation-card spotlight-card reveal" data-pub-cat="journal">
             <div class="card-top">
               <span class="badge">Q2 Journal</span>
               <span class="card-meta mono">Cogent Engineering &bull; 2023</span>
@@ -523,12 +639,12 @@
               Modified shoot-through hysteresis current control for bidirectional Quasi-Z-Source Inverters targeting low-power EV applications, achieving 84.82% drivetrain efficiency.
             </p>
             <div class="impact-line">
-              <span><strong>DOI:</strong> 10.1080/23311916.2023.2283279</span>
+              <span class="mono">DOI: 10.1080/23311916.2023.2283279</span>
               <a href="https://www.tandfonline.com/doi/full/10.1080/23311916.2023.2283279" target="_blank" rel="noopener noreferrer" class="pub-link">Read Paper ↗</a>
             </div>
           </article>
 
-          <article class="innovation-card reveal">
+          <article class="glass-card innovation-card spotlight-card reveal" data-pub-cat="ieee">
             <div class="card-top">
               <span class="badge">IEEE Conference</span>
               <span class="card-meta mono">IEEE NEleX &bull; 2023</span>
@@ -538,12 +654,12 @@
               Modelling and simulation of a hysteresis current controller-based BLDC drive for E-bikes adaptable across multiple riding modes.
             </p>
             <div class="impact-line">
-              <span><strong>DOI:</strong> 10.1109/NEleX59773.2023.10421108</span>
+              <span class="mono">DOI: 10.1109/NEleX59773.2023.10421108</span>
               <a href="https://doi.org/10.1109/NEleX59773.2023.10421108" target="_blank" rel="noopener noreferrer" class="pub-link">Read Paper ↗</a>
             </div>
           </article>
 
-          <article class="innovation-card reveal">
+          <article class="glass-card innovation-card spotlight-card reveal" data-pub-cat="ieee">
             <div class="card-top">
               <span class="badge">IEEE Conference</span>
               <span class="card-meta mono">IEEE PECCON &bull; 2022</span>
@@ -553,7 +669,7 @@
               Developed a hybrid energy storage control algorithm integrating battery and supercapacitor banks for E-bike motoring and regenerative braking.
             </p>
             <div class="impact-line">
-              <span><strong>DOI:</strong> 10.1109/PECCON55017.2022.9851060</span>
+              <span class="mono">DOI: 10.1109/PECCON55017.2022.9851060</span>
               <a href="https://doi.org/10.1109/PECCON55017.2022.9851060" target="_blank" rel="noopener noreferrer" class="pub-link">Read Paper ↗</a>
             </div>
           </article>
@@ -561,17 +677,19 @@
       </div>
     </section>
 
-    <!-- Contact Section (Phone Removed) -->
-    <section id="contact" class="section section-dark">
+    <!-- =================================================
+         CONTACT SECTION (PHONE REMOVED)
+    ================================================== -->
+    <section id="contact" class="section section-contact">
       <div class="container">
-        <div class="contact-box reveal">
+        <div class="contact-card spotlight-card reveal">
           <div class="contact-info">
-            <p class="section-tag light">Connect</p>
-            <h2>Let’s Discuss Engineering</h2>
+            <p class="section-tag mono">06 // CONNECT</p>
+            <h2>Let’s Engineer the <span class="gradient-text">Next EV Drive</span></h2>
             <p class="contact-lead">
-              Open to technical discussions on automotive motor control, 800 V inverter architecture, power electronics design, and EV propulsion research.
+              Open to technical collaborations, speaking, and discussions on automotive motor control, 800 V inverter architecture, power electronics, and EV propulsion R&amp;D.
             </p>
-            <div class="contact-location">
+            <div class="contact-location mono">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               <span>Bangalore, Karnataka, India</span>
             </div>
@@ -580,15 +698,15 @@
           <div class="contact-links">
             <div class="contact-item">
               <a href="mailto:abinash.dash.job@gmail.com" class="contact-item-main">
-                <span class="contact-label">Email</span>
+                <span class="contact-label mono">DIRECT EMAIL</span>
                 <span class="contact-value">abinash.dash.job@gmail.com</span>
               </a>
-              <button type="button" class="copy-btn" id="copy-email" title="Copy email address">Copy</button>
+              <button type="button" class="copy-btn mono" id="copy-email">Copy</button>
             </div>
 
             <a href="https://www.linkedin.com/in/abinashdash18/" target="_blank" rel="noopener noreferrer" class="contact-item">
               <div class="contact-item-main">
-                <span class="contact-label">LinkedIn</span>
+                <span class="contact-label mono">LINKEDIN</span>
                 <span class="contact-value">linkedin.com/in/abinashdash18</span>
               </div>
               <span class="contact-arrow">↗</span>
@@ -603,23 +721,132 @@
     <div class="container footer-inner">
       <p>&copy; 2026 Abinash Dash &bull; Senior Discipline Engineer – Motor Control</p>
       <div class="footer-actions">
-        <button type="button" id="toggle-bg" class="bg-toggle-btn mono">Waveform BG: ON</button>
-        <a href="#about" class="back-to-top">Back to top ↑</a>
+        <button type="button" id="replay-loader" class="footer-btn mono">Replay Boot</button>
+        <button type="button" id="toggle-bg" class="footer-btn mono">Waveform: ON</button>
+        <a href="#about" class="back-to-top">Top ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- Interactive Scripts: 3-Phase FOC Canvas, Scroll Progress, Skill Filter, Scroll-Spy -->
+  <!-- Toast Notification -->
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <!-- =================================================
+       INTERACTIVE ENGINE SCRIPT
+  ================================================== -->
   <script>
-    // 1. Scroll Progress Bar
+    /* 1. EV / Power Electronics Boot Preloader */
+    const loader = document.getElementById('ev-loader');
+    const loaderBar = document.getElementById('loader-bar');
+    const loaderPercent = document.getElementById('loader-percent');
+    const loaderStatus = document.getElementById('loader-status');
+    const skipBtn = document.getElementById('skip-loader');
+    const replayBtn = document.getElementById('replay-loader');
+    const scopeCanvas = document.getElementById('loader-scope');
+    const sCtx = scopeCanvas.getContext('2d');
+
+    const bootStages = [
+      'INITIALIZING 800V DC-LINK BUS...',
+      'LOCKING INFINEON AURIX PWM-ADC SYNC...',
+      'CALIBRATING CLARKE-PARK FOC LOOP...',
+      'SYSTEM READY — LAUNCHING PORTFOLIO'
+    ];
+
+    let loaderRaf = null;
+    let loaderActive = false;
+
+    function finishLoader() {
+      loaderActive = false;
+      cancelAnimationFrame(loaderRaf);
+      loader.classList.add('hidden');
+      document.body.classList.remove('is-loading');
+    }
+
+    function runLoader() {
+      loaderActive = true;
+      loader.classList.remove('hidden');
+      document.body.classList.add('is-loading');
+      const startTime = performance.now();
+      const duration = 2400; // 2.4s smooth boot
+      let t = 0;
+
+      function frame(now) {
+        if (!loaderActive) return;
+        const progress = Math.min((now - startTime) / duration, 1);
+        const pct = Math.round(progress * 100);
+        loaderBar.style.width = pct + '%';
+        loaderPercent.textContent = pct + '%';
+
+        const stageIdx = Math.min(Math.floor(progress * bootStages.length), bootStages.length - 1);
+        loaderStatus.textContent = bootStages[stageIdx];
+
+        // Draw live 3-phase oscilloscope inside loader
+        const w = scopeCanvas.width;
+        const h = scopeCanvas.height;
+        sCtx.clearRect(0, 0, w, h);
+
+        // Grid lines
+        sCtx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+        sCtx.lineWidth = 1;
+        for (let gx = 0; gx < w; gx += 38) {
+          sCtx.beginPath(); sCtx.moveTo(gx, 0); sCtx.lineTo(gx, h); sCtx.stroke();
+        }
+        sCtx.beginPath(); sCtx.moveTo(0, h / 2); sCtx.lineTo(w, h / 2); sCtx.stroke();
+
+        const waves = [
+          { off: 0, color: '#22d3ee' },
+          { off: (2 * Math.PI) / 3, color: '#3b82f6' },
+          { off: (4 * Math.PI) / 3, color: '#10b981' }
+        ];
+        waves.forEach(wv => {
+          sCtx.beginPath();
+          for (let x = 0; x <= w; x += 3) {
+            const rad = (x / w) * Math.PI * 4 + t + wv.off;
+            const y = h / 2 + (Math.sin(rad) + 0.14 * Math.sin(rad * 3)) * (h * 0.34);
+            if (x === 0) sCtx.moveTo(x, y);
+            else sCtx.lineTo(x, y);
+          }
+          sCtx.strokeStyle = wv.color;
+          sCtx.lineWidth = 2;
+          sCtx.stroke();
+        });
+
+        t += 0.1;
+
+        if (progress < 1) {
+          loaderRaf = requestAnimationFrame(frame);
+        } else {
+          setTimeout(finishLoader, 280);
+        }
+      }
+      loaderRaf = requestAnimationFrame(frame);
+    }
+
+    skipBtn.addEventListener('click', finishLoader);
+    replayBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      runLoader();
+    });
+    runLoader();
+
+    /* 2. Color-Grade Theme Switcher */
+    const themeBtns = document.querySelectorAll('[data-set-theme]');
+    themeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const theme = btn.dataset.setTheme;
+        document.documentElement.setAttribute('data-theme', theme);
+        themeBtns.forEach(b => b.classList.toggle('active', b === btn));
+        showToast('Color Grade: ' + theme.toUpperCase());
+      });
+    });
+
+    /* 3. Scroll Progress & Nav Scroll-Spy */
     const progressBar = document.getElementById('scroll-progress');
     window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      progressBar.style.width = docHeight > 0 ? `${(scrollTop / docHeight) * 100}%` : '0%';
+      progressBar.style.width = docHeight > 0 ? `${(window.scrollY / docHeight) * 100}%` : '0%';
     }, { passive: true });
 
-    // 2. Mobile Menu Toggle
     const navToggle = document.getElementById('nav-toggle');
     const navLinks = document.getElementById('nav-links');
     navToggle.addEventListener('click', () => {
@@ -631,11 +858,9 @@
       link.addEventListener('click', () => {
         navLinks.classList.remove('open');
         navToggle.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
       });
     });
 
-    // 3. Active Nav Scroll-Spy
     const sections = document.querySelectorAll('section[id]');
     const navItems = document.querySelectorAll('.nav-link');
     const spyObserver = new IntersectionObserver((entries) => {
@@ -649,8 +874,65 @@
     }, { rootMargin: '-38% 0px -55% 0px' });
     sections.forEach(sec => spyObserver.observe(sec));
 
-    // 4. Scroll Reveal Animation
-    const revealEls = document.querySelectorAll('.reveal');
+    /* 4. Interactive Work Experience Tabs & Full-View Toggle */
+    const expTabs = document.querySelectorAll('.exp-tab');
+    const expPanels = document.querySelectorAll('.exp-panel');
+    const expConsole = document.getElementById('exp-console');
+    const toggleExpBtn = document.getElementById('toggle-exp-mode');
+
+    expTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        expConsole.classList.remove('show-all');
+        toggleExpBtn.textContent = 'View All Timeline';
+        const target = tab.dataset.exp;
+        expTabs.forEach(t => {
+          t.classList.toggle('active', t === tab);
+          t.setAttribute('aria-selected', t === tab);
+        });
+        expPanels.forEach(p => {
+          p.classList.toggle('active', p.dataset.panel === target);
+        });
+      });
+    });
+
+    toggleExpBtn.addEventListener('click', () => {
+      const showingAll = expConsole.classList.toggle('show-all');
+      toggleExpBtn.textContent = showingAll ? 'Tabbed Console View' : 'View All Timeline';
+    });
+
+    /* 5. Skills & Publications Filters */
+    document.querySelectorAll('[data-skill-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-skill-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const val = btn.dataset.skillFilter;
+        document.querySelectorAll('[data-skill-cat]').forEach(card => {
+          card.style.display = (val === 'all' || card.dataset.skillCat === val) ? 'block' : 'none';
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-pub-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-pub-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const val = btn.dataset.pubFilter;
+        document.querySelectorAll('[data-pub-cat]').forEach(card => {
+          card.style.display = (val === 'all' || card.dataset.pubCat === val) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    /* 6. Mouse Spotlight Glow on Cards */
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    /* 7. Scroll Reveal */
     const revealObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -658,88 +940,80 @@
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1 });
-    revealEls.forEach(el => revealObserver.observe(el));
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    // 5. Interactive Skills Filter
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const skillCards = document.querySelectorAll('.skill-card');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        skillCards.forEach(card => {
-          const match = filter === 'all' || card.dataset.category === filter;
-          card.style.display = match ? 'block' : 'none';
-        });
-      });
-    });
-
-    // 6. One-Click Copy Email
-    const copyBtn = document.getElementById('copy-email');
-    copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText('abinash.dash.job@gmail.com').then(() => {
-        copyBtn.textContent = 'Copied!';
-        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
-      });
-    });
-
-    // 7. Blended Transparent 3-Phase FOC Waveform & PCB Node Canvas
-    const canvas = document.getElementById('ev-canvas');
-    const ctx = canvas.getContext('2d');
-    const toggleBgBtn = document.getElementById('toggle-bg');
-    let bgEnabled = true;
-    let phase = 0;
-    let mouseY = 0.5;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+    /* 8. Copy Email + Toast */
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
     }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('mousemove', (e) => {
-      mouseY = e.clientY / window.innerHeight;
-    }, { passive: true });
+
+    document.getElementById('copy-email').addEventListener('click', () => {
+      navigator.clipboard.writeText('abinash.dash.job@gmail.com').then(() => {
+        showToast('Email copied to clipboard');
+      });
+    });
+
+    /* 9. Blended Transparent 3-Phase SVPWM Background Canvas */
+    const bgCanvas = document.getElementById('ev-canvas');
+    const bCtx = bgCanvas.getContext('2d');
+    const toggleBgBtn = document.getElementById('toggle-bg');
+    let bgOn = true;
+    let phase = 0;
+    let mouseRatio = 0.5;
+
+    function resizeBg() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+    }
+    resizeBg();
+    window.addEventListener('resize', resizeBg);
+    window.addEventListener('mousemove', e => { mouseRatio = e.clientY / window.innerHeight; }, { passive: true });
 
     toggleBgBtn.addEventListener('click', () => {
-      bgEnabled = !bgEnabled;
-      canvas.style.opacity = bgEnabled ? '1' : '0';
-      toggleBgBtn.textContent = bgEnabled ? 'Waveform BG: ON' : 'Waveform BG: OFF';
+      bgOn = !bgOn;
+      bgCanvas.style.opacity = bgOn ? '1' : '0';
+      toggleBgBtn.textContent = bgOn ? 'Waveform: ON' : 'Waveform: OFF';
     });
 
-    function drawWave(offsetAngle, color, ampScale) {
-      const w = canvas.width;
-      const h = canvas.height;
-      const baseY = h * (0.45 + (mouseY - 0.5) * 0.08);
-      const amp = Math.min(h * 0.14, 95) * ampScale;
-
-      ctx.beginPath();
-      for (let x = 0; x <= w; x += 8) {
-        const rad = (x / w) * Math.PI * 3.5 + phase + offsetAngle;
-        // Fundamental + subtle 3rd harmonic (SVPWM zero-sequence visual)
-        const y = baseY + Math.sin(rad) * amp + Math.sin(rad * 3) * (amp * 0.12);
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+    function getThemeColors() {
+      const t = document.documentElement.getAttribute('data-theme');
+      if (t === 'amber') return ['rgba(245,158,11,0.14)', 'rgba(249,115,22,0.11)', 'rgba(251,191,36,0.09)'];
+      if (t === 'emerald') return ['rgba(16,185,129,0.14)', 'rgba(20,184,166,0.11)', 'rgba(52,211,153,0.09)'];
+      return ['rgba(34,211,238,0.14)', 'rgba(59,130,246,0.12)', 'rgba(16,185,129,0.09)'];
     }
 
-    function animate() {
-      if (bgEnabled) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        // 3-Phase balanced waveforms (0°, 120°, 240°)
-        drawWave(0, 'rgba(29, 78, 216, 0.09)', 1);
-        drawWave((2 * Math.PI) / 3, 'rgba(14, 165, 233, 0.08)', 0.92);
-        drawWave((4 * Math.PI) / 3, 'rgba(16, 185, 129, 0.07)', 0.86);
-        phase += 0.012;
+    function animateBg() {
+      if (bgOn) {
+        const w = bgCanvas.width;
+        const h = bgCanvas.height;
+        bCtx.clearRect(0, 0, w, h);
+        const colors = getThemeColors();
+        const baseY = h * (0.5 + (mouseRatio - 0.5) * 0.09);
+        const amp = Math.min(h * 0.14, 100);
+
+        [0, (2 * Math.PI) / 3, (4 * Math.PI) / 3].forEach((offset, idx) => {
+          bCtx.beginPath();
+          for (let x = 0; x <= w; x += 8) {
+            const rad = (x / w) * Math.PI * 3.4 + phase + offset;
+            const y = baseY + Math.sin(rad) * amp + Math.sin(rad * 3) * (amp * 0.12);
+            if (x === 0) bCtx.moveTo(x, y);
+            else bCtx.lineTo(x, y);
+          }
+          bCtx.strokeStyle = colors[idx];
+          bCtx.lineWidth = 1.6;
+          bCtx.stroke();
+        });
+        phase += 0.011;
       }
-      requestAnimationFrame(animate);
+      requestAnimationFrame(animateBg);
     }
-    animate();
+    animateBg();
   </script>
 </body>
 </html>
