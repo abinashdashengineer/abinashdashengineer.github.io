@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Abinash Dash FOC Academy — Login, Free EV PMSM Starter Course & Upcoming PMSM FOC Modelling Course." />
+  <title>FOC Engineering Academy — Login & Courses | Abinash Dash</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EAD%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Official Razorpay Payment Gateway SDK (Ready for Future Paid Courses) -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+
+  <style>
+    :root,
+    [data-mode="light"] {
+      --bg: #f4f6fa;
+      --bg-alt: #eaeff6;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --text: #0f172a;
+      --text-2: #334155;
+      --text-3: #64748b;
+      --accent: #1d4ed8;
+      --accent-light: #1d4ed8;
+      --accent-2: #0891b2;
+      --ok: #059669;
+      --danger: #dc2626;
+      --accent-soft: rgba(29, 78, 216, 0.08);
+      --accent-border: rgba(29, 78, 216, 0.25);
+      --cyan-soft: rgba(8, 145, 178, 0.09);
+      --cyan-border: rgba(8, 145, 178, 0.26);
+      --ok-soft: rgba(5, 150, 105, 0.10);
+      --ok-border: rgba(5, 150, 105, 0.28);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.17);
+      --input-bg: #f8fafc;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow: 0 18px 46px -16px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 28px 68px -16px rgba(15, 23, 42, 0.22);
+    }
+
+    [data-mode="dark"] {
+      --bg: #050811;
+      --bg-alt: #090e1c;
+      --surface: #0d1324;
+      --surface-2: #131c33;
+      --nav-bg: rgba(5, 8, 17, 0.90);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --text-3: #8695ad;
+      --accent: #3b82f6;
+      --accent-light: #60a5fa;
+      --accent-2: #06b6d4;
+      --ok: #10b981;
+      --danger: #ef4444;
+      --accent-soft: rgba(59, 130, 246, 0.13);
+      --accent-border: rgba(59, 130, 246, 0.34);
+      --cyan-soft: rgba(6, 182, 212, 0.13);
+      --cyan-border: rgba(6, 182, 212, 0.32);
+      --ok-soft: rgba(16, 185, 129, 0.13);
+      --ok-border: rgba(16, 185, 129, 0.32);
+      --border: rgba(148, 163, 184, 0.12);
+      --border-strong: rgba(148, 163, 184, 0.22);
+      --input-bg: rgba(5, 8, 17, 0.9);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
+      --shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.82);
+      --shadow-lg: 0 32px 80px -14px rgba(0, 0, 0, 0.92);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .hidden { display: none !important; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-light);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-2);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent-light); }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =========================================================
+       1. AUTHENTICATION VIEW (LOGIN & SIGN UP)
+    ========================================================== */
+    .auth-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+    }
+
+    .auth-layout {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.95fr);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .auth-showcase {
+      background: linear-gradient(155deg, var(--accent-soft), var(--surface-2));
+      padding: 38px 34px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .academy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-light);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    .auth-showcase h1 {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 14px 0 10px;
+    }
+
+    .grad-txt {
+      background: linear-gradient(100deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .auth-showcase p {
+      font-size: 0.9rem;
+      color: var(--text-2);
+    }
+
+    #auth-wave {
+      width: 100%;
+      height: 92px;
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .tier-preview-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tier-mini {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-free {
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: var(--accent-2);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Right Auth Form Panel */
+    .auth-form-panel {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 9px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--accent-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    .primary-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(95deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .primary-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    .demo-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0;
+      font-size: 0.72rem;
+      color: var(--text-3);
+    }
+    .demo-divider::before,
+    .demo-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .ghost-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ghost-btn:hover { border-color: var(--accent); color: var(--accent-light); }
+
+    .auth-error {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--danger);
+      min-height: 18px;
+    }
+
+    /* =========================================================
+       2. STUDENT DASHBOARD (FREE COURSE + COMING SOON CARD)
+    ========================================================== */
+    .dashboard-stage {
+      flex: 1;
+      padding: 32px 0 56px;
+    }
+
+    .dash-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dash-banner h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .dash-banner p {
+      font-size: 0.88rem;
+      color: var(--text-2);
+      margin-top: 3px;
+    }
+
+    .dash-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .d-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      text-align: center;
+    }
+    .d-stat strong { display: block; font-size: 1.02rem; color: var(--accent-light); }
+    .d-stat span { font-size: 0.7rem; color: var(--text-3); }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .f-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .f-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .course-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    /* Preserved Previous "PMSM FOC Modelling Course — Coming Soon" Card Design */
+    .course-card.coming-soon-card {
+      border-color: var(--cyan-border);
+      background: linear-gradient(170deg, var(--cyan-soft) 0%, var(--surface) 42%);
+    }
+
+    .c-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .c-price {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .course-card h3 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .c-desc {
+      font-size: 0.89rem;
+      color: var(--text-2);
+      margin-bottom: 16px;
+    }
+
+    .module-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mod-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .mod-status {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ok);
+      white-space: nowrap;
+    }
+
+    #foc-wave {
+      width: 100%;
+      height: 104px;
+      display: block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 16px;
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+
+    .topic-pills span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+
+    .c-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-free {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .waitlist-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .waitlist-input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+    .waitlist-input:focus { border-color: var(--accent); }
+
+    .waitlist-btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(95deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .gateway-caption {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.71rem;
+      color: var(--text-3);
+    }
+
+    /* =========================================================
+       3. PAYMENT GATEWAY & COURSE CLASSROOM MODALS
+    ========================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      max-height: 92dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-box.player-box { max-width: 660px; }
+
+    .pay-header {
+      background: linear-gradient(110deg, #1e3a8a, #0891b2);
+      color: #ffffff;
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .pay-header h4 { font-size: 1.04rem; font-weight: 800; }
+    .pay-header p { font-size: 0.76rem; opacity: 0.88; margin-top: 2px; }
+
+    .close-x {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .pay-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .order-summary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .order-summary strong { font-size: 1.15rem; color: var(--ok); }
+
+    .gateway-methods-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .gm-chip {
+      padding: 8px 6px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 6000;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+
+    @media (max-width: 860px) {
+      .auth-layout,
+      .courses-grid { grid-template-columns: 1fr; }
+      .auth-showcase { border-right: none; border-bottom: 1px solid var(--border); padding: 26px 22px; }
+      .auth-form-panel { padding: 26px 22px; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner { padding: 0 14px; height: 58px; }
+      .brand span:last-child { font-size: 0.88rem; }
+      .dash-banner { padding: 18px; }
+      .course-card { padding: 18px; }
+      .waitlist-row { flex-direction: column; }
+      .waitlist-btn { width: 100%; min-height: 44px; }
+      .toast { left: 14px; right: 14px; bottom: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge mono">AD</span>
+        <span>Abinash <span style="color:var(--accent);">Dash</span> &bull; Academy</span>
+      </a>
+
+      <div class="top-actions">
+        <div id="nav-user-chip" class="user-chip mono hidden">
+          <span>●</span>
+          <span id="nav-user-name">Student</span>
+        </div>
+        <button type="button" id="logout-btn" class="pill-btn mono hidden">Logout</button>
+        <button type="button" id="theme-btn" class="pill-btn mono">☀️ Light</button>
+        <a href="index.html" class="pill-btn mono">← Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       VIEW 1: LOGIN & SIGN UP AUTHENTICATION GATE
+  ========================================================== -->
+  <main id="auth-view" class="auth-stage">
+    <div class="auth-layout">
+      <!-- Left Course Overview Panel -->
+      <div class="auth-showcase">
+        <div>
+          <div class="academy-pill mono">
+            <span class="pulse-dot"></span>
+            <span>EV Motor Control Portal</span>
+          </div>
+          <h1>Learn <span class="grad-txt">PMSM &amp; FOC Control</span> Engineering</h1>
+          <p>
+            Sign in or create your learner account to enroll in the free starter track and register for the upcoming flagship PMSM FOC Modelling Course.
+          </p>
+        </div>
+
+        <canvas id="auth-wave" aria-hidden="true"></canvas>
+
+        <div class="tier-preview-list">
+          <div class="tier-mini">
+            <span>Foundations of EV PMSM &amp; Clarke-Park</span>
+            <span class="badge-free mono">FREE COURSE</span>
+          </div>
+          <div class="tier-mini">
+            <span>PMSM FOC Modelling Course</span>
+            <span class="badge-soon mono">COMING SOON</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login / Sign Up Form -->
+      <div class="auth-form-panel">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tab-login">Login</button>
+          <button type="button" class="auth-tab" id="tab-signup">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="form-stack">
+          <div class="field">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" placeholder="engineer@company.com" required />
+          </div>
+          <div class="field">
+            <label for="login-pass">Password</label>
+            <input type="password" id="login-pass" placeholder="••••••••" required minlength="4" />
+          </div>
+          <div id="login-err" class="auth-error"></div>
+          <button type="submit" class="primary-btn">Login to Academy →</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signup-form" class="form-stack hidden">
+          <div class="field">
+            <label for="signup-name">Full Name</label>
+            <input type="text" id="signup-name" placeholder="Your full name" required />
+          </div>
+          <div class="field">
+            <label for="signup-email">Email Address</label>
+            <input type="email" id="signup-email" placeholder="engineer@company.com" required />
+          </div>
+          <div class="field">
+            <label for="signup-pass">Create Password</label>
+            <input type="password" id="signup-pass" placeholder="Minimum 6 characters" required minlength="6" />
+          </div>
+          <div id="signup-err" class="auth-error"></div>
+          <button type="submit" class="primary-btn">Create Account &amp; Continue →</button>
+        </form>
+
+        <div class="demo-divider mono">OR INSTANT PREVIEW</div>
+        <button type="button" id="demo-login-btn" class="ghost-btn mono">⚡ Continue with Demo Engineer Account</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: AUTHENTICATED DASHBOARD (FREE COURSE + COMING SOON)
+  ========================================================== -->
+  <section id="dashboard-view" class="dashboard-stage hidden">
+    <div class="container">
+      <div class="dash-banner">
+        <div>
+          <span class="mono" style="font-size:0.72rem;color:var(--accent);font-weight:800;">LEARNER DASHBOARD</span>
+          <h2>Welcome, <span id="dash-welcome-name" class="grad-txt">Engineer</span></h2>
+          <p>Enroll in the Free EV PMSM starter course below or join the launch notification list for the upcoming PMSM FOC Modelling Course.</p>
+        </div>
+
+        <div class="dash-stats mono">
+          <div class="d-stat">
+            <strong id="stat-enrolled-count">0 / 1</strong>
+            <span>Active Course</span>
+          </div>
+          <div class="d-stat">
+            <strong id="stat-plan-badge">MEMBER</strong>
+            <span>Account Status</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="filter-bar">
+        <button type="button" class="f-pill active" data-cfilter="all">All Tracks (2)</button>
+        <button type="button" class="f-pill" data-cfilter="free">Free Course (1)</button>
+        <button type="button" class="f-pill" data-cfilter="upcoming">Coming Soon (1)</button>
+      </div>
+
+      <div class="courses-grid">
+        <!-- 1. ACTIVE FREE COURSE (WITH ₹0 GATEWAY CHECKOUT) -->
+        <article class="course-card" data-ctype="free">
+          <div>
+            <div class="c-top-meta">
+              <span class="badge-free mono">FREE COURSE &bull; INSTANT ACCESS</span>
+              <span class="c-price mono">₹0</span>
+            </div>
+
+            <h3>Foundations of EV PMSM Control &amp; Reference Frames</h3>
+            <p class="c-desc">
+              Starter engineering track covering 3-phase stator magnetic fields, Clarke (abc → αβ) and Park (αβ → dq0) math, and interactive vector visualization.
+            </p>
+
+            <div class="module-list">
+              <div class="mod-row">
+                <span>01. 3-Phase PMSM Rotating MMF Fundamentals</span>
+                <span class="mod-status mono">● Free</span>
+              </div>
+              <div class="mod-row">
+                <span>02. Amplitude-Invariant Clarke &amp; Park Transforms</span>
+                <span class="mod-status mono">● Free</span>
+              </div>
+              <div class="mod-row">
+                <span>03. Hands-On Rotor Electrical Angle (θe) Lab</span>
+                <span class="mod-status mono">● Free</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="c-footer">
+            <button type="button" id="free-action-btn" class="primary-btn btn-free">
+              Enroll Free via Checkout (₹0) →
+            </button>
+            <div class="gateway-caption mono">
+              <span>✓ Integrated Checkout Gateway &bull; ₹0 Instant Receipt</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. PRESERVED PREVIOUS "PMSM FOC MODELLING COURSE — COMING SOON" IMPLEMENTATION -->
+        <article class="course-card coming-soon-card" data-ctype="upcoming">
+          <div>
+            <div class="c-top-meta">
+              <span class="badge-soon mono">
+                <span class="pulse-dot"></span>
+                <span>Course Coming Soon</span>
+              </span>
+              <span class="mono" style="font-size:0.74rem;color:var(--text-3);font-weight:700;">FLAGSHIP TRACK</span>
+            </div>
+
+            <canvas id="foc-wave" aria-hidden="true"></canvas>
+
+            <h3>PMSM <span class="grad-txt">FOC Modelling</span> Course</h3>
+            <p class="c-desc">
+              Practical, model-based motor control from d-q machine equations &amp; MATLAB/Simulink simulation to SVPWM and Embedded C readiness.
+            </p>
+
+            <div class="topic-pills mono">
+              <span>d-q Plant Model</span>
+              <span>Clarke &amp; Park</span>
+              <span>PI Tuning &amp; SVPWM</span>
+              <span>Simulink → Embedded C</span>
+            </div>
+          </div>
+
+          <div class="c-footer">
+            <form id="waitlist-form" class="waitlist-row">
+              <input type="email" id="wl-email" class="waitlist-input" placeholder="Enter your email for launch update..." required />
+              <button type="submit" class="waitlist-btn">Notify Me →</button>
+            </form>
+            <div class="gateway-caption mono">
+              <span>🔔 Early-Access Launch Notification</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTEGRATED PAYMENT GATEWAY CHECKOUT MODAL
+       (Razorpay SDK Ready + ₹0 Free Enrollment Confirmation)
+  ========================================================== -->
+  <div id="payment-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Secure Payment Gateway">
+    <div class="modal-box">
+      <div class="pay-header">
+        <div>
+          <span class="mono" style="font-size:0.68rem;opacity:0.9;">PELMACH &bull; INTEGRATED CHECKOUT GATEWAY</span>
+          <h4 id="pay-course-title">Foundations of EV PMSM Control</h4>
+          <p id="pay-user-email">student@example.com</p>
+        </div>
+        <button type="button" id="close-pay-btn" class="close-x" aria-label="Close">✕</button>
+      </div>
+
+      <form id="gateway-checkout-form" class="pay-body">
+        <div class="order-summary">
+          <div>
+            <span class="mono" style="font-size:0.68rem;color:var(--text-3);display:block;">ORDER TOTAL</span>
+            <span id="pay-plan-label" style="font-size:0.84rem;font-weight:700;">Free Starter Enrollment</span>
+          </div>
+          <strong id="pay-amount-txt" class="mono">₹0</strong>
+        </div>
+
+        <div>
+          <span class="mono" style="font-size:0.68rem;color:var(--text-3);display:block;margin-bottom:8px;">GATEWAY CHANNELS READY (RAZORPAY / UPI / CARDS)</span>
+          <div class="gateway-methods-preview mono">
+            <div class="gm-chip">✓ ₹0 Free Pass</div>
+            <div class="gm-chip">UPI / QR Ready</div>
+            <div class="gm-chip">Cards / NetBank</div>
+          </div>
+        </div>
+
+        <button type="submit" id="confirm-pay-btn" class="primary-btn btn-free">
+          Confirm ₹0 Enrollment &amp; Generate Receipt →
+        </button>
+
+        <p class="mono" style="font-size:0.68rem;color:var(--text-3);text-align:center;">
+          256-bit TLS Encrypted &bull; Instant Classroom Activation
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FREE COURSE CLASSROOM MODAL
+  ========================================================== -->
+  <div id="player-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Course Classroom">
+    <div class="modal-box player-box">
+      <div class="pay-header">
+        <div>
+          <span class="mono" style="font-size:0.68rem;opacity:0.9;">FREE TRACK CLASSROOM</span>
+          <h4 id="player-title">Foundations of EV PMSM Control &amp; Reference Frames</h4>
+          <p id="player-receipt">Enrollment Ref: —</p>
+        </div>
+        <button type="button" id="close-player-btn" class="close-x" aria-label="Close">✕</button>
+      </div>
+
+      <div class="pay-body">
+        <canvas id="player-wave" style="width:100%;height:115px;background:var(--surface-2);border-radius:12px;border:1px solid var(--border);"></canvas>
+        <div id="player-lessons" class="module-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    &copy; 2026 Abinash Dash &bull; PMSM FOC Modelling Course &bull; <a href="index.html" style="color:var(--accent);text-decoration:none;font-weight:700;">← Back to Main Portfolio</a>
+  </footer>
+
+  <script>
+    /* =========================================================
+       PAYMENT GATEWAY CONFIGURATION (RAZORPAY SDK READY)
+       Whenever a paid course is launched later, paste your Razorpay Key ID
+       ('rzp_live_...' or 'rzp_test_...') here and set amountInr > 0.
+    ========================================================== */
+    const RAZORPAY_KEY_ID = '';
+
+    const FREE_COURSE = {
+      id: 'free',
+      title: 'Foundations of EV PMSM Control & Reference Frames',
+      amountInr: 0,
+      planLabel: 'Free Starter Enrollment (₹0)',
+      lessons: [
+        'Lesson 01 — 3-Phase Stator Windings & Rotating MMF Vector (18m)',
+        'Lesson 02 — Deriving Clarke (abc → αβ) & Park (αβ → dq0) Matrices (24m)',
+        'Lesson 03 — Interactive Workbench Lab: Decoupling Id & Iq (20m)'
+      ]
+    };
+
+    /* 1. Theme Toggle (Starts in Light Mode) */
+    const themeBtn = document.getElementById('theme-btn');
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-mode') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-mode', next);
+      themeBtn.textContent = next === 'light' ? '☀️ Light' : '🌙 Dark';
+    });
+
+    /* 2. Toast Notification */
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    /* 3. User Accounts & Session Persistence */
+    const USERS_KEY = 'ad_academy_users_v2';
+    const SESSION_KEY = 'ad_academy_session_v2';
+
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY)) || {}; }
+      catch { return {}; }
+    }
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+    function getSessionEmail() {
+      return localStorage.getItem(SESSION_KEY);
+    }
+    function getCurrentUser() {
+      const email = getSessionEmail();
+      return email ? (getUsers()[email] || null) : null;
+    }
+
+    /* 4. Login / Sign Up / Demo Handlers */
+    const authView = document.getElementById('auth-view');
+    const dashView = document.getElementById('dashboard-view');
+    const navUserChip = document.getElementById('nav-user-chip');
+    const navUserName = document.getElementById('nav-user-name');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    const tabLogin = document.getElementById('tab-login');
+    const tabSignup = document.getElementById('tab-signup');
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+
+    tabLogin.addEventListener('click', () => {
+      tabLogin.classList.add('active');
+      tabSignup.classList.remove('active');
+      loginForm.classList.remove('hidden');
+      signupForm.classList.add('hidden');
+    });
+
+    tabSignup.addEventListener('click', () => {
+      tabSignup.classList.add('active');
+      tabLogin.classList.remove('active');
+      signupForm.classList.remove('hidden');
+      loginForm.classList.add('hidden');
+    });
+
+    signupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim().toLowerCase();
+      const pass = document.getElementById('signup-pass').value;
+      const errEl = document.getElementById('signup-err');
+
+      const users = getUsers();
+      if (users[email]) {
+        errEl.textContent = 'Account already exists with this email. Please login.';
+        return;
+      }
+      users[email] = { name, email, pass, enrolled: {}, receipts: {} };
+      saveUsers(users);
+      localStorage.setItem(SESSION_KEY, email);
+      errEl.textContent = '';
+      renderAppState();
+      showToast('Account created! Welcome, ' + name);
+    });
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pass = document.getElementById('login-pass').value;
+      const errEl = document.getElementById('login-err');
+
+      const users = getUsers();
+      if (!users[email] || users[email].pass !== pass) {
+        errEl.textContent = 'Invalid email or password. Or click Sign Up to register.';
+        return;
+      }
+      localStorage.setItem(SESSION_KEY, email);
+      errEl.textContent = '';
+      renderAppState();
+      showToast('Signed in as ' + users[email].name);
+    });
+
+    document.getElementById('demo-login-btn').addEventListener('click', () => {
+      const demoEmail = 'demo.engineer@valeo-ev.io';
+      const users = getUsers();
+      if (!users[demoEmail]) {
+        users[demoEmail] = {
+          name: 'EV Control Engineer',
+          email: demoEmail,
+          pass: 'demo1234',
+          enrolled: {},
+          receipts: {}
+        };
+        saveUsers(users);
+      }
+      localStorage.setItem(SESSION_KEY, demoEmail);
+      renderAppState();
+      showToast('Signed in with Demo Engineer Account');
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem(SESSION_KEY);
+      renderAppState();
+      showToast('Logged out');
+    });
+
+    /* 5. Dashboard Rendering */
+    const freeBtn = document.getElementById('free-action-btn');
+
+    function renderAppState() {
+      const user = getCurrentUser();
+      if (!user) {
+        authView.classList.remove('hidden');
+        dashView.classList.add('hidden');
+        navUserChip.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        setTimeout(() => sizeWave('auth-wave'), 30);
+        return;
+      }
+
+      authView.classList.add('hidden');
+      dashView.classList.remove('hidden');
+      navUserChip.classList.remove('hidden');
+      logoutBtn.classList.remove('hidden');
+
+      navUserName.textContent = user.name;
+      document.getElementById('dash-welcome-name').textContent = user.name;
+      document.getElementById('wl-email').value = user.email;
+
+      const hasFree = Boolean(user.enrolled && user.enrolled.free);
+      document.getElementById('stat-enrolled-count').textContent = (hasFree ? '1' : '0') + ' / 1';
+      document.getElementById('stat-plan-badge').textContent = hasFree ? 'ENROLLED' : 'MEMBER';
+      freeBtn.textContent = hasFree ? '▶ Open Free Classroom →' : 'Enroll Free via Checkout (₹0) →';
+
+      setTimeout(() => sizeWave('foc-wave'), 30);
+    }
+
+    /* Filter Tabs */
+    document.querySelectorAll('[data-cfilter]').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const f = pill.dataset.cfilter;
+        document.querySelectorAll('[data-cfilter]').forEach(p => p.classList.toggle('active', p === pill));
+        document.querySelectorAll('[data-ctype]').forEach(card => {
+          card.style.display = (f === 'all' || card.dataset.ctype === f) ? 'flex' : 'none';
+        });
+        setTimeout(() => sizeWave('foc-wave'), 30);
+      });
+    });
+
+    /* 6. Payment Gateway Checkout & Free Course Activation */
+    const payModal = document.getElementById('payment-modal');
+
+    function completeEnrollment(courseId, paymentRef) {
+      const email = getSessionEmail();
+      const users = getUsers();
+      if (!email || !users[email]) return;
+      users[email].enrolled = users[email].enrolled || {};
+      users[email].receipts = users[email].receipts || {};
+      users[email].enrolled[courseId] = true;
+      users[email].receipts[courseId] = paymentRef;
+      saveUsers(users);
+      payModal.classList.remove('open');
+      renderAppState();
+      showToast('Enrolled! Receipt: ' + paymentRef);
+      openClassroom();
+    }
+
+    freeBtn.addEventListener('click', () => {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      if (user.enrolled && user.enrolled.free) {
+        openClassroom();
+        return;
+      }
+
+      if (RAZORPAY_KEY_ID && FREE_COURSE.amountInr > 0 && window.Razorpay) {
+        const rzp = new window.Razorpay({
+          key: RAZORPAY_KEY_ID,
+          amount: FREE_COURSE.amountInr * 100,
+          currency: 'INR',
+          name: 'Abinash Dash — FOC Academy',
+          description: FREE_COURSE.title,
+          prefill: { name: user.name, email: user.email },
+          theme: { color: '#1d4ed8' },
+          handler: function (res) {
+            completeEnrollment('free', res.razorpay_payment_id || ('RZP_' + Date.now()));
+          }
+        });
+        rzp.open();
+        return;
+      }
+
+      document.getElementById('pay-course-title').textContent = FREE_COURSE.title;
+      document.getElementById('pay-user-email').textContent = user.name + ' • ' + user.email;
+      document.getElementById('pay-plan-label').textContent = FREE_COURSE.planLabel;
+      document.getElementById('pay-amount-txt').textContent = '₹0';
+      payModal.classList.add('open');
+    });
+
+    document.getElementById('close-pay-btn').addEventListener('click', () => payModal.classList.remove('open'));
+    payModal.addEventListener('click', (e) => { if (e.target === payModal) payModal.classList.remove('open'); });
+
+    document.getElementById('gateway-checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('confirm-pay-btn');
+      const prev = btn.textContent;
+      btn.textContent = 'Generating Gateway Receipt...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = prev;
+        const refId = 'FREE_GW_' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        completeEnrollment('free', refId);
+      }, 500);
+    });
+
+    /* 7. Coming Soon Waitlist Notification Form */
+    document.getElementById('waitlist-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('wl-email').value.trim();
+      const subject = encodeURIComponent('Waitlist — PMSM FOC Modelling Course');
+      const body = encodeURIComponent(`Hi Abinash,\n\nPlease notify me when the PMSM FOC Modelling Course launches.\n\nEmail: ${email}`);
+      window.location.href = `mailto:abinash.dash.job@gmail.com?subject=${subject}&body=${body}`;
+      showToast('Opening email app for waitlist confirmation...');
+    });
+
+    /* 8. Classroom Player Modal */
+    const playerModal = document.getElementById('player-modal');
+    function openClassroom() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      document.getElementById('player-receipt').textContent =
+        'Gateway Receipt ID: ' + ((user.receipts && user.receipts.free) || 'FREE_ACTIVE');
+
+      document.getElementById('player-lessons').innerHTML = FREE_COURSE.lessons.map((item, i) => `
+        <div class="mod-row">
+          <span>${item}</span>
+          <span class="mod-status mono">▶ ${i === 0 ? 'Start Lesson' : 'Ready'}</span>
+        </div>
+      `).join('');
+
+      playerModal.classList.add('open');
+      setTimeout(() => sizeWave('player-wave'), 40);
+    }
+
+    document.getElementById('close-player-btn').addEventListener('click', () => playerModal.classList.remove('open'));
+    playerModal.addEventListener('click', (e) => { if (e.target === playerModal) playerModal.classList.remove('open'); });
+
+    /* 9. Live 3-Phase SVPWM Waveform Canvases */
+    const waveIds = ['auth-wave', 'foc-wave', 'player-wave'];
+    function sizeWave(id) {
+      const c = document.getElementById(id);
+      if (!c) return;
+      const r = c.getBoundingClientRect();
+      if (r.width === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = r.width * dpr;
+      c.height = r.height * dpr;
+      c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', () => waveIds.forEach(sizeWave));
+
+    function drawWaves(now) {
+      waveIds.forEach(id => {
+        const c = document.getElementById(id);
+        if (!c || c.clientWidth === 0) return;
+        const ctx = c.getContext('2d');
+        const w = c.clientWidth, h = c.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(100,116,139,0.18)';
+        ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+
+        ['#1d4ed8', '#0891b2', '#059669'].forEach((col, idx) => {
+          ctx.beginPath();
+          const off = (idx * 2 * Math.PI) / 3;
+          for (let x = 0; x <= w; x += 3) {
+            const a = (x / w) * Math.PI * 3.5 - now * 0.004 + off;
+            const va = Math.sin(a), vb = Math.sin(a - 2.0944), vc = Math.sin(a + 2.0944);
+            const v0 = -0.5 * (Math.max(va, vb, vc) + Math.min(va, vb, vc));
+            const y = h / 2 - (va + v0) * (h * 0.35);
+            x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+      });
+      requestAnimationFrame(drawWaves);
+    }
+
+    renderAppState();
+    waveIds.forEach(sizeWave);
+    requestAnimationFrame(drawWaves);
+  </script>
+</body>
+</html>
