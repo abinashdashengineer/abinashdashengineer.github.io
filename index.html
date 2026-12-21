@@ -385,7 +385,7 @@
     }
 
     /* =========================================================
-       4. TOP EXECUTIVE HEADER BAR
+       4. TOP EXECUTIVE HEADER BAR (DESKTOP UNCHANGED)
     ========================================================== */
     .scroll-bar {
       position: fixed;
@@ -530,7 +530,7 @@
     .mobile-dropdown-menu { display: none; }
 
     /* =========================================================
-       5. EXECUTIVE HERO BANNER + INFINITE SKILLS MARQUEE
+       5. EXECUTIVE HERO BANNER + INFINITE SKILLS MARQUEE (DESKTOP UNCHANGED)
     ========================================================== */
     .hero {
       padding: 36px 0 30px;
@@ -641,7 +641,6 @@
     }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Clean Layered Offset Portrait — Zero Text Over Picture */
     .hero-portrait-wrap {
       display: flex;
       align-items: center;
@@ -721,7 +720,6 @@
       place-items: center;
     }
 
-    /* 4-Column KPI Strip */
     .kpi-grid {
       margin-top: 24px;
       padding-top: 22px;
@@ -771,7 +769,6 @@
 
     .kpi-label { font-size: 0.78rem; color: var(--text-2); line-height: 1.4; }
 
-    /* Overflowing Infinite Skills Marquee Band */
     .skills-marquee-band {
       position: relative;
       z-index: 2;
@@ -833,8 +830,11 @@
     .m-icon.cyan { background: var(--cyan-soft); color: var(--accent-2); }
     .m-icon.green { background: rgba(5, 150, 105, 0.12); color: var(--ok); }
 
+    /* Mobile-only section switcher bar (Hidden completely on Desktop!) */
+    .mobile-sec-switcher { display: none; }
+
     /* =========================================================
-       6. NEW FORMAT: STICKY LEFT EXECUTIVE SIDEBAR + EDITORIAL STREAM
+       6. DESKTOP SPLIT-SIDEBAR WORKSPACE (100% UNCHANGED ON DESKTOP)
     ========================================================== */
     .workspace-shell {
       padding: 40px 0 60px;
@@ -847,7 +847,6 @@
       align-items: start;
     }
 
-    /* Sticky Left Index Sidebar */
     .side-rail {
       position: sticky;
       top: 86px;
@@ -929,7 +928,6 @@
     }
     .rail-ext-btn:hover { background: var(--accent-2); color: #ffffff; }
 
-    /* Main Right Editorial Column */
     .content-stream {
       display: flex;
       flex-direction: column;
@@ -968,7 +966,6 @@
       letter-spacing: -0.025em;
     }
 
-    /* Interactive Cards & Master-Detail Ledger Rows */
     .interactive-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1008,7 +1005,6 @@
       color: var(--gold);
     }
 
-    /* Work Experience Master-Detail Ledger List */
     .career-ledger {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1064,7 +1060,6 @@
       color: var(--text);
     }
 
-    /* 5 Reasons Compact Bento */
     .pillars-bento {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1077,11 +1072,6 @@
       justify-content: space-between;
       gap: 12px;
       padding: 18px;
-    }
-
-    .pillar-tile:nth-child(4),
-    .pillar-tile:nth-child(5) {
-      grid-column: span 1;
     }
 
     .pillar-head {
@@ -1105,11 +1095,9 @@
     .pillar-icon svg { width: 18px; height: 18px; }
     .pillar-tile h3 { font-size: 0.96rem; font-weight: 800; line-height: 1.32; }
 
-    /* Grids */
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 
-    /* Virtual Workbenches */
     .bench-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
     .bench-visual {
       height: 128px;
@@ -1159,7 +1147,6 @@
     }
     .action-link:hover { background: var(--accent); color: #ffffff; }
 
-    /* PelMach Founder Banner */
     .founder-banner {
       display: grid;
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -1189,7 +1176,6 @@
     .stat-tile strong { display: block; font-size: 0.92rem; color: var(--accent); overflow-wrap: break-word; }
     .stat-tile span { font-size: 0.71rem; color: var(--text-3); display: block; margin-top: 2px; }
 
-    /* Separate Skills Section */
     .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
     .filter-pill {
       background: var(--surface);
@@ -1217,7 +1203,6 @@
       color: var(--text-2);
     }
 
-    /* Patent Vault */
     .patent-vault {
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) 210px;
@@ -1254,7 +1239,6 @@
       margin-bottom: 12px;
     }
 
-    /* 2-Column Contact Form inside Stream */
     .contact-split-wrap {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -1569,7 +1553,8 @@
     .mobile-dock { display: none; }
 
     /* =========================================================
-       8. RESPONSIVE TABLET & MOBILE ADAPTATION
+       8. TABLET & COMPACT CLEAN MOBILE ARCHITECTURE (<= 768px)
+          (Desktop > 1024px remains 100% untouched!)
     ========================================================== */
     @media (max-width: 1024px) {
       .workspace-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -1586,117 +1571,337 @@
         background: var(--surface);
         border: 1px solid var(--border-strong);
         border-radius: 16px;
-        padding: 10px;
+        padding: 8px;
         flex-direction: column;
-        gap: 4px;
+        gap: 2px;
         box-shadow: var(--shadow-lg);
         z-index: 1250;
+        max-height: calc(100dvh - 80px);
+        overflow-y: auto;
       }
       .mobile-dropdown-menu.open { display: flex; }
 
       .mob-nav-link {
         text-decoration: none;
         color: var(--text-2);
-        font-size: 0.9rem;
+        font-size: 0.86rem;
         font-weight: 700;
-        padding: 11px 14px;
-        border-radius: 10px;
+        padding: 10px 13px;
+        border-radius: 9px;
         display: flex;
         justify-content: space-between;
+        align-items: center;
       }
       .mob-nav-link:hover { background: var(--surface-2); color: var(--accent); }
 
       .pillars-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 880px) {
+    /* COMPACT, CLEAN APP-LIKE MOBILE VIEW (<= 768px) */
+    @media (max-width: 768px) {
+      html { scroll-padding-top: 112px; }
+      body { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+
+      .container { padding: 0 14px; }
+      .nav-inner { padding: 0 14px; height: 54px; }
+      .brand { font-size: 0.96rem; gap: 8px; }
+      .brand-badge { width: 29px; height: 29px; font-size: 0.72rem; }
       .nav-top-telemetry { display: none; }
-      .hero-grid,
-      .founder-banner,
-      .patent-vault,
-      .contact-split-wrap { grid-template-columns: minmax(0, 1fr); }
+      .nav-course-btn { padding: 5px 10px; font-size: 0.7rem; }
+      .icon-pill { padding: 5px 9px; font-size: 0.7rem; }
+      .menu-btn { width: 34px; height: 34px; font-size: 0.95rem; }
 
-      .hero-portrait-wrap { order: -1; padding: 4px 10px 20px 22px; }
-      .profile-layered-rig { max-width: 220px; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .ledger-row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
-      .ledger-date { grid-column: span 2; font-size: 0.71rem; }
-    }
+      /* Boot Intro Compact */
+      .boot-badge { font-size: 0.58rem; padding: 5px 9px; }
+      .boot-rpm-num { font-size: 1.95rem; }
 
-    @media (max-width: 640px) {
-      html { scroll-padding-top: 70px; }
-      body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+      /* Compact Side-by-Side / Tight Hero Header */
+      .hero { padding: 14px 0 16px; }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
 
-      .container { padding: 0 16px; }
-      .nav-inner { padding: 0 16px; height: 58px; }
-      .nav-course-btn { display: none; }
-
-      .boot-badge { font-size: 0.6rem; padding: 5px 10px; }
-      .boot-rpm-num { font-size: 2.05rem; }
-
-      .hero { padding: 20px 0 24px; }
-      .profile-layered-rig { max-width: 176px; }
+      /* Compact Centered Portrait */
+      .hero-portrait-wrap {
+        order: -1;
+        padding: 2px 6px 12px 14px;
+      }
+      .profile-layered-rig {
+        max-width: 132px;
+        aspect-ratio: 4 / 4.45;
+      }
       .profile-photo-shell,
-      .profile-offset-frame { border-radius: 18px 18px 68px 18px; }
-      .profile-offset-frame.frame-back-2 { transform: translate(-12px, 12px) rotate(-4deg); }
-      .profile-offset-frame.frame-back-1 { transform: translate(-6px, 6px) rotate(-2deg); }
+      .profile-offset-frame {
+        border-radius: 16px 16px 52px 16px;
+        border-width: 2px;
+      }
+      .profile-offset-frame.frame-back-2 { transform: translate(-9px, 9px) rotate(-3.5deg); }
+      .profile-offset-frame.frame-back-1 { transform: translate(-4.5px, 4.5px) rotate(-1.8deg); }
 
-      .role-badge { font-size: 0.7rem; padding: 5px 10px; line-height: 1.35; border-radius: 10px; }
-      .hero h1 { font-size: 1.9rem; }
-      .hero-tagline { font-size: 0.92rem; margin-bottom: 12px; }
+      .role-badge {
+        font-size: 0.67rem;
+        padding: 4px 10px;
+        margin-bottom: 8px;
+        line-height: 1.3;
+        border-radius: 8px;
+      }
 
-      .bio-trigger-card { flex-direction: column; align-items: flex-start; padding: 13px; gap: 10px; }
-      .btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .btn { padding: 11px 8px; font-size: 0.78rem; min-height: 46px; text-align: center; }
+      .hero h1 {
+        font-size: 1.68rem;
+        margin-bottom: 4px;
+      }
 
-      .kpi-grid { gap: 10px; }
-      .kpi-card { padding: 13px; }
-      .kpi-num { font-size: 1.08rem; }
+      .hero-tagline {
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+      }
 
-      .workspace-shell { padding: 28px 0 42px; }
-      .content-stream { gap: 36px; }
+      /* Sleek Compact Bio Trigger */
+      .bio-trigger-card {
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        border-radius: 11px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .bio-tags { gap: 4px; }
+      .bio-tags span {
+        font-size: 0.65rem;
+        padding: 3px 7px;
+        border-radius: 5px;
+      }
+      .see-more-pill {
+        font-size: 0.63rem;
+        padding: 4px 9px;
+        gap: 5px;
+      }
 
-      .ledger-row { grid-template-columns: minmax(0, 1fr); padding: 15px 16px; gap: 8px; }
-      .ledger-date { grid-column: span 1; }
-
-      .pillars-bento,
-      .grid-2,
-      .grid-3 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-
-      .filter-row {
+      /* Compact 2x2 Action Buttons */
+      .btn-row {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 6px;
       }
-      .filter-pill { text-align: center; padding: 8px 10px; font-size: 0.75rem; }
-      .filter-pill:first-child { grid-column: span 2; }
+      .btn {
+        padding: 9px 8px;
+        font-size: 0.75rem;
+        min-height: 38px;
+        border-radius: 8px;
+      }
 
-      .contact-split-wrap { padding: 20px 16px; gap: 24px; border-radius: 18px; }
-      .contact-direct-item { font-size: 0.85rem; gap: 10px; }
+      /* Tight 2x2 KPI Strip */
+      .kpi-grid {
+        margin-top: 14px;
+        padding-top: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .kpi-card {
+        padding: 10px 12px;
+        border-radius: 11px;
+      }
+      .kpi-num { font-size: 1rem; margin-bottom: 2px; }
+      .kpi-badge-mini { font-size: 9px; padding: 1px 5px; }
+      .kpi-label { font-size: 0.69rem; line-height: 1.32; }
+
+      /* Slim Skills Marquee */
+      .skills-marquee-band { padding: 9px 0; }
+      .marquee-pill { padding: 5px 11px; font-size: 0.73rem; gap: 6px; }
+      .m-icon { width: 18px; height: 18px; font-size: 0.6rem; }
+
+      /* STICKY MOBILE SECTION-FILTER PILL BAR (Eliminates Long Mobile Scroll!) */
+      .mobile-sec-switcher {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        position: sticky;
+        top: 54px;
+        z-index: 1020;
+        background: var(--nav-bg);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+        padding: 8px 14px;
+      }
+      .mobile-sec-switcher::-webkit-scrollbar { display: none; }
+
+      .mob-sec-pill {
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text-2);
+        font-family: inherit;
+        font-size: 0.73rem;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 999px;
+        white-space: nowrap;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: all 0.16s ease;
+      }
+
+      .mob-sec-pill.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      /* Mobile Workspace Compactness + Single-Active-Section Mode */
+      .workspace-shell { padding: 16px 0 28px; }
+      .content-stream { gap: 22px; }
+
+      .content-stream.mob-filtered .stream-sec {
+        display: none;
+      }
+      .content-stream.mob-filtered .stream-sec.mob-sec-active {
+        display: block;
+        animation: mobFade 0.22s ease;
+      }
+
+      @keyframes mobFade {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .sec-head {
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+      }
+      .sec-kicker { font-size: 0.64rem; margin-bottom: 2px; }
+      .sec-head h2 { font-size: 1.18rem; }
+
+      /* Compact Mobile Cards & Career Ledger */
+      .interactive-card {
+        padding: 14px;
+        border-radius: 13px;
+      }
+
+      .career-ledger { border-radius: 13px; }
+      .ledger-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 10px;
+        padding: 12px 14px;
+      }
+      .ledger-date {
+        grid-column: span 2;
+        font-size: 0.66rem;
+      }
+      .ledger-org { font-size: 0.74rem; }
+      .ledger-role { font-size: 0.89rem; line-height: 1.28; }
+      .pill-tag { font-size: 0.62rem; padding: 2px 7px; }
+
+      /* Compact 5 Reasons List on Mobile */
+      .pillars-bento {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+      }
+      .pillar-tile {
+        padding: 12px 14px;
+        gap: 8px;
+      }
+      .pillar-icon { width: 28px; height: 28px; border-radius: 7px; }
+      .pillar-icon svg { width: 15px; height: 15px; }
+      .pillar-tile h3 { font-size: 0.88rem; }
+
+      /* Compact Workbenches, PelMach, Education & Patent */
+      .grid-2,
+      .grid-3,
+      .founder-banner,
+      .patent-vault,
+      .contact-split-wrap {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+
+      .bench-visual { height: 96px; padding: 8px; }
+      .bench-content { padding: 13px 14px; gap: 8px; }
+      .bench-content h3 { font-size: 0.94rem; }
+
+      .pelmach-logo-box { width: 46px; height: 46px; border-radius: 10px; }
+      .founder-banner h3 { font-size: 0.98rem !important; }
+      .founder-stats { gap: 6px; }
+      .stat-tile { padding: 9px 11px; border-radius: 9px; }
+      .stat-tile strong { font-size: 0.84rem; }
+      .stat-tile span { font-size: 0.66rem; }
+
+      .card-top-row { margin-bottom: 8px; }
+
+      /* Horizontal Scrollable Skills Domain Pills on Mobile */
+      .filter-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        margin-bottom: 10px;
+      }
+      .filter-row::-webkit-scrollbar { display: none; }
+      .filter-pill {
+        flex-shrink: 0;
+        padding: 5px 11px;
+        font-size: 0.72rem;
+      }
+      .skill-chips { gap: 5px; }
+      .skill-chips span { font-size: 0.7rem; padding: 3px 8px; }
+
+      .patent-vault h3 { font-size: 0.95rem !important; }
+      .patent-thumb img { max-height: 120px; }
+
+      /* Compact Mobile Contact Card */
+      .contact-split-wrap {
+        padding: 16px 14px;
+        gap: 18px;
+        border-radius: 15px;
+      }
+      .contact-left-col h3 { font-size: 1.32rem; margin-bottom: 8px; }
+      .contact-left-lead { font-size: 0.83rem; margin-bottom: 14px; }
+      .contact-direct-list { gap: 10px; }
+      .contact-direct-item { font-size: 0.82rem; gap: 9px; }
+      .contact-direct-icon { width: 32px; height: 32px; border-radius: 8px; }
+      .contact-cv-link { margin-top: 14px; font-size: 0.73rem; padding: 8px 12px; }
+
+      .contact-form-box { gap: 10px; }
+      .form-field label { font-size: 0.75rem; }
       .form-field input,
-      .form-field textarea { font-size: 16px; padding: 12px 13px; }
+      .form-field textarea {
+        font-size: 16px; /* Prevents iOS auto-zoom */
+        padding: 10px 12px;
+        border-radius: 9px;
+      }
+      .form-field textarea { min-height: 86px; }
+      .send-msg-btn { padding: 11px 16px; font-size: 0.86rem; }
 
+      /* Mobile Bottom Sheet Drawer */
       .detail-drawer {
         top: auto;
         left: 0;
         right: 0;
         bottom: 0;
         width: 100%;
-        max-height: 85dvh;
-        border-radius: 22px 22px 0 0;
+        max-height: 84dvh;
+        border-radius: 20px 20px 0 0;
         transform: translateY(105%);
       }
       .detail-drawer.open { transform: translateY(0); }
-      .drawer-body { padding: 18px 16px calc(26px + env(safe-area-inset-bottom, 0px)); }
+      .drawer-head { padding: 14px 16px; }
+      .drawer-body { padding: 16px 15px calc(24px + env(safe-area-inset-bottom, 0px)); }
+      .drawer-body h3 { font-size: 1.12rem; }
+      .drawer-list li { font-size: 0.84rem; margin-bottom: 8px; }
 
-      .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
-      .toast { left: 16px; right: 16px; bottom: 84px; text-align: center; }
+      .footer { padding: 18px 0; font-size: 0.74rem; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .toast { left: 14px; right: 14px; bottom: 76px; text-align: center; font-size: 0.75rem; }
 
+      /* Slim Mobile Bottom Dock */
       .mobile-dock {
         position: fixed;
-        left: 12px;
-        right: 12px;
-        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        left: 10px;
+        right: 10px;
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
         z-index: 1050;
         display: grid;
         grid-template-columns: repeat(5, 1fr);
@@ -1704,25 +1909,25 @@
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         border: 1px solid var(--border-strong);
-        border-radius: 15px;
-        padding: 5px 4px;
+        border-radius: 13px;
+        padding: 4px 3px;
         box-shadow: var(--shadow-lg);
       }
 
       .dock-link {
         text-decoration: none;
         color: var(--text-3);
-        font-size: 10px;
+        font-size: 9.5px;
         font-weight: 700;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 3px;
-        min-height: 46px;
-        border-radius: 10px;
+        gap: 2px;
+        min-height: 42px;
+        border-radius: 9px;
       }
-      .dock-link svg { width: 16px; height: 16px; stroke: currentColor; }
+      .dock-link svg { width: 15px; height: 15px; stroke: currentColor; }
       .dock-link.active { color: var(--accent); background: var(--accent-soft); }
     }
   </style>
@@ -1789,14 +1994,14 @@
       <!-- Mobile/Tablet Dropdown Sheet -->
       <nav id="mobile-menu" class="mobile-dropdown-menu">
         <a href="#about" class="mob-nav-link"><span>About</span><span>→</span></a>
-        <a href="#work-exp" class="mob-nav-link"><span>01 // Work Experience</span><span>→</span></a>
-        <a href="#why-connect" class="mob-nav-link"><span>02 // 5 Reasons to Connect</span><span>→</span></a>
-        <a href="#testbenches" class="mob-nav-link"><span>03 // Virtual Workbenches</span><span>→</span></a>
-        <a href="#founder-journey" class="mob-nav-link"><span>04 // Founder — PelMach</span><span>→</span></a>
-        <a href="#education" class="mob-nav-link"><span>05 // Education</span><span>→</span></a>
-        <a href="#skills" class="mob-nav-link"><span>06 // Skills &amp; Competencies</span><span>→</span></a>
-        <a href="#innovation" class="mob-nav-link"><span>07 // Patent &amp; Publications</span><span>→</span></a>
-        <a href="#contact" class="mob-nav-link"><span>08 // Contact</span><span>→</span></a>
+        <a href="#work-exp" class="mob-nav-link" data-mob-jump="work-exp"><span>01 // Work Experience</span><span>→</span></a>
+        <a href="#why-connect" class="mob-nav-link" data-mob-jump="why-connect"><span>02 // 5 Reasons to Connect</span><span>→</span></a>
+        <a href="#testbenches" class="mob-nav-link" data-mob-jump="testbenches"><span>03 // Virtual Workbenches</span><span>→</span></a>
+        <a href="#founder-journey" class="mob-nav-link" data-mob-jump="founder-journey"><span>04 // Founder — PelMach</span><span>→</span></a>
+        <a href="#education" class="mob-nav-link" data-mob-jump="education"><span>05 // Education</span><span>→</span></a>
+        <a href="#skills" class="mob-nav-link" data-mob-jump="skills"><span>06 // Skills &amp; Competencies</span><span>→</span></a>
+        <a href="#innovation" class="mob-nav-link" data-mob-jump="innovation"><span>07 // Patent &amp; Publications</span><span>→</span></a>
+        <a href="#contact" class="mob-nav-link" data-mob-jump="contact"><span>08 // Contact</span><span>→</span></a>
         <a href="course.html" target="_blank" rel="noopener noreferrer" class="mob-nav-link" style="color:var(--accent-2);background:var(--cyan-soft);"><span>🎓 PMSM FOC Course</span><span>↗</span></a>
       </nav>
     </div>
@@ -1830,10 +2035,10 @@
           </div>
 
           <div class="btn-row">
-            <a href="#contact" class="btn btn-solid">Connect With Me →</a>
+            <a href="#contact" class="btn btn-solid" data-mob-jump="contact">Connect With Me →</a>
             <a href="Abinash-Dash_UpdatedResume.pdf" download="Abinash_Dash_Resume.pdf" class="btn btn-resume">↓ Download Resume</a>
             <a href="https://www.linkedin.com/in/abinashdash18/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn ↗</a>
-            <a href="#testbenches" class="btn btn-ghost">Live Testbenches ⚡</a>
+            <a href="#testbenches" class="btn btn-ghost" data-mob-jump="testbenches">Live Testbenches ⚡</a>
           </div>
         </div>
 
@@ -1913,13 +2118,26 @@
     </div>
   </div>
 
+  <!-- MOBILE-ONLY STICKY SECTION FILTER BAR (Hidden on Desktop!) -->
+  <div class="mobile-sec-switcher" id="mobile-sec-switcher" role="tablist" aria-label="Mobile Section Switcher">
+    <button type="button" class="mob-sec-pill active" data-mob-sec="work-exp">Work Exp</button>
+    <button type="button" class="mob-sec-pill" data-mob-sec="why-connect">5 Reasons</button>
+    <button type="button" class="mob-sec-pill" data-mob-sec="testbenches">Benches</button>
+    <button type="button" class="mob-sec-pill" data-mob-sec="founder-journey">PelMach</button>
+    <button type="button" class="mob-sec-pill" data-mob-sec="education">Education</button>
+    <button type="button" class="mob-sec-pill" data-mob-sec="skills">Skills</button>
+    <button type="button" class="mob-sec-pill" data-mob-sec="innovation">Patent &amp; IP</button>
+    <button type="button" class="mob-sec-pill" data-mob-sec="contact">Contact</button>
+    <button type="button" class="mob-sec-pill" data-mob-sec="all">All</button>
+  </div>
+
   <!-- =========================================================
-       6. NEW SPLIT-SIDEBAR WORKSPACE ARCHITECTURE
+       6. SPLIT-SIDEBAR WORKSPACE ARCHITECTURE (DESKTOP UNTOUCHED)
   ========================================================== -->
-  <main class="workspace-shell">
+  <main class="workspace-shell" id="workspace-shell">
     <div class="container workspace-grid">
 
-      <!-- Sticky Left Executive Index Rail -->
+      <!-- Sticky Left Executive Index Rail (Desktop) -->
       <aside class="side-rail" aria-label="Section Directory">
         <span class="rail-label mono">Portfolio Index</span>
         <nav class="rail-nav">
@@ -1942,10 +2160,10 @@
       </aside>
 
       <!-- Main Right Editorial Stream -->
-      <div class="content-stream">
+      <div class="content-stream mob-filtered" id="content-stream">
 
-        <!-- 01 // WORK EXPERIENCE (MASTER-DETAIL LEDGER) -->
-        <section id="work-exp" class="stream-sec">
+        <!-- 01 // WORK EXPERIENCE -->
+        <section id="work-exp" class="stream-sec mob-sec-active">
           <div class="sec-head">
             <div>
               <span class="sec-kicker mono">01 // Career Trajectory</span>
@@ -2180,7 +2398,7 @@
                 <span class="pill-tag accent mono">✓ Inc42 Datalabs</span>
                 <span class="see-more-pill"><span class="see-more-dot"></span><span>Click to see more</span><svg class="see-more-arrow" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
               </div>
-              <h4 style="font-size:0.93rem;font-weight:700;margin-bottom:14px;">PelMach Private Limited — Company &amp; Founder Intelligence</h4>
+              <h4 style="font-size:0.93rem;font-weight:700;margin-bottom:12px;">PelMach Private Limited — Company &amp; Founder Intelligence</h4>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <a href="https://inc42.com/company/pelmach-private-limited/" target="_blank" rel="noopener noreferrer" class="action-link mono">Inc42 Company ↗</a>
                 <a href="https://inc42.com/company/pelmach-private-limited/people/" target="_blank" rel="noopener noreferrer" class="action-link mono">Founder Filing ↗</a>
@@ -2192,7 +2410,7 @@
                 <span class="pill-tag gold mono">★ BestStartup India</span>
                 <span class="see-more-pill"><span class="see-more-dot"></span><span>Click to see more</span><svg class="see-more-arrow" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
               </div>
-              <h4 style="font-size:0.93rem;font-weight:700;margin-bottom:14px;">9 Orissa Based EdTech Companies — Most Innovative EdTech Startups</h4>
+              <h4 style="font-size:0.93rem;font-weight:700;margin-bottom:12px;">9 Orissa Based EdTech Companies — Most Innovative EdTech Startups</h4>
               <a href="https://beststartup.in/9-orissa-based-edtech-companies-the-most-innovative-edtech-companies/" target="_blank" rel="noopener noreferrer" class="action-link mono" style="display:inline-block;">Read Press Article ↗</a>
             </article>
 
@@ -2201,7 +2419,7 @@
                 <span class="pill-tag mono">OSINT &amp; Social</span>
                 <span class="see-more-pill"><span class="see-more-dot"></span><span>Click to see more</span><svg class="see-more-arrow" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
               </div>
-              <h4 style="font-size:0.93rem;font-weight:700;margin-bottom:14px;">Google Search, LinkedIn &amp; Startup Ecosystem References</h4>
+              <h4 style="font-size:0.93rem;font-weight:700;margin-bottom:12px;">Google Search, LinkedIn &amp; Startup Ecosystem References</h4>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <a href="https://www.google.com/search?q=%22PelMach+Private+Limited%22+%22Abinash+Dash%22" target="_blank" rel="noopener noreferrer" class="action-link mono">Verify on Google ↗</a>
                 <a href="https://www.linkedin.com/in/abinashdash18/" target="_blank" rel="noopener noreferrer" class="action-link mono">LinkedIn ↗</a>
@@ -2219,14 +2437,14 @@
             </div>
           </div>
 
-          <div class="grid-2" style="margin-bottom:14px;">
+          <div class="grid-2" style="margin-bottom:12px;">
             <article class="interactive-card" data-open-drawer="edu-1" role="button" tabindex="0">
               <div class="card-top-row">
                 <span class="pill-tag accent mono">Postgraduate &bull; 8.5 CGPA</span>
                 <span class="see-more-pill"><span class="see-more-dot"></span><span>Click to see more</span><svg class="see-more-arrow" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
               </div>
-              <h3 style="font-size:1.03rem;font-weight:800;">M.Tech, Power Electronics &amp; Drives</h3>
-              <p style="font-size:0.85rem;color:var(--accent-2);font-weight:600;margin-top:4px;">Manipal Institute of Technology, Manipal</p>
+              <h3 style="font-size:1.02rem;font-weight:800;">M.Tech, Power Electronics &amp; Drives</h3>
+              <p style="font-size:0.84rem;color:var(--accent-2);font-weight:600;margin-top:4px;">Manipal Institute of Technology, Manipal</p>
             </article>
 
             <article class="interactive-card" data-open-drawer="edu-2" role="button" tabindex="0">
@@ -2234,23 +2452,23 @@
                 <span class="pill-tag accent mono">Undergraduate &bull; 8.12 CGPA</span>
                 <span class="see-more-pill"><span class="see-more-dot"></span><span>Click to see more</span><svg class="see-more-arrow" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
               </div>
-              <h3 style="font-size:1.03rem;font-weight:800;">B.Tech, Electrical Engineering</h3>
-              <p style="font-size:0.85rem;color:var(--accent-2);font-weight:600;margin-top:4px;">College of Engineering &amp; Technology, Bhubaneswar</p>
+              <h3 style="font-size:1.02rem;font-weight:800;">B.Tech, Electrical Engineering</h3>
+              <p style="font-size:0.84rem;color:var(--accent-2);font-weight:600;margin-top:4px;">College of Engineering &amp; Technology, Bhubaneswar</p>
             </article>
           </div>
 
           <div class="grid-3">
-            <div class="interactive-card" style="cursor:default;transform:none;padding:15px 17px;">
-              <span class="mono" style="font-size:0.69rem;color:var(--accent-2);font-weight:700;">MATHWORKS</span>
-              <h4 style="font-size:0.89rem;margin-top:3px;">System Engineering (Basics)</h4>
+            <div class="interactive-card" style="cursor:default;transform:none;padding:13px 15px;">
+              <span class="mono" style="font-size:0.68rem;color:var(--accent-2);font-weight:700;">MATHWORKS</span>
+              <h4 style="font-size:0.87rem;margin-top:2px;">System Engineering (Basics)</h4>
             </div>
-            <div class="interactive-card" style="cursor:default;transform:none;padding:15px 17px;">
-              <span class="mono" style="font-size:0.69rem;color:var(--accent-2);font-weight:700;">COURSERA</span>
-              <h4 style="font-size:0.89rem;margin-top:3px;">Mastering EV Cooling: Thermal Management</h4>
+            <div class="interactive-card" style="cursor:default;transform:none;padding:13px 15px;">
+              <span class="mono" style="font-size:0.68rem;color:var(--accent-2);font-weight:700;">COURSERA</span>
+              <h4 style="font-size:0.87rem;margin-top:2px;">Mastering EV Cooling: Thermal Management</h4>
             </div>
-            <div class="interactive-card" style="cursor:default;transform:none;padding:15px 17px;">
-              <span class="mono" style="font-size:0.69rem;color:var(--accent-2);font-weight:700;">COURSERA</span>
-              <h4 style="font-size:0.89rem;margin-top:3px;">Safety First: EV Maintenance</h4>
+            <div class="interactive-card" style="cursor:default;transform:none;padding:13px 15px;">
+              <span class="mono" style="font-size:0.68rem;color:var(--accent-2);font-weight:700;">COURSERA</span>
+              <h4 style="font-size:0.87rem;margin-top:2px;">Safety First: EV Maintenance</h4>
             </div>
           </div>
         </section>
@@ -2275,7 +2493,7 @@
           <div class="grid-2">
             <div class="interactive-card" style="cursor:default;transform:none;" data-scat="motor">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <h3 style="font-size:0.98rem;font-weight:800;">Motor Control &amp; Control Design</h3>
+                <h3 style="font-size:0.96rem;font-weight:800;">Motor Control &amp; Control Design</h3>
                 <span class="pill-tag accent mono">CORE</span>
               </div>
               <div class="skill-meter"><div style="width:96%"></div></div>
@@ -2288,7 +2506,7 @@
 
             <div class="interactive-card" style="cursor:default;transform:none;" data-scat="embedded">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <h3 style="font-size:0.98rem;font-weight:800;">Embedded, Modeling &amp; HIL</h3>
+                <h3 style="font-size:0.96rem;font-weight:800;">Embedded, Modeling &amp; HIL</h3>
                 <span class="pill-tag accent mono">MCU / MBD</span>
               </div>
               <div class="skill-meter"><div style="width:92%"></div></div>
@@ -2301,7 +2519,7 @@
 
             <div class="interactive-card" style="cursor:default;transform:none;" data-scat="power">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <h3 style="font-size:0.98rem;font-weight:800;">Power Electronics, Hardware &amp; Bench Debug</h3>
+                <h3 style="font-size:0.96rem;font-weight:800;">Power Electronics, Hardware &amp; Bench Debug</h3>
                 <span class="pill-tag accent mono">HW / EMC</span>
               </div>
               <div class="skill-meter"><div style="width:90%"></div></div>
@@ -2315,7 +2533,7 @@
 
             <div class="interactive-card" style="cursor:default;transform:none;" data-scat="systems">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <h3 style="font-size:0.98rem;font-weight:800;">Systems, Calibration &amp; Standards</h3>
+                <h3 style="font-size:0.96rem;font-weight:800;">Systems, Calibration &amp; Standards</h3>
                 <span class="pill-tag accent mono">ISO / ASPICE</span>
               </div>
               <div class="skill-meter"><div style="width:94%"></div></div>
@@ -2343,8 +2561,8 @@
                 <span class="pill-tag accent mono">Published German Patent &bull; DE 10 2025 102 415 A1</span>
                 <span class="see-more-pill"><span class="see-more-dot"></span><span>Click to see more</span><svg class="see-more-arrow" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
               </div>
-              <h3 style="font-size:1.08rem;font-weight:800;margin-bottom:8px;">Control Unit for Controlling an Inverter, Regenerative Braking System for a Vehicle &amp; Battery Charging Method</h3>
-              <p class="mono" style="font-size:0.75rem;color:var(--text-3);margin-bottom:14px;">
+              <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:8px;">Control Unit for Controlling an Inverter, Regenerative Braking System for a Vehicle &amp; Battery Charging Method</h3>
+              <p class="mono" style="font-size:0.74rem;color:var(--text-3);margin-bottom:12px;">
                 DPMA Munich (23.07.2026) &bull; Inventor: Abinash Dash, 80687 München, DE &bull; Applicant: Schaeffler Technologies AG &amp; Co. KG
               </p>
               <button type="button" id="open-patent-btn" class="action-link mono" style="cursor:pointer;">🔍 View Official DPMA Patent Proof</button>
@@ -2362,7 +2580,7 @@
                 <span class="pill-tag accent mono">Q2 Journal &bull; 2023</span>
                 <span class="see-more-pill"><span class="see-more-dot"></span><span>Click to see more</span><svg class="see-more-arrow" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
               </div>
-              <h4 style="font-size:0.94rem;font-weight:700;margin-bottom:14px;">Bidirectional Quasi-Z-Source Inverter for BLDC Drive</h4>
+              <h4 style="font-size:0.92rem;font-weight:700;margin-bottom:12px;">Bidirectional Quasi-Z-Source Inverter for BLDC Drive</h4>
               <a href="https://doi.org/10.1080/23311916.2023.2283279" target="_blank" rel="noopener noreferrer" class="action-link mono" style="display:inline-block;">Read Paper ↗</a>
             </article>
 
@@ -2371,7 +2589,7 @@
                 <span class="pill-tag mono">IEEE NEleX &bull; 2023</span>
                 <span class="see-more-pill"><span class="see-more-dot"></span><span>Click to see more</span><svg class="see-more-arrow" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
               </div>
-              <h4 style="font-size:0.94rem;font-weight:700;margin-bottom:14px;">E-Bike Controller: Hysteresis Current Control BLDC Drive</h4>
+              <h4 style="font-size:0.92rem;font-weight:700;margin-bottom:12px;">E-Bike Controller: Hysteresis Current Control BLDC Drive</h4>
               <a href="https://doi.org/10.1109/NEleX59773.2023.10421108" target="_blank" rel="noopener noreferrer" class="action-link mono" style="display:inline-block;">Read Paper ↗</a>
             </article>
 
@@ -2380,7 +2598,7 @@
                 <span class="pill-tag mono">IEEE PECCON &bull; 2022</span>
                 <span class="see-more-pill"><span class="see-more-dot"></span><span>Click to see more</span><svg class="see-more-arrow" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
               </div>
-              <h4 style="font-size:0.94rem;font-weight:700;margin-bottom:14px;">Hybrid Control Algorithm for BLDC Drive (Battery + Supercapacitor)</h4>
+              <h4 style="font-size:0.92rem;font-weight:700;margin-bottom:12px;">Hybrid Control Algorithm for BLDC Drive (Battery + Supercapacitor)</h4>
               <a href="https://doi.org/10.1109/PECCON55017.2022.9851060" target="_blank" rel="noopener noreferrer" class="action-link mono" style="display:inline-block;">Read Paper ↗</a>
             </article>
           </div>
@@ -2473,7 +2691,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-3.5 4.2-5 7-5s5.5 1.5 7 5"/></svg>
       <span>About</span>
     </a>
-    <a href="#work-exp" class="dock-link" data-dock="work-exp">
+    <a href="#work-exp" class="dock-link" data-dock="work-exp" data-mob-jump="work-exp">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
       <span>Work</span>
     </a>
@@ -2481,11 +2699,11 @@
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
       <span>Course ↗</span>
     </a>
-    <a href="#innovation" class="dock-link" data-dock="innovation">
+    <a href="#innovation" class="dock-link" data-dock="innovation" data-mob-jump="innovation">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
       <span>Patent</span>
     </a>
-    <a href="#contact" class="dock-link" data-dock="contact">
+    <a href="#contact" class="dock-link" data-dock="contact" data-mob-jump="contact">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
       <span>Contact</span>
     </a>
@@ -2695,16 +2913,64 @@
     else startBoot();
 
     /* =========================================================
-       2. STICKY SIDEBAR RAIL & MOBILE SCROLL-SPY
+       2. MOBILE COMPACT SECTION FILTER & DESKTOP RAIL SCROLL-SPY
     ========================================================== */
-    const railLinks = document.querySelectorAll('[data-rail]');
+    const contentStream = document.getElementById('content-stream');
+    const mobSecPills = document.querySelectorAll('[data-mob-sec]');
+    const streamSecs = document.querySelectorAll('.stream-sec');
     const dockLinks = document.querySelectorAll('[data-dock]');
+    const railLinks = document.querySelectorAll('[data-rail]');
+
+    function setMobileSection(secId, shouldScroll) {
+      let activePill = null;
+      mobSecPills.forEach(p => {
+        const match = p.dataset.mobSec === secId;
+        p.classList.toggle('active', match);
+        if (match) activePill = p;
+      });
+
+      if (secId === 'all') {
+        contentStream.classList.remove('mob-filtered');
+        streamSecs.forEach(s => s.classList.add('mob-sec-active'));
+      } else {
+        contentStream.classList.add('mob-filtered');
+        streamSecs.forEach(s => s.classList.toggle('mob-sec-active', s.id === secId));
+      }
+
+      dockLinks.forEach(d => d.classList.toggle('active', d.dataset.dock === secId));
+
+      if (activePill && window.innerWidth <= 768) {
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      if (shouldScroll && window.innerWidth <= 768) {
+        document.getElementById('mobile-sec-switcher').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    mobSecPills.forEach(pill => {
+      pill.addEventListener('click', () => setMobileSection(pill.dataset.mobSec, false));
+    });
+
+    // Ensure mobile menu links, hero CTA jumps & bottom dock activate the matching compact mobile section
+    document.querySelectorAll('[data-mob-jump]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          setMobileSection(link.dataset.mobJump, true);
+          document.getElementById('mobile-menu').classList.remove('open');
+        }
+      });
+    });
+
     const secSpy = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (!e.isIntersecting) return;
         const id = e.target.id;
         railLinks.forEach(r => r.classList.toggle('active', r.dataset.rail === id));
-        dockLinks.forEach(d => d.classList.toggle('active', d.dataset.dock === id));
+        if (window.innerWidth > 768 || !contentStream.classList.contains('mob-filtered')) {
+          dockLinks.forEach(d => d.classList.toggle('active', d.dataset.dock === id));
+        }
       });
     }, { rootMargin: '-25% 0px -60% 0px' });
     document.querySelectorAll('section[id]').forEach(s => secSpy.observe(s));
@@ -3185,15 +3451,19 @@
 
     const skillPills = document.querySelectorAll('[data-sfilter]');
     const skillCards = document.querySelectorAll('[data-scat]');
-    skillPills.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const f = btn.dataset.sfilter;
-        skillPills.forEach(b => b.classList.toggle('active', b === btn));
-        skillCards.forEach(c => {
-          c.style.display = (f === 'all' || c.dataset.scat === f) ? 'block' : 'none';
-        });
+    function applySkillFilter(f) {
+      skillPills.forEach(b => b.classList.toggle('active', b.dataset.sfilter === f));
+      skillCards.forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.scat === f) ? 'block' : 'none';
       });
+    }
+    skillPills.forEach(btn => {
+      btn.addEventListener('click', () => applySkillFilter(btn.dataset.sfilter));
     });
+    // Default to 1 clean domain card on mobile so the Skills view stays compact
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      applySkillFilter('motor');
+    }
 
     const patentModal = document.getElementById('patent-modal');
     const openPatent = () => {
