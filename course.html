@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Abinash Dash Academy — Verified Engineer Login, OTP Security, Free EV PMSM Course & Upcoming PMSM FOC Modelling Course." />
+  <meta name="description" content="Abinash Dash Academy — Verified Engineer Login, Email OTP Security, Free EV PMSM Course & Upcoming PMSM FOC Modelling Course." />
   <title>Abinash Dash Academy — Login & Courses | Abinash Dash</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EAD%3C/text%3E%3C/svg%3E" />
@@ -182,7 +182,7 @@
     }
 
     /* =========================================================
-       1. AUTHENTICATION VIEW (LOGIN, SIGN UP, OTP & FORGOT PASS)
+       1. AUTHENTICATION VIEW (LOGIN, SIGN UP, EMAIL OTP & FORGOT PASS)
     ========================================================== */
     .auth-stage {
       flex: 1;
@@ -470,15 +470,6 @@
       font-size: 0.78rem;
       color: var(--text-2);
       line-height: 1.5;
-    }
-
-    .otp-status-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--ok);
     }
 
     /* =========================================================
@@ -924,7 +915,7 @@
   </header>
 
   <!-- =========================================================
-       VIEW 1: AUTHENTICATION PORTAL (LOGIN / SIGN UP / OTP / FORGOT PASSWORD)
+       VIEW 1: AUTHENTICATION PORTAL (LOGIN / SIGN UP / EMAIL OTP / FORGOT PASSWORD)
   ========================================================== -->
   <main id="auth-view" class="auth-stage">
     <div class="auth-layout">
@@ -937,7 +928,7 @@
           </div>
           <h1>Master <span class="grad-txt">EV Motor Control</span> &amp; FOC Engineering</h1>
           <p>
-            Verified engineering portal with dual Email &amp; Mobile OTP security, instant official enrollment receipts, and Tier-1 automotive PMSM control training.
+            Verified engineering portal with Email OTP security, instant official enrollment receipts, and Tier-1 automotive PMSM control training.
           </p>
         </div>
 
@@ -998,7 +989,7 @@
           </div>
 
           <div class="field">
-            <label for="su-phone">Mobile Number (Mandatory OTP Verification)</label>
+            <label for="su-phone">Mobile Number</label>
             <div class="phone-group">
               <select id="su-country" aria-label="Country Code">
                 <option value="+91" selected>🇮🇳 +91 (IN)</option>
@@ -1032,14 +1023,14 @@
           </div>
 
           <div id="signup-err" class="auth-error"></div>
-          <button type="submit" id="signup-submit-btn" class="primary-btn">Send Email &amp; Mobile OTPs →</button>
+          <button type="submit" id="signup-submit-btn" class="primary-btn">Send Email OTP →</button>
         </form>
 
-        <!-- 1C. MANDATORY DUAL OTP VERIFICATION STEP (EMAIL OTP + MOBILE OTP) -->
+        <!-- 1C. MANDATORY EMAIL OTP VERIFICATION STEP -->
         <form id="otp-verify-form" class="form-stack hidden">
           <div class="auth-info-box">
-            <strong>Mandatory Dual Verification</strong><br />
-            Enter the 6-digit verification codes dispatched to <strong id="otp-target-email"></strong> and <strong id="otp-target-phone"></strong>.
+            <strong>Mandatory Email Verification</strong><br />
+            Enter the 6-digit verification code dispatched to <strong id="otp-target-email"></strong>.
           </div>
 
           <div class="field">
@@ -1047,18 +1038,13 @@
             <input type="text" id="input-email-otp" class="mono" placeholder="Enter 6-digit Email OTP" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" required />
           </div>
 
-          <div class="field">
-            <label for="input-sms-otp">Mobile SMS OTP (6 Digits)</label>
-            <input type="text" id="input-sms-otp" class="mono" placeholder="Enter 6-digit Mobile OTP" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" required />
-          </div>
-
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <button type="button" id="resend-otp-btn" class="link-btn">Resend OTP Codes</button>
+            <button type="button" id="resend-otp-btn" class="link-btn">Resend Email OTP</button>
             <button type="button" id="back-to-signup-btn" class="link-btn" style="color:var(--text-3);">← Edit Details</button>
           </div>
 
           <div id="otp-err" class="auth-error"></div>
-          <button type="submit" id="verify-otp-btn" class="primary-btn">Verify Both OTPs &amp; Activate Account →</button>
+          <button type="submit" id="verify-otp-btn" class="primary-btn">Verify Email OTP &amp; Activate Account →</button>
         </form>
 
         <!-- 1D. FORGOT PASSWORD RECOVERY FLOW (VIA REGISTERED EMAIL USER ID) -->
@@ -1424,7 +1410,7 @@
 
   <script>
     /* =====================================================================
-       LIVE PRODUCTION DISPATCH CONFIGURATION (EMAILJS & SMS WEBHOOK)
+       LIVE PRODUCTION DISPATCH CONFIGURATION (EMAILJS)
        ---------------------------------------------------------------------
        1. Create a free account at https://www.emailjs.com/
        2. Add your Gmail service ("abinash.dash.job@gmail.com") -> copy SERVICE_ID
@@ -1433,15 +1419,11 @@
           Subject:  {{subject}}
           Content:  {{message_body}}
           -> copy TEMPLATE_ID and your PUBLIC_KEY below.
-       4. For live Mobile SMS OTPs, paste your Cloudflare Worker / Fast2SMS /
-          MSG91 / Make.com webhook URL into SMS_WEBHOOK_URL (receives JSON
-          { phone: "+919876543210", otp: "123456", message: "..." }).
     ====================================================================== */
     const LIVE_CONFIG = {
       EMAILJS_PUBLIC_KEY: 'Ub-RczOjdOFaKOTeO',    // e.g. 'user_xxxxxxxxxxxxxxxx'
       EMAILJS_SERVICE_ID: 'service_mz2zymx',    // e.g. 'service_xxxxxxx'
       EMAILJS_TEMPLATE_ID: 'template_uvlpo1g',   // e.g. 'template_xxxxxxx'
-      SMS_WEBHOOK_URL: '',       // e.g. 'https://your-worker.workers.dev/send-sms'
       RAZORPAY_KEY_ID: ''        // Optional for future paid courses
     };
 
@@ -1496,27 +1478,6 @@
       }
     }
 
-    /* Real-Time Mobile SMS OTP Sender via Configured SMS Gateway Webhook */
-    async function sendRealSmsOtp({ fullPhone, otp }) {
-      if (!LIVE_CONFIG.SMS_WEBHOOK_URL) {
-        return { ok: false, reason: 'SMS_WEBHOOK_NOT_SET' };
-      }
-      try {
-        const res = await fetch(LIVE_CONFIG.SMS_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            phone: fullPhone,
-            otp: otp,
-            message: `${otp} is your Abinash Dash Academy mobile verification OTP. Valid for 10 minutes.`
-          })
-        });
-        return { ok: res.ok };
-      } catch (err) {
-        return { ok: false, reason: err.message };
-      }
-    }
-
     /* Theme Toggle */
     const themeBtn = document.getElementById('theme-btn');
     themeBtn.addEventListener('click', () => {
@@ -1554,7 +1515,7 @@
     }
 
     /* =====================================================================
-       SIGN UP + MANDATORY EMAIL & MOBILE OTP VERIFICATION
+       SIGN UP + MANDATORY EMAIL OTP VERIFICATION
     ====================================================================== */
     const authTabsBar = document.getElementById('auth-tabs-bar');
     const guestDividerWrap = document.getElementById('guest-divider-wrap');
@@ -1581,7 +1542,7 @@
     tabLogin.addEventListener('click', () => showAuthPanel('login'));
     tabSignup.addEventListener('click', () => showAuthPanel('signup'));
 
-    async function dispatchSignupOtps(record) {
+    async function dispatchSignupEmailOtp(record) {
       const emailSubject = `${record.emailOtp} is your Abinash Dash Academy Email Verification Code`;
       const emailBody =
 `Dear ${record.name},
@@ -1591,21 +1552,23 @@ Thank you for registering at Abinash Dash Academy.
 Your 6-digit Email Verification OTP is: ${record.emailOtp}
 (Valid for 10 minutes)
 
-Please enter both your Email OTP and Mobile SMS OTP on the verification screen to activate your engineering account.
+Please enter this Email OTP on the verification screen to activate your engineering account.
 
 Warm regards,
 Abinash Dash Academy
 Powered by PelMach Private Limited`;
 
-      const [emailRes, smsRes] = await Promise.all([
-        sendRealEmail({ toEmail: record.email, toName: record.name, subject: emailSubject, bodyText: emailBody }),
-        sendRealSmsOtp({ fullPhone: record.fullPhone, otp: record.smsOtp })
-      ]);
+      const emailRes = await sendRealEmail({
+        toEmail: record.email,
+        toName: record.name,
+        subject: emailSubject,
+        bodyText: emailBody
+      });
 
-      if (!emailRes.ok || !smsRes.ok) {
-        showToast('Configure LIVE_CONFIG API keys in course.html for live carrier delivery.');
+      if (!emailRes.ok) {
+        showToast('Configure LIVE_CONFIG EmailJS keys in course.html for live email delivery.');
       } else {
-        showToast('Verification OTPs dispatched to your Email & Mobile!');
+        showToast('Verification OTP sent to ' + record.email);
       }
     }
 
@@ -1643,7 +1606,7 @@ Powered by PelMach Private Limited`;
 
       const btn = document.getElementById('signup-submit-btn');
       btn.disabled = true;
-      btn.textContent = 'Dispatching OTPs...';
+      btn.textContent = 'Dispatching Email OTP...';
 
       const passHash = await hashPassword(pass);
       pendingSignup = {
@@ -1652,25 +1615,22 @@ Powered by PelMach Private Limited`;
         fullPhone: `${country} ${phoneDigits}`,
         passHash,
         emailOtp: generateSixDigitOtp(),
-        smsOtp: generateSixDigitOtp(),
         expiresAt: Date.now() + 10 * 60 * 1000
       };
 
-      await dispatchSignupOtps(pendingSignup);
+      await dispatchSignupEmailOtp(pendingSignup);
 
       btn.disabled = false;
-      btn.textContent = 'Send Email & Mobile OTPs →';
+      btn.textContent = 'Send Email OTP →';
 
       document.getElementById('otp-target-email').textContent = pendingSignup.email;
-      document.getElementById('otp-target-phone').textContent = pendingSignup.fullPhone;
       document.getElementById('input-email-otp').value = '';
-      document.getElementById('input-sms-otp').value = '';
       document.getElementById('otp-err').textContent = '';
 
-      if (!LIVE_CONFIG.EMAILJS_PUBLIC_KEY || !LIVE_CONFIG.SMS_WEBHOOK_URL) {
+      if (!LIVE_CONFIG.EMAILJS_PUBLIC_KEY || !LIVE_CONFIG.EMAILJS_SERVICE_ID || !LIVE_CONFIG.EMAILJS_TEMPLATE_ID) {
         document.getElementById('otp-err').style.color = 'var(--warn)';
         document.getElementById('otp-err').textContent =
-          'Gateway API keys pending in LIVE_CONFIG — connect EmailJS & SMS Webhook in course.html for live OTP delivery.';
+          'EmailJS keys pending in LIVE_CONFIG — connect EmailJS in course.html for live Email OTP delivery.';
       }
       showAuthPanel('otp');
     });
@@ -1678,9 +1638,8 @@ Powered by PelMach Private Limited`;
     document.getElementById('resend-otp-btn').addEventListener('click', async () => {
       if (!pendingSignup) return;
       pendingSignup.emailOtp = generateSixDigitOtp();
-      pendingSignup.smsOtp = generateSixDigitOtp();
       pendingSignup.expiresAt = Date.now() + 10 * 60 * 1000;
-      await dispatchSignupOtps(pendingSignup);
+      await dispatchSignupEmailOtp(pendingSignup);
     });
 
     document.getElementById('back-to-signup-btn').addEventListener('click', () => showAuthPanel('signup'));
@@ -1691,19 +1650,14 @@ Powered by PelMach Private Limited`;
       errEl.style.color = 'var(--danger)';
 
       if (!pendingSignup || Date.now() > pendingSignup.expiresAt) {
-        errEl.textContent = 'OTP expired. Please click Resend OTP Codes.';
+        errEl.textContent = 'OTP expired. Please click Resend Email OTP.';
         return;
       }
 
       const enteredEmailOtp = document.getElementById('input-email-otp').value.trim();
-      const enteredSmsOtp = document.getElementById('input-sms-otp').value.trim();
 
       if (enteredEmailOtp !== pendingSignup.emailOtp) {
         errEl.textContent = 'Incorrect Email OTP. Please check your inbox and try again.';
-        return;
-      }
-      if (enteredSmsOtp !== pendingSignup.smsOtp) {
-        errEl.textContent = 'Incorrect Mobile SMS OTP. Please check your phone and try again.';
         return;
       }
 
@@ -1714,7 +1668,6 @@ Powered by PelMach Private Limited`;
         phone: pendingSignup.fullPhone,
         passHash: pendingSignup.passHash,
         emailVerified: true,
-        phoneVerified: true,
         createdAt: new Date().toISOString(),
         enrolled: {},
         receipts: {}
@@ -1942,7 +1895,6 @@ Abinash Dash Academy`
         ? '<span>Guest Mode: Instant Classroom Preview (Sign Up for Official Email Receipt)</span>'
         : '<span>✓ Instant Official Receipt &amp; Congratulatory Email to Registered Mail ID</span>';
 
-      // Show Receipt quick-view button in header only for registered enrolled users
       viewReceiptNavBtn.classList.toggle('hidden', isGuest || !hasFree);
 
       setTimeout(() => sizeWave('foc-wave'), 30);
@@ -1979,7 +1931,7 @@ Abinash Dash Academy`
       document.getElementById('rcp-date-txt').textContent = `Issued: ${receiptObj.issuedAt}`;
       document.getElementById('rcp-bill-name').textContent = user.name;
       document.getElementById('rcp-bill-email').textContent = `User ID: ${user.email}`;
-      document.getElementById('rcp-bill-phone').textContent = `Mobile: ${user.phone || 'Verified'}`;
+      document.getElementById('rcp-bill-phone').textContent = `Mobile: ${user.phone || '—'}`;
       document.getElementById('rcp-txn-id').textContent = receiptObj.txnId;
     }
 
@@ -1992,7 +1944,6 @@ Abinash Dash Academy`
           openClassroom('GUEST_SESSION');
           return;
         }
-        // Guest User: Direct instant access WITHOUT generating official receipt or congratulation mail
         sess.enrolled = { free: true };
         setActiveSession(sess);
         renderAppState();
