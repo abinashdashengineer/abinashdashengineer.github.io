@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Abinash Dash FOC Academy — Login, Free EV PMSM Starter Course & Upcoming PMSM FOC Modelling Course." />
-  <title>FOC Engineering Academy — Login & Courses | Abinash Dash</title>
+  <meta name="description" content="Abinash Dash Academy — Verified Engineer Login, OTP Security, Free EV PMSM Course & Upcoming PMSM FOC Modelling Course." />
+  <title>Abinash Dash Academy — Login & Courses | Abinash Dash</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EAD%3C/text%3E%3C/svg%3E" />
 
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Official Razorpay Payment Gateway SDK (Ready for Future Paid Courses) -->
+  <!-- Official Razorpay Payment Gateway SDK -->
   <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
 
   <style>
@@ -30,6 +30,7 @@
       --accent-light: #1d4ed8;
       --accent-2: #0891b2;
       --ok: #059669;
+      --warn: #d97706;
       --danger: #dc2626;
       --accent-soft: rgba(29, 78, 216, 0.08);
       --accent-border: rgba(29, 78, 216, 0.25);
@@ -58,6 +59,7 @@
       --accent-light: #60a5fa;
       --accent-2: #06b6d4;
       --ok: #10b981;
+      --warn: #f59e0b;
       --danger: #ef4444;
       --accent-soft: rgba(59, 130, 246, 0.13);
       --accent-border: rgba(59, 130, 246, 0.34);
@@ -180,21 +182,21 @@
     }
 
     /* =========================================================
-       1. AUTHENTICATION VIEW (LOGIN & SIGN UP)
+       1. AUTHENTICATION VIEW (LOGIN, SIGN UP, OTP & FORGOT PASS)
     ========================================================== */
     .auth-stage {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 36px 20px;
+      padding: 32px 20px;
     }
 
     .auth-layout {
       width: 100%;
-      max-width: 960px;
+      max-width: 1020px;
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.95fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 24px;
@@ -204,12 +206,12 @@
 
     .auth-showcase {
       background: linear-gradient(155deg, var(--accent-soft), var(--surface-2));
-      padding: 38px 34px;
+      padding: 36px 32px;
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 22px;
+      gap: 20px;
     }
 
     .academy-pill {
@@ -237,7 +239,7 @@
     }
 
     .auth-showcase h1 {
-      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.03em;
@@ -251,10 +253,7 @@
       color: transparent;
     }
 
-    .auth-showcase p {
-      font-size: 0.9rem;
-      color: var(--text-2);
-    }
+    .auth-showcase p { font-size: 0.89rem; color: var(--text-2); }
 
     #auth-wave {
       width: 100%;
@@ -265,10 +264,7 @@
       border-radius: 12px;
     }
 
-    .tier-preview-list {
-      display: grid;
-      gap: 10px;
-    }
+    .tier-preview-list { display: grid; gap: 10px; }
 
     .tier-mini {
       display: flex;
@@ -310,9 +306,9 @@
       white-space: nowrap;
     }
 
-    /* Right Auth Form Panel */
+    /* Right Form Column */
     .auth-form-panel {
-      padding: 36px 32px;
+      padding: 32px 30px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -325,7 +321,7 @@
       border: 1px solid var(--border);
       padding: 4px;
       border-radius: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .auth-tab {
@@ -350,33 +346,64 @@
     .form-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .field label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--text-2);
     }
 
-    .field input {
+    .field input,
+    .field select {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border-strong);
       background: var(--input-bg);
       color: var(--text);
       font-family: inherit;
-      font-size: 16px;
+      font-size: 15px;
       outline: none;
     }
-    .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .phone-group {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent-light);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      width: fit-content;
+    }
+    .link-btn:hover { text-decoration: underline; }
 
     .primary-btn {
       width: 100%;
@@ -386,7 +413,7 @@
       background: linear-gradient(95deg, var(--accent), var(--accent-2));
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -396,13 +423,14 @@
       transition: transform 0.16s ease, opacity 0.16s ease;
     }
     .primary-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
     .demo-divider {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 16px 0;
-      font-size: 0.72rem;
+      margin: 14px 0;
+      font-size: 0.7rem;
       color: var(--text-3);
     }
     .demo-divider::before,
@@ -421,21 +449,40 @@
       background: var(--surface-2);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
       cursor: pointer;
     }
     .ghost-btn:hover { border-color: var(--accent); color: var(--accent-light); }
 
     .auth-error {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--danger);
-      min-height: 18px;
+      min-height: 16px;
+    }
+
+    .auth-info-box {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 0.78rem;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .otp-status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ok);
     }
 
     /* =========================================================
-       2. STUDENT DASHBOARD (FREE COURSE + COMING SOON CARD)
+       2. STUDENT DASHBOARD (FREE COURSE + COMING SOON)
     ========================================================== */
     .dashboard-stage {
       flex: 1;
@@ -462,17 +509,9 @@
       letter-spacing: -0.02em;
     }
 
-    .dash-banner p {
-      font-size: 0.88rem;
-      color: var(--text-2);
-      margin-top: 3px;
-    }
+    .dash-banner p { font-size: 0.88rem; color: var(--text-2); margin-top: 3px; }
 
-    .dash-stats {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .dash-stats { display: flex; gap: 12px; flex-wrap: wrap; }
 
     .d-stat {
       background: var(--surface-2);
@@ -484,12 +523,7 @@
     .d-stat strong { display: block; font-size: 1.02rem; color: var(--accent-light); }
     .d-stat span { font-size: 0.7rem; color: var(--text-3); }
 
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
+    .filter-bar { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
 
     .f-pill {
       padding: 7px 15px;
@@ -502,11 +536,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .f-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
+    .f-pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
     .courses-grid {
       display: grid;
@@ -534,7 +564,6 @@
       box-shadow: var(--shadow);
     }
 
-    /* Preserved Previous "PMSM FOC Modelling Course — Coming Soon" Card Design */
     .course-card.coming-soon-card {
       border-color: var(--cyan-border);
       background: linear-gradient(170deg, var(--cyan-soft) 0%, var(--surface) 42%);
@@ -549,29 +578,11 @@
       margin-bottom: 12px;
     }
 
-    .c-price {
-      font-size: 1.28rem;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .c-price { font-size: 1.28rem; font-weight: 800; color: var(--text); }
+    .course-card h3 { font-size: 1.24rem; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+    .c-desc { font-size: 0.89rem; color: var(--text-2); margin-bottom: 16px; }
 
-    .course-card h3 {
-      font-size: 1.24rem;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 8px;
-    }
-
-    .c-desc {
-      font-size: 0.89rem;
-      color: var(--text-2);
-      margin-bottom: 16px;
-    }
-
-    .module-list {
-      display: grid;
-      gap: 8px;
-    }
+    .module-list { display: grid; gap: 8px; }
 
     .mod-row {
       display: flex;
@@ -586,12 +597,7 @@
       font-weight: 600;
     }
 
-    .mod-status {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--ok);
-      white-space: nowrap;
-    }
+    .mod-status { font-size: 0.7rem; font-weight: 700; color: var(--ok); white-space: nowrap; }
 
     #foc-wave {
       width: 100%;
@@ -603,13 +609,7 @@
       margin-bottom: 16px;
     }
 
-    .topic-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 6px;
-    }
-
+    .topic-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 6px; }
     .topic-pills span {
       font-size: 0.72rem;
       font-weight: 700;
@@ -628,16 +628,9 @@
       gap: 10px;
     }
 
-    .btn-free {
-      background: var(--ok);
-      color: #ffffff;
-    }
+    .btn-free { background: var(--ok); color: #ffffff; }
 
-    .waitlist-row {
-      display: flex;
-      gap: 8px;
-    }
-
+    .waitlist-row { display: flex; gap: 8px; }
     .waitlist-input {
       flex: 1;
       min-width: 0;
@@ -647,7 +640,7 @@
       border: 1px solid var(--border-strong);
       color: var(--text);
       font-family: inherit;
-      font-size: 16px;
+      font-size: 15px;
       outline: none;
     }
     .waitlist-input:focus { border-color: var(--accent); }
@@ -672,16 +665,17 @@
       gap: 8px;
       font-size: 0.71rem;
       color: var(--text-3);
+      flex-wrap: wrap;
     }
 
     /* =========================================================
-       3. PAYMENT GATEWAY & COURSE CLASSROOM MODALS
+       3. MODALS: WELCOME CELEBRATION, CHECKOUT, OFFICIAL RECEIPT & CLASSROOM
     ========================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 5000;
-      background: rgba(15, 23, 42, 0.68);
+      background: rgba(15, 23, 42, 0.72);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: none;
@@ -693,7 +687,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 22px;
@@ -704,7 +698,7 @@
       flex-direction: column;
     }
 
-    .modal-box.player-box { max-width: 660px; }
+    .modal-box.wide-box { max-width: 680px; }
 
     .pay-header {
       background: linear-gradient(110deg, #1e3a8a, #0891b2);
@@ -716,8 +710,8 @@
       gap: 12px;
     }
 
-    .pay-header h4 { font-size: 1.04rem; font-weight: 800; }
-    .pay-header p { font-size: 0.76rem; opacity: 0.88; margin-top: 2px; }
+    .pay-header h4 { font-size: 1.08rem; font-weight: 800; }
+    .pay-header p { font-size: 0.76rem; opacity: 0.9; margin-top: 2px; }
 
     .close-x {
       background: rgba(255, 255, 255, 0.16);
@@ -732,7 +726,7 @@
     }
 
     .pay-body {
-      padding: 20px 22px;
+      padding: 22px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -749,7 +743,6 @@
       align-items: center;
       gap: 10px;
     }
-
     .order-summary strong { font-size: 1.15rem; color: var(--ok); }
 
     .gateway-methods-preview {
@@ -757,7 +750,6 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
-
     .gm-chip {
       padding: 8px 6px;
       border-radius: 9px;
@@ -768,6 +760,90 @@
       font-weight: 700;
       color: var(--text-2);
     }
+
+    /* Official Tax / Enrollment Receipt Document Styling */
+    .receipt-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 22px;
+      font-size: 0.82rem;
+    }
+
+    .rcp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #1d4ed8;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .rcp-brand { font-size: 1.05rem; font-weight: 800; color: #0f172a; }
+    .rcp-sub { font-size: 0.72rem; color: #475569; }
+
+    .rcp-paid-stamp {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #dcfce7;
+      border: 1px solid #16a34a;
+      color: #15803d;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .rcp-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.76rem;
+    }
+
+    .rcp-meta-grid strong { display: block; color: #64748b; font-size: 0.67rem; text-transform: uppercase; }
+
+    .rcp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+    }
+
+    .rcp-table th {
+      background: #f1f5f9;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      color: #475569;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .rcp-table td {
+      padding: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .rcp-total-row td {
+      font-weight: 800;
+      background: #f8fafc;
+      border-top: 1.5px solid #94a3b8;
+    }
+
+    .congrats-letter {
+      background: var(--surface-2);
+      border-left: 3px solid var(--ok);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.84rem;
+      color: var(--text-2);
+      line-height: 1.62;
+    }
+
+    .congrats-letter strong { color: var(--text); }
 
     .toast {
       position: fixed;
@@ -799,18 +875,25 @@
       color: var(--text-3);
     }
 
-    @media (max-width: 860px) {
+    @media print {
+      body * { visibility: hidden; }
+      #receipt-printable, #receipt-printable * { visibility: visible; }
+      #receipt-printable { position: fixed; inset: 0; border: none; padding: 24px; }
+    }
+
+    @media (max-width: 880px) {
       .auth-layout,
       .courses-grid { grid-template-columns: 1fr; }
-      .auth-showcase { border-right: none; border-bottom: 1px solid var(--border); padding: 26px 22px; }
-      .auth-form-panel { padding: 26px 22px; }
+      .auth-showcase { border-right: none; border-bottom: 1px solid var(--border); padding: 24px 20px; }
+      .auth-form-panel { padding: 24px 20px; }
     }
 
     @media (max-width: 560px) {
       .topbar-inner { padding: 0 14px; height: 58px; }
       .brand span:last-child { font-size: 0.88rem; }
-      .dash-banner { padding: 18px; }
-      .course-card { padding: 18px; }
+      .row-2, .rcp-meta-grid { grid-template-columns: 1fr; }
+      .phone-group { grid-template-columns: 118px minmax(0, 1fr); }
+      .dash-banner, .course-card { padding: 18px; }
       .waitlist-row { flex-direction: column; }
       .waitlist-btn { width: 100%; min-height: 44px; }
       .toast { left: 14px; right: 14px; bottom: 16px; text-align: center; }
@@ -830,8 +913,9 @@
       <div class="top-actions">
         <div id="nav-user-chip" class="user-chip mono hidden">
           <span>●</span>
-          <span id="nav-user-name">Student</span>
+          <span id="nav-user-name">Learner</span>
         </div>
+        <button type="button" id="view-receipt-nav-btn" class="pill-btn mono hidden">🧾 Receipt</button>
         <button type="button" id="logout-btn" class="pill-btn mono hidden">Logout</button>
         <button type="button" id="theme-btn" class="pill-btn mono">☀️ Light</button>
         <a href="index.html" class="pill-btn mono">← Portfolio</a>
@@ -840,20 +924,20 @@
   </header>
 
   <!-- =========================================================
-       VIEW 1: LOGIN & SIGN UP AUTHENTICATION GATE
+       VIEW 1: AUTHENTICATION PORTAL (LOGIN / SIGN UP / OTP / FORGOT PASSWORD)
   ========================================================== -->
   <main id="auth-view" class="auth-stage">
     <div class="auth-layout">
-      <!-- Left Course Overview Panel -->
+      <!-- Left Academy Overview -->
       <div class="auth-showcase">
         <div>
           <div class="academy-pill mono">
             <span class="pulse-dot"></span>
-            <span>EV Motor Control Portal</span>
+            <span>Abinash Dash Academy</span>
           </div>
-          <h1>Learn <span class="grad-txt">PMSM &amp; FOC Control</span> Engineering</h1>
+          <h1>Master <span class="grad-txt">EV Motor Control</span> &amp; FOC Engineering</h1>
           <p>
-            Sign in or create your learner account to enroll in the free starter track and register for the upcoming flagship PMSM FOC Modelling Course.
+            Verified engineering portal with dual Email &amp; Mobile OTP security, instant official enrollment receipts, and Tier-1 automotive PMSM control training.
           </p>
         </div>
 
@@ -871,61 +955,168 @@
         </div>
       </div>
 
-      <!-- Right Login / Sign Up Form -->
+      <!-- Right Dynamic Auth Forms -->
       <div class="auth-form-panel">
-        <div class="auth-tabs" role="tablist">
-          <button type="button" class="auth-tab active" id="tab-login">Login</button>
+        <div id="auth-tabs-bar" class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tab-login">Sign In</button>
           <button type="button" class="auth-tab" id="tab-signup">Sign Up</button>
         </div>
 
-        <!-- Login Form -->
+        <!-- 1A. SIGN IN FORM (USER ID = EMAIL ID) -->
         <form id="login-form" class="form-stack">
           <div class="field">
-            <label for="login-email">Email Address</label>
-            <input type="email" id="login-email" placeholder="engineer@company.com" required />
+            <label for="login-email">User ID (Email Address)</label>
+            <input type="email" id="login-email" placeholder="engineer@company.com" autocomplete="username" required />
           </div>
           <div class="field">
-            <label for="login-pass">Password</label>
-            <input type="password" id="login-pass" placeholder="••••••••" required minlength="4" />
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label for="login-pass">Password</label>
+              <button type="button" id="open-forgot-btn" class="link-btn">Forgot Password?</button>
+            </div>
+            <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password" required />
           </div>
           <div id="login-err" class="auth-error"></div>
-          <button type="submit" class="primary-btn">Login to Academy →</button>
+          <button type="submit" id="login-submit-btn" class="primary-btn">Sign In to Academy →</button>
         </form>
 
-        <!-- Sign Up Form -->
+        <!-- 1B. SIGN UP FORM (CONFIRM EMAIL, CONFIRM PASSWORD & COUNTRY CODE MOBILE) -->
         <form id="signup-form" class="form-stack hidden">
           <div class="field">
-            <label for="signup-name">Full Name</label>
-            <input type="text" id="signup-name" placeholder="Your full name" required />
+            <label for="su-name">Full Name</label>
+            <input type="text" id="su-name" placeholder="e.g., Abinash Dash" autocomplete="name" required />
           </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="su-email">Email Address (User ID)</label>
+              <input type="email" id="su-email" placeholder="you@domain.com" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="su-email-confirm">Confirm Email Address</label>
+              <input type="email" id="su-email-confirm" placeholder="Re-enter email" autocomplete="off" required />
+            </div>
+          </div>
+
           <div class="field">
-            <label for="signup-email">Email Address</label>
-            <input type="email" id="signup-email" placeholder="engineer@company.com" required />
+            <label for="su-phone">Mobile Number (Mandatory OTP Verification)</label>
+            <div class="phone-group">
+              <select id="su-country" aria-label="Country Code">
+                <option value="+91" selected>🇮🇳 +91 (IN)</option>
+                <option value="+49">🇩🇪 +49 (DE)</option>
+                <option value="+1">🇺🇸 +1 (US/CA)</option>
+                <option value="+44">🇬🇧 +44 (UK)</option>
+                <option value="+33">🇫🇷 +33 (FR)</option>
+                <option value="+81">🇯🇵 +81 (JP)</option>
+                <option value="+82">🇰🇷 +82 (KR)</option>
+                <option value="+65">🇸🇬 +65 (SG)</option>
+                <option value="+971">🇦🇪 +971 (UAE)</option>
+                <option value="+61">🇦🇺 +61 (AU)</option>
+                <option value="+46">🇸🇪 +46 (SE)</option>
+                <option value="+39">🇮🇹 +39 (IT)</option>
+                <option value="+31">🇳🇱 +31 (NL)</option>
+                <option value="+41">🇨🇭 +41 (CH)</option>
+              </select>
+              <input type="tel" id="su-phone" placeholder="9876543210" pattern="[0-9]{6,15}" title="Enter 6 to 15 digits without spaces" required />
+            </div>
           </div>
-          <div class="field">
-            <label for="signup-pass">Create Password</label>
-            <input type="password" id="signup-pass" placeholder="Minimum 6 characters" required minlength="6" />
+
+          <div class="row-2">
+            <div class="field">
+              <label for="su-pass">Create Password</label>
+              <input type="password" id="su-pass" placeholder="Min. 6 characters" minlength="6" autocomplete="new-password" required />
+            </div>
+            <div class="field">
+              <label for="su-pass-confirm">Confirm Password</label>
+              <input type="password" id="su-pass-confirm" placeholder="Re-enter password" minlength="6" autocomplete="new-password" required />
+            </div>
           </div>
+
           <div id="signup-err" class="auth-error"></div>
-          <button type="submit" class="primary-btn">Create Account &amp; Continue →</button>
+          <button type="submit" id="signup-submit-btn" class="primary-btn">Send Email &amp; Mobile OTPs →</button>
         </form>
 
-        <div class="demo-divider mono">OR INSTANT PREVIEW</div>
-        <button type="button" id="demo-login-btn" class="ghost-btn mono">⚡ Continue with Demo Engineer Account</button>
+        <!-- 1C. MANDATORY DUAL OTP VERIFICATION STEP (EMAIL OTP + MOBILE OTP) -->
+        <form id="otp-verify-form" class="form-stack hidden">
+          <div class="auth-info-box">
+            <strong>Mandatory Dual Verification</strong><br />
+            Enter the 6-digit verification codes dispatched to <strong id="otp-target-email"></strong> and <strong id="otp-target-phone"></strong>.
+          </div>
+
+          <div class="field">
+            <label for="input-email-otp">Email OTP (6 Digits)</label>
+            <input type="text" id="input-email-otp" class="mono" placeholder="Enter 6-digit Email OTP" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" required />
+          </div>
+
+          <div class="field">
+            <label for="input-sms-otp">Mobile SMS OTP (6 Digits)</label>
+            <input type="text" id="input-sms-otp" class="mono" placeholder="Enter 6-digit Mobile OTP" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" required />
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <button type="button" id="resend-otp-btn" class="link-btn">Resend OTP Codes</button>
+            <button type="button" id="back-to-signup-btn" class="link-btn" style="color:var(--text-3);">← Edit Details</button>
+          </div>
+
+          <div id="otp-err" class="auth-error"></div>
+          <button type="submit" id="verify-otp-btn" class="primary-btn">Verify Both OTPs &amp; Activate Account →</button>
+        </form>
+
+        <!-- 1D. FORGOT PASSWORD RECOVERY FLOW (VIA REGISTERED EMAIL USER ID) -->
+        <div id="forgot-flow-wrap" class="form-stack hidden">
+          <div class="auth-info-box">
+            <strong>Password Recovery</strong><br />
+            Enter your registered <strong>Email ID (User ID)</strong> to receive a 6-digit password reset OTP.
+          </div>
+
+          <form id="forgot-req-form" class="form-stack">
+            <div class="field">
+              <label for="fp-email">Registered User ID (Email Address)</label>
+              <input type="email" id="fp-email" placeholder="engineer@company.com" required />
+            </div>
+            <div id="fp-req-err" class="auth-error"></div>
+            <button type="submit" id="fp-send-btn" class="primary-btn">Send Password Reset OTP →</button>
+          </form>
+
+          <form id="forgot-reset-form" class="form-stack hidden">
+            <div class="field">
+              <label for="fp-otp">6-Digit Email Reset OTP</label>
+              <input type="text" id="fp-otp" class="mono" placeholder="Enter 6-digit OTP" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" required />
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="fp-new-pass">New Password</label>
+                <input type="password" id="fp-new-pass" placeholder="Min. 6 characters" minlength="6" required />
+              </div>
+              <div class="field">
+                <label for="fp-new-pass-confirm">Confirm New Password</label>
+                <input type="password" id="fp-new-pass-confirm" placeholder="Re-enter password" minlength="6" required />
+              </div>
+            </div>
+            <div id="fp-reset-err" class="auth-error"></div>
+            <button type="submit" class="primary-btn">Reset Password &amp; Sign In →</button>
+          </form>
+
+          <button type="button" id="cancel-forgot-btn" class="link-btn" style="color:var(--text-3);">← Back to Sign In</button>
+        </div>
+
+        <div id="guest-divider-wrap">
+          <div class="demo-divider mono">OR EXPLORE AS GUEST</div>
+          <button type="button" id="guest-login-btn" class="ghost-btn mono">Continue as Guest User (No Email / Receipt)</button>
+        </div>
       </div>
     </div>
   </main>
 
   <!-- =========================================================
-       VIEW 2: AUTHENTICATED DASHBOARD (FREE COURSE + COMING SOON)
+       VIEW 2: AUTHENTICATED ACADEMY DASHBOARD
   ========================================================== -->
   <section id="dashboard-view" class="dashboard-stage hidden">
     <div class="container">
       <div class="dash-banner">
         <div>
-          <span class="mono" style="font-size:0.72rem;color:var(--accent);font-weight:800;">LEARNER DASHBOARD</span>
+          <span id="dash-role-kicker" class="mono" style="font-size:0.72rem;color:var(--accent);font-weight:800;">VERIFIED LEARNER DASHBOARD</span>
           <h2>Welcome, <span id="dash-welcome-name" class="grad-txt">Engineer</span></h2>
-          <p>Enroll in the Free EV PMSM starter course below or join the launch notification list for the upcoming PMSM FOC Modelling Course.</p>
+          <p id="dash-sub-line">Enroll in the Free EV PMSM starter course or register for early access to the upcoming flagship PMSM FOC Modelling Course.</p>
         </div>
 
         <div class="dash-stats mono">
@@ -934,13 +1125,12 @@
             <span>Active Course</span>
           </div>
           <div class="d-stat">
-            <strong id="stat-plan-badge">MEMBER</strong>
-            <span>Account Status</span>
+            <strong id="stat-plan-badge">VERIFIED</strong>
+            <span>Account Tier</span>
           </div>
         </div>
       </div>
 
-      <!-- Filter Pills -->
       <div class="filter-bar">
         <button type="button" class="f-pill active" data-cfilter="all">All Tracks (2)</button>
         <button type="button" class="f-pill" data-cfilter="free">Free Course (1)</button>
@@ -948,12 +1138,12 @@
       </div>
 
       <div class="courses-grid">
-        <!-- 1. ACTIVE FREE COURSE (WITH ₹0 GATEWAY CHECKOUT) -->
+        <!-- 1. ACTIVE FREE COURSE -->
         <article class="course-card" data-ctype="free">
           <div>
             <div class="c-top-meta">
               <span class="badge-free mono">FREE COURSE &bull; INSTANT ACCESS</span>
-              <span class="c-price mono">₹0</span>
+              <span class="c-price mono">₹0.00</span>
             </div>
 
             <h3>Foundations of EV PMSM Control &amp; Reference Frames</h3>
@@ -981,13 +1171,13 @@
             <button type="button" id="free-action-btn" class="primary-btn btn-free">
               Enroll Free via Checkout (₹0) →
             </button>
-            <div class="gateway-caption mono">
-              <span>✓ Integrated Checkout Gateway &bull; ₹0 Instant Receipt</span>
+            <div class="gateway-caption mono" id="free-card-caption">
+              <span>✓ Official Email Receipt &amp; Instant Classroom Unlock</span>
             </div>
           </div>
         </article>
 
-        <!-- 2. PRESERVED PREVIOUS "PMSM FOC MODELLING COURSE — COMING SOON" IMPLEMENTATION -->
+        <!-- 2. PRESERVED "PMSM FOC MODELLING COURSE — COMING SOON" -->
         <article class="course-card coming-soon-card" data-ctype="upcoming">
           <div>
             <div class="c-top-meta">
@@ -1019,7 +1209,7 @@
               <button type="submit" class="waitlist-btn">Notify Me →</button>
             </form>
             <div class="gateway-caption mono">
-              <span>🔔 Early-Access Launch Notification</span>
+              <span>🔔 Priority Cohort Launch Notification</span>
             </div>
           </div>
         </article>
@@ -1028,16 +1218,49 @@
   </section>
 
   <!-- =========================================================
-       INTEGRATED PAYMENT GATEWAY CHECKOUT MODAL
-       (Razorpay SDK Ready + ₹0 Free Enrollment Confirmation)
+       MODAL 1: GRAND WELCOME CONFIRMATION ON SIGN IN
   ========================================================== -->
-  <div id="payment-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Secure Payment Gateway">
+  <div id="welcome-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Welcome to Abinash Dash Academy">
+    <div class="modal-box wide-box">
+      <div class="pay-header">
+        <div>
+          <span class="mono" style="font-size:0.7rem;opacity:0.92;">⚡ EXECUTIVE ENGINEERING PORTAL</span>
+          <h4>Welcome to Abinash Dash Academy!</h4>
+          <p id="welcome-user-sub">Authenticated Session Active</p>
+        </div>
+        <button type="button" id="close-welcome-btn" class="close-x" aria-label="Close">✕</button>
+      </div>
+
+      <div class="pay-body">
+        <div class="congrats-letter" style="border-left-color:var(--accent);">
+          <p style="margin-bottom:10px;">
+            <strong id="welcome-salutation">Dear Engineer,</strong>
+          </p>
+          <p style="margin-bottom:10px;">
+            Welcome to <strong>Abinash Dash Academy</strong> — an uncompromising, industry-grade learning ecosystem where textbook electrical equations transform into real-world <strong>800 V automotive traction inverter mastery</strong>! You have stepped into a high-precision engineering hub built directly from Tier-1 EV powertrain R&amp;D, published German Patent innovation, and hands-on Infineon AURIX motor-control execution.
+          </p>
+          <p>
+            <strong>🚀 Spotlight — Upcoming Flagship Release:</strong> Get ready for our landmark <strong>PMSM FOC Modelling Course</strong> launching soon! You will build complete closed-loop Permanent Magnet Synchronous Machine (PMSM) Field-Oriented Control architectures from scratch — mastering d-q plant physics, analytical PI current/speed loop tuning, Min-Max Space Vector PWM (+15% bus utilization), dead-time compensation, and production-ready Embedded C deployment.
+          </p>
+        </div>
+
+        <button type="button" id="enter-dash-from-welcome" class="primary-btn">
+          Explore My Academy Dashboard →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: INTEGRATED CHECKOUT GATEWAY (₹0 FREE ENROLLMENT)
+  ========================================================== -->
+  <div id="payment-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Enrollment Checkout">
     <div class="modal-box">
       <div class="pay-header">
         <div>
-          <span class="mono" style="font-size:0.68rem;opacity:0.9;">PELMACH &bull; INTEGRATED CHECKOUT GATEWAY</span>
-          <h4 id="pay-course-title">Foundations of EV PMSM Control</h4>
-          <p id="pay-user-email">student@example.com</p>
+          <span class="mono" style="font-size:0.68rem;opacity:0.9;">ABINASH DASH ACADEMY &bull; CHECKOUT</span>
+          <h4>Foundations of EV PMSM Control</h4>
+          <p id="pay-user-email">Learner Checkout</p>
         </div>
         <button type="button" id="close-pay-btn" class="close-x" aria-label="Close">✕</button>
       </div>
@@ -1045,42 +1268,143 @@
       <form id="gateway-checkout-form" class="pay-body">
         <div class="order-summary">
           <div>
-            <span class="mono" style="font-size:0.68rem;color:var(--text-3);display:block;">ORDER TOTAL</span>
-            <span id="pay-plan-label" style="font-size:0.84rem;font-weight:700;">Free Starter Enrollment</span>
+            <span class="mono" style="font-size:0.68rem;color:var(--text-3);display:block;">NET PAYABLE AMOUNT</span>
+            <span style="font-size:0.84rem;font-weight:700;">Free Course Fee Waiver (100% Scholarship)</span>
           </div>
-          <strong id="pay-amount-txt" class="mono">₹0</strong>
+          <strong class="mono">₹0.00</strong>
         </div>
 
         <div>
-          <span class="mono" style="font-size:0.68rem;color:var(--text-3);display:block;margin-bottom:8px;">GATEWAY CHANNELS READY (RAZORPAY / UPI / CARDS)</span>
+          <span class="mono" style="font-size:0.68rem;color:var(--text-3);display:block;margin-bottom:8px;">GATEWAY VERIFICATION &amp; RECEIPT DISPATCH</span>
           <div class="gateway-methods-preview mono">
-            <div class="gm-chip">✓ ₹0 Free Pass</div>
-            <div class="gm-chip">UPI / QR Ready</div>
-            <div class="gm-chip">Cards / NetBank</div>
+            <div class="gm-chip">✓ ₹0 Fee Waiver</div>
+            <div class="gm-chip">Tax/Fee Receipt</div>
+            <div class="gm-chip">Email Dispatch</div>
           </div>
         </div>
 
         <button type="submit" id="confirm-pay-btn" class="primary-btn btn-free">
-          Confirm ₹0 Enrollment &amp; Generate Receipt →
+          Complete Enrollment →
         </button>
-
-        <p class="mono" style="font-size:0.68rem;color:var(--text-3);text-align:center;">
-          256-bit TLS Encrypted &bull; Instant Classroom Activation
-        </p>
       </form>
     </div>
   </div>
 
   <!-- =========================================================
-       FREE COURSE CLASSROOM MODAL
+       MODAL 3: OFFICIAL ENROLLMENT RECEIPT & CONGRATULATIONS LETTER
+       (Shown & Emailed ONLY for Registered Users — Skipped for Guests!)
+  ========================================================== -->
+  <div id="receipt-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Official Enrollment Receipt">
+    <div class="modal-box wide-box">
+      <div class="pay-header">
+        <div>
+          <span class="mono" style="font-size:0.68rem;opacity:0.92;">✓ ENROLLMENT CONFIRMED &bull; RECEIPT ISSUED</span>
+          <h4>Congratulations on Your Enrollment!</h4>
+          <p id="rcp-dispatch-status">Official receipt dispatched to your registered email address.</p>
+        </div>
+        <button type="button" id="close-rcp-btn" class="close-x" aria-label="Close">✕</button>
+      </div>
+
+      <div class="pay-body">
+        <!-- Professional Congratulatory Message -->
+        <div class="congrats-letter">
+          <p style="margin-bottom:8px;"><strong id="congrats-dear-name">Dear Abinash,</strong></p>
+          <p style="margin-bottom:8px;">
+            Congratulations on officially enrolling in <strong>Foundations of EV PMSM Control &amp; Reference Frames</strong> at <strong>Abinash Dash Academy</strong>! Your seat is now active with lifetime access.
+          </p>
+          <p>
+            Please find your official enrollment receipt below (a copy has also been transmitted to your registered email ID). Wishing you an insightful journey mastering three-phase electromagnetic control and synchronous reference-frame transformations.
+          </p>
+        </div>
+
+        <!-- Authentic Printable Online Course Tax/Fee Receipt -->
+        <div id="receipt-printable" class="receipt-sheet">
+          <div class="rcp-top">
+            <div>
+              <div class="rcp-brand">ABINASH DASH ACADEMY</div>
+              <div class="rcp-sub">Powered by PelMach Private Limited &bull; Bengaluru, Karnataka, India</div>
+              <div class="rcp-sub mono">Portal: abinashdashengineer.github.io/course.html</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="rcp-paid-stamp mono">PAID / FEE WAIVED (₹0.00)</span>
+              <div class="rcp-sub mono" style="margin-top:6px;" id="rcp-no-txt">Receipt #: INV-ADA-2026-0001</div>
+              <div class="rcp-sub mono" id="rcp-date-txt">Date: —</div>
+            </div>
+          </div>
+
+          <div class="rcp-meta-grid">
+            <div>
+              <strong>Billed To (Learner)</strong>
+              <div id="rcp-bill-name" style="font-weight:700;">—</div>
+              <div id="rcp-bill-email" class="mono" style="font-size:0.72rem;color:#334155;">—</div>
+              <div id="rcp-bill-phone" class="mono" style="font-size:0.72rem;color:#334155;">—</div>
+            </div>
+            <div>
+              <strong>Payment &amp; Transaction Details</strong>
+              <div>Payment Mode: <span class="mono">Academy Scholarship / ₹0 Gateway</span></div>
+              <div>Transaction Ref: <span class="mono" id="rcp-txn-id">—</span></div>
+              <div>SAC / Service Code: <span class="mono">999293 (Technical e-Learning)</span></div>
+            </div>
+          </div>
+
+          <table class="rcp-table">
+            <thead>
+              <tr>
+                <th>Course Description</th>
+                <th>Access Validity</th>
+                <th style="text-align:right;">Fee (INR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Foundations of EV PMSM Control &amp; Reference Frames</strong><br />
+                  <span style="font-size:0.71rem;color:#64748b;">Modules 01–03 • Rotating MMF, Clarke-Park Matrices &amp; Rotor Angle Lab</span>
+                </td>
+                <td>Lifetime</td>
+                <td class="mono" style="text-align:right;">₹999.00</td>
+              </tr>
+              <tr>
+                <td>Academy 100% Foundational Scholarship Waiver</td>
+                <td>Applied</td>
+                <td class="mono" style="text-align:right;color:#15803d;">- ₹999.00</td>
+              </tr>
+              <tr>
+                <td>Applicable Taxes (GST @ 18% on Net Payable)</td>
+                <td>—</td>
+                <td class="mono" style="text-align:right;">₹0.00</td>
+              </tr>
+              <tr class="rcp-total-row">
+                <td colspan="2">Total Amount Paid</td>
+                <td class="mono" style="text-align:right;">₹0.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;color:#64748b;flex-wrap:wrap;gap:8px;">
+            <span>Computer-generated official enrollment receipt — no physical signature required.</span>
+            <span class="mono">Authorized Signatory • Abinash Dash Academy</span>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <button type="button" id="print-rcp-btn" class="ghost-btn mono">🖨️ Download / Print PDF Receipt</button>
+          <button type="button" id="launch-from-rcp-btn" class="primary-btn btn-free">▶ Enter Classroom →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: COURSE CLASSROOM MODAL
   ========================================================== -->
   <div id="player-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Course Classroom">
-    <div class="modal-box player-box">
+    <div class="modal-box wide-box">
       <div class="pay-header">
         <div>
           <span class="mono" style="font-size:0.68rem;opacity:0.9;">FREE TRACK CLASSROOM</span>
-          <h4 id="player-title">Foundations of EV PMSM Control &amp; Reference Frames</h4>
-          <p id="player-receipt">Enrollment Ref: —</p>
+          <h4>Foundations of EV PMSM Control &amp; Reference Frames</h4>
+          <p id="player-receipt">Active Session</p>
         </div>
         <button type="button" id="close-player-btn" class="close-x" aria-label="Close">✕</button>
       </div>
@@ -1095,22 +1419,35 @@
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
   <footer class="footer">
-    &copy; 2026 Abinash Dash &bull; PMSM FOC Modelling Course &bull; <a href="index.html" style="color:var(--accent);text-decoration:none;font-weight:700;">← Back to Main Portfolio</a>
+    &copy; 2026 Abinash Dash Academy &bull; Powered by PelMach Private Limited &bull; <a href="index.html" style="color:var(--accent);text-decoration:none;font-weight:700;">← Main Portfolio</a>
   </footer>
 
   <script>
-    /* =========================================================
-       PAYMENT GATEWAY CONFIGURATION (RAZORPAY SDK READY)
-       Whenever a paid course is launched later, paste your Razorpay Key ID
-       ('rzp_live_...' or 'rzp_test_...') here and set amountInr > 0.
-    ========================================================== */
-    const RAZORPAY_KEY_ID = '';
+    /* =====================================================================
+       LIVE PRODUCTION DISPATCH CONFIGURATION (EMAILJS & SMS WEBHOOK)
+       ---------------------------------------------------------------------
+       1. Create a free account at https://www.emailjs.com/
+       2. Add your Gmail service ("abinash.dash.job@gmail.com") -> copy SERVICE_ID
+       3. Create ONE universal email template with variables:
+          To Email: {{to_email}}
+          Subject:  {{subject}}
+          Content:  {{message_body}}
+          -> copy TEMPLATE_ID and your PUBLIC_KEY below.
+       4. For live Mobile SMS OTPs, paste your Cloudflare Worker / Fast2SMS /
+          MSG91 / Make.com webhook URL into SMS_WEBHOOK_URL (receives JSON
+          { phone: "+919876543210", otp: "123456", message: "..." }).
+    ====================================================================== */
+    const LIVE_CONFIG = {
+      EMAILJS_PUBLIC_KEY: '',    // e.g. 'user_xxxxxxxxxxxxxxxx'
+      EMAILJS_SERVICE_ID: '',    // e.g. 'service_xxxxxxx'
+      EMAILJS_TEMPLATE_ID: '',   // e.g. 'template_xxxxxxx'
+      SMS_WEBHOOK_URL: '',       // e.g. 'https://your-worker.workers.dev/send-sms'
+      RAZORPAY_KEY_ID: ''        // Optional for future paid courses
+    };
 
     const FREE_COURSE = {
       id: 'free',
       title: 'Foundations of EV PMSM Control & Reference Frames',
-      amountInr: 0,
-      planLabel: 'Free Starter Enrollment (₹0)',
       lessons: [
         'Lesson 01 — 3-Phase Stator Windings & Rotating MMF Vector (18m)',
         'Lesson 02 — Deriving Clarke (abc → αβ) & Park (αβ → dq0) Matrices (24m)',
@@ -1118,7 +1455,69 @@
       ]
     };
 
-    /* 1. Theme Toggle (Starts in Light Mode) */
+    /* Cryptographically secure 6-digit OTP generator */
+    function generateSixDigitOtp() {
+      const arr = new Uint32Array(1);
+      window.crypto.getRandomValues(arr);
+      return String(100000 + (arr[0] % 900000));
+    }
+
+    /* SHA-256 Password Hashing so plain-text passwords are never stored */
+    async function hashPassword(plain) {
+      const enc = new TextEncoder().encode(plain + '::ADA_SALT_2026');
+      const buf = await window.crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    /* Real-Time Transactional Email Sender via EmailJS REST API */
+    async function sendRealEmail({ toEmail, toName, subject, bodyText }) {
+      if (!LIVE_CONFIG.EMAILJS_PUBLIC_KEY || !LIVE_CONFIG.EMAILJS_SERVICE_ID || !LIVE_CONFIG.EMAILJS_TEMPLATE_ID) {
+        return { ok: false, reason: 'EMAILJS_KEYS_NOT_SET' };
+      }
+      try {
+        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            service_id: LIVE_CONFIG.EMAILJS_SERVICE_ID,
+            template_id: LIVE_CONFIG.EMAILJS_TEMPLATE_ID,
+            user_id: LIVE_CONFIG.EMAILJS_PUBLIC_KEY,
+            template_params: {
+              to_email: toEmail,
+              to_name: toName,
+              subject: subject,
+              message_body: bodyText
+            }
+          })
+        });
+        return { ok: res.ok };
+      } catch (err) {
+        return { ok: false, reason: err.message };
+      }
+    }
+
+    /* Real-Time Mobile SMS OTP Sender via Configured SMS Gateway Webhook */
+    async function sendRealSmsOtp({ fullPhone, otp }) {
+      if (!LIVE_CONFIG.SMS_WEBHOOK_URL) {
+        return { ok: false, reason: 'SMS_WEBHOOK_NOT_SET' };
+      }
+      try {
+        const res = await fetch(LIVE_CONFIG.SMS_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone: fullPhone,
+            otp: otp,
+            message: `${otp} is your Abinash Dash Academy mobile verification OTP. Valid for 10 minutes.`
+          })
+        });
+        return { ok: res.ok };
+      } catch (err) {
+        return { ok: false, reason: err.message };
+      }
+    }
+
+    /* Theme Toggle */
     const themeBtn = document.getElementById('theme-btn');
     themeBtn.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-mode') === 'light' ? 'dark' : 'light';
@@ -1126,133 +1525,401 @@
       themeBtn.textContent = next === 'light' ? '☀️ Light' : '🌙 Dark';
     });
 
-    /* 2. Toast Notification */
+    /* Toast Helper */
     const toast = document.getElementById('toast');
     let toastTimer;
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
-    /* 3. User Accounts & Session Persistence */
-    const USERS_KEY = 'ad_academy_users_v2';
-    const SESSION_KEY = 'ad_academy_session_v2';
+    /* Persistent User Registry & Active Session */
+    const USERS_KEY = 'ada_verified_users_v3';
+    const SESSION_KEY = 'ada_active_session_v3';
 
     function getUsers() {
       try { return JSON.parse(localStorage.getItem(USERS_KEY)) || {}; }
       catch { return {}; }
     }
-    function saveUsers(users) {
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+
+    function getActiveSession() {
+      try { return JSON.parse(localStorage.getItem(SESSION_KEY)); }
+      catch { return null; }
     }
-    function getSessionEmail() {
-      return localStorage.getItem(SESSION_KEY);
-    }
-    function getCurrentUser() {
-      const email = getSessionEmail();
-      return email ? (getUsers()[email] || null) : null;
+    function setActiveSession(sessObj) {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(sessObj));
     }
 
-    /* 4. Login / Sign Up / Demo Handlers */
-    const authView = document.getElementById('auth-view');
-    const dashView = document.getElementById('dashboard-view');
-    const navUserChip = document.getElementById('nav-user-chip');
-    const navUserName = document.getElementById('nav-user-name');
-    const logoutBtn = document.getElementById('logout-btn');
-
+    /* =====================================================================
+       SIGN UP + MANDATORY EMAIL & MOBILE OTP VERIFICATION
+    ====================================================================== */
+    const authTabsBar = document.getElementById('auth-tabs-bar');
+    const guestDividerWrap = document.getElementById('guest-divider-wrap');
     const tabLogin = document.getElementById('tab-login');
     const tabSignup = document.getElementById('tab-signup');
     const loginForm = document.getElementById('login-form');
     const signupForm = document.getElementById('signup-form');
+    const otpVerifyForm = document.getElementById('otp-verify-form');
+    const forgotWrap = document.getElementById('forgot-flow-wrap');
 
-    tabLogin.addEventListener('click', () => {
-      tabLogin.classList.add('active');
-      tabSignup.classList.remove('active');
-      loginForm.classList.remove('hidden');
-      signupForm.classList.add('hidden');
-    });
+    let pendingSignup = null;
 
-    tabSignup.addEventListener('click', () => {
-      tabSignup.classList.add('active');
-      tabLogin.classList.remove('active');
-      signupForm.classList.remove('hidden');
-      loginForm.classList.add('hidden');
-    });
+    function showAuthPanel(mode) {
+      loginForm.classList.toggle('hidden', mode !== 'login');
+      signupForm.classList.toggle('hidden', mode !== 'signup');
+      otpVerifyForm.classList.toggle('hidden', mode !== 'otp');
+      forgotWrap.classList.toggle('hidden', mode !== 'forgot');
+      authTabsBar.classList.toggle('hidden', mode === 'otp' || mode === 'forgot');
+      guestDividerWrap.classList.toggle('hidden', mode === 'otp' || mode === 'forgot');
+      tabLogin.classList.toggle('active', mode === 'login');
+      tabSignup.classList.toggle('active', mode === 'signup');
+    }
 
-    signupForm.addEventListener('submit', (e) => {
+    tabLogin.addEventListener('click', () => showAuthPanel('login'));
+    tabSignup.addEventListener('click', () => showAuthPanel('signup'));
+
+    async function dispatchSignupOtps(record) {
+      const emailSubject = `${record.emailOtp} is your Abinash Dash Academy Email Verification Code`;
+      const emailBody =
+`Dear ${record.name},
+
+Thank you for registering at Abinash Dash Academy.
+
+Your 6-digit Email Verification OTP is: ${record.emailOtp}
+(Valid for 10 minutes)
+
+Please enter both your Email OTP and Mobile SMS OTP on the verification screen to activate your engineering account.
+
+Warm regards,
+Abinash Dash Academy
+Powered by PelMach Private Limited`;
+
+      const [emailRes, smsRes] = await Promise.all([
+        sendRealEmail({ toEmail: record.email, toName: record.name, subject: emailSubject, bodyText: emailBody }),
+        sendRealSmsOtp({ fullPhone: record.fullPhone, otp: record.smsOtp })
+      ]);
+
+      if (!emailRes.ok || !smsRes.ok) {
+        showToast('Configure LIVE_CONFIG API keys in course.html for live carrier delivery.');
+      } else {
+        showToast('Verification OTPs dispatched to your Email & Mobile!');
+      }
+    }
+
+    signupForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('signup-name').value.trim();
-      const email = document.getElementById('signup-email').value.trim().toLowerCase();
-      const pass = document.getElementById('signup-pass').value;
       const errEl = document.getElementById('signup-err');
+      errEl.textContent = '';
+
+      const name = document.getElementById('su-name').value.trim();
+      const email = document.getElementById('su-email').value.trim().toLowerCase();
+      const emailConfirm = document.getElementById('su-email-confirm').value.trim().toLowerCase();
+      const country = document.getElementById('su-country').value;
+      const phoneDigits = document.getElementById('su-phone').value.replace(/\D/g, '');
+      const pass = document.getElementById('su-pass').value;
+      const passConfirm = document.getElementById('su-pass-confirm').value;
+
+      if (email !== emailConfirm) {
+        errEl.textContent = 'Email Address and Confirm Email Address do not match.';
+        return;
+      }
+      if (pass !== passConfirm) {
+        errEl.textContent = 'Password and Confirm Password do not match.';
+        return;
+      }
+      if (phoneDigits.length < 6 || phoneDigits.length > 15) {
+        errEl.textContent = 'Please enter a valid mobile number (6–15 digits).';
+        return;
+      }
 
       const users = getUsers();
       if (users[email]) {
-        errEl.textContent = 'Account already exists with this email. Please login.';
+        errEl.textContent = 'An account with this Email ID already exists. Please Sign In.';
         return;
       }
-      users[email] = { name, email, pass, enrolled: {}, receipts: {} };
-      saveUsers(users);
-      localStorage.setItem(SESSION_KEY, email);
-      errEl.textContent = '';
-      renderAppState();
-      showToast('Account created! Welcome, ' + name);
+
+      const btn = document.getElementById('signup-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Dispatching OTPs...';
+
+      const passHash = await hashPassword(pass);
+      pendingSignup = {
+        name,
+        email,
+        fullPhone: `${country} ${phoneDigits}`,
+        passHash,
+        emailOtp: generateSixDigitOtp(),
+        smsOtp: generateSixDigitOtp(),
+        expiresAt: Date.now() + 10 * 60 * 1000
+      };
+
+      await dispatchSignupOtps(pendingSignup);
+
+      btn.disabled = false;
+      btn.textContent = 'Send Email & Mobile OTPs →';
+
+      document.getElementById('otp-target-email').textContent = pendingSignup.email;
+      document.getElementById('otp-target-phone').textContent = pendingSignup.fullPhone;
+      document.getElementById('input-email-otp').value = '';
+      document.getElementById('input-sms-otp').value = '';
+      document.getElementById('otp-err').textContent = '';
+
+      if (!LIVE_CONFIG.EMAILJS_PUBLIC_KEY || !LIVE_CONFIG.SMS_WEBHOOK_URL) {
+        document.getElementById('otp-err').style.color = 'var(--warn)';
+        document.getElementById('otp-err').textContent =
+          'Gateway API keys pending in LIVE_CONFIG — connect EmailJS & SMS Webhook in course.html for live OTP delivery.';
+      }
+      showAuthPanel('otp');
     });
 
-    loginForm.addEventListener('submit', (e) => {
+    document.getElementById('resend-otp-btn').addEventListener('click', async () => {
+      if (!pendingSignup) return;
+      pendingSignup.emailOtp = generateSixDigitOtp();
+      pendingSignup.smsOtp = generateSixDigitOtp();
+      pendingSignup.expiresAt = Date.now() + 10 * 60 * 1000;
+      await dispatchSignupOtps(pendingSignup);
+    });
+
+    document.getElementById('back-to-signup-btn').addEventListener('click', () => showAuthPanel('signup'));
+
+    otpVerifyForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const errEl = document.getElementById('otp-err');
+      errEl.style.color = 'var(--danger)';
+
+      if (!pendingSignup || Date.now() > pendingSignup.expiresAt) {
+        errEl.textContent = 'OTP expired. Please click Resend OTP Codes.';
+        return;
+      }
+
+      const enteredEmailOtp = document.getElementById('input-email-otp').value.trim();
+      const enteredSmsOtp = document.getElementById('input-sms-otp').value.trim();
+
+      if (enteredEmailOtp !== pendingSignup.emailOtp) {
+        errEl.textContent = 'Incorrect Email OTP. Please check your inbox and try again.';
+        return;
+      }
+      if (enteredSmsOtp !== pendingSignup.smsOtp) {
+        errEl.textContent = 'Incorrect Mobile SMS OTP. Please check your phone and try again.';
+        return;
+      }
+
+      const users = getUsers();
+      users[pendingSignup.email] = {
+        name: pendingSignup.name,
+        email: pendingSignup.email,
+        phone: pendingSignup.fullPhone,
+        passHash: pendingSignup.passHash,
+        emailVerified: true,
+        phoneVerified: true,
+        createdAt: new Date().toISOString(),
+        enrolled: {},
+        receipts: {}
+      };
+      saveUsers(users);
+
+      setActiveSession({ type: 'user', email: pendingSignup.email });
+      const createdUser = users[pendingSignup.email];
+      pendingSignup = null;
+
+      renderAppState();
+      triggerSignInWelcome(createdUser);
+    });
+
+    /* =====================================================================
+       SIGN IN + WELCOME TO ABINASH DASH ACADEMY CONFIRMATION
+    ====================================================================== */
+    const welcomeModal = document.getElementById('welcome-modal');
+
+    async function triggerSignInWelcome(user) {
+      document.getElementById('welcome-user-sub').textContent = `User ID: ${user.email} • Verified Engineer`;
+      document.getElementById('welcome-salutation').textContent = `Dear ${user.name},`;
+      welcomeModal.classList.add('open');
+
+      // Also dispatch real-time Welcome Confirmation Email
+      await sendRealEmail({
+        toEmail: user.email,
+        toName: user.name,
+        subject: 'Welcome to Abinash Dash Academy — EV Motor Control & Upcoming PMSM FOC Course!',
+        bodyText:
+`Dear ${user.name},
+
+Welcome to Abinash Dash Academy!
+
+We are thrilled to confirm your sign-in to our flagship EV Motor Control & Power Electronics engineering portal. Built from real-world 800 V automotive traction inverter engineering, published German Patent innovation, and hands-on Infineon AURIX execution, this academy is designed to elevate your practical control-systems mastery.
+
+UPCOMING FLAGSHIP RELEASE — PMSM FOC MODELLING COURSE:
+Stay tuned for our upcoming comprehensive PMSM FOC Modelling Course, where you will build closed-loop Field-Oriented Control models from d-q machine equations and PI current/speed loop tuning in MATLAB/Simulink all the way to Min-Max SVPWM, dead-time compensation, and Embedded C deployment readiness.
+
+Explore your dashboard anytime at: https://abinashdashengineer.github.io/course.html
+
+Warm regards,
+Abinash Dash
+Founder, PelMach Private Limited | Senior Discipline Engineer – Motor Control`
+      });
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('login-err');
+      errEl.textContent = '';
+
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const pass = document.getElementById('login-pass').value;
-      const errEl = document.getElementById('login-err');
+      const passHash = await hashPassword(pass);
 
       const users = getUsers();
-      if (!users[email] || users[email].pass !== pass) {
-        errEl.textContent = 'Invalid email or password. Or click Sign Up to register.';
+      const user = users[email];
+      if (!user || user.passHash !== passHash) {
+        errEl.textContent = 'Invalid User ID (Email) or Password.';
         return;
       }
-      localStorage.setItem(SESSION_KEY, email);
+
+      setActiveSession({ type: 'user', email });
+      renderAppState();
+      triggerSignInWelcome(user);
+    });
+
+    document.getElementById('close-welcome-btn').addEventListener('click', () => welcomeModal.classList.remove('open'));
+    document.getElementById('enter-dash-from-welcome').addEventListener('click', () => welcomeModal.classList.remove('open'));
+
+    /* Guest User Mode (No Welcome Email, No Receipt & No Congratulation Mail Required) */
+    document.getElementById('guest-login-btn').addEventListener('click', () => {
+      setActiveSession({ type: 'guest', name: 'Guest User', enrolled: {} });
+      renderAppState();
+      showToast('Browsing as Guest User');
+    });
+
+    /* =====================================================================
+       FORGOT PASSWORD FLOW (USER ID = REGISTERED EMAIL ADDRESS)
+    ====================================================================== */
+    let pendingReset = null;
+    const forgotReqForm = document.getElementById('forgot-req-form');
+    const forgotResetForm = document.getElementById('forgot-reset-form');
+
+    document.getElementById('open-forgot-btn').addEventListener('click', () => {
+      forgotReqForm.classList.remove('hidden');
+      forgotResetForm.classList.add('hidden');
+      document.getElementById('fp-req-err').textContent = '';
+      document.getElementById('fp-reset-err').textContent = '';
+      showAuthPanel('forgot');
+    });
+
+    document.getElementById('cancel-forgot-btn').addEventListener('click', () => showAuthPanel('login'));
+
+    forgotReqForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('fp-req-err');
       errEl.textContent = '';
-      renderAppState();
-      showToast('Signed in as ' + users[email].name);
-    });
 
-    document.getElementById('demo-login-btn').addEventListener('click', () => {
-      const demoEmail = 'demo.engineer@valeo-ev.io';
+      const email = document.getElementById('fp-email').value.trim().toLowerCase();
       const users = getUsers();
-      if (!users[demoEmail]) {
-        users[demoEmail] = {
-          name: 'EV Control Engineer',
-          email: demoEmail,
-          pass: 'demo1234',
-          enrolled: {},
-          receipts: {}
-        };
-        saveUsers(users);
+      if (!users[email]) {
+        errEl.textContent = 'No registered account found with this Email User ID.';
+        return;
       }
-      localStorage.setItem(SESSION_KEY, demoEmail);
-      renderAppState();
-      showToast('Signed in with Demo Engineer Account');
+
+      const otp = generateSixDigitOtp();
+      pendingReset = { email, otp, expiresAt: Date.now() + 10 * 60 * 1000 };
+
+      const btn = document.getElementById('fp-send-btn');
+      btn.disabled = true;
+      btn.textContent = 'Sending Reset OTP...';
+
+      await sendRealEmail({
+        toEmail: email,
+        toName: users[email].name,
+        subject: `${otp} — Password Reset OTP for Abinash Dash Academy`,
+        bodyText:
+`Dear ${users[email].name},
+
+We received a password reset request for your Abinash Dash Academy account (User ID: ${email}).
+
+Your 6-digit Password Reset OTP is: ${otp}
+(Valid for 10 minutes)
+
+If you did not request this reset, please ignore this email.
+
+Regards,
+Abinash Dash Academy`
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'Send Password Reset OTP →';
+      forgotReqForm.classList.add('hidden');
+      forgotResetForm.classList.remove('hidden');
+      showToast('Password reset OTP sent to ' + email);
     });
 
-    logoutBtn.addEventListener('click', () => {
-      localStorage.removeItem(SESSION_KEY);
+    forgotResetForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('fp-reset-err');
+      errEl.textContent = '';
+
+      if (!pendingReset || Date.now() > pendingReset.expiresAt) {
+        errEl.textContent = 'Reset OTP expired. Please request a new code.';
+        return;
+      }
+
+      const otpInput = document.getElementById('fp-otp').value.trim();
+      const newPass = document.getElementById('fp-new-pass').value;
+      const newPassConfirm = document.getElementById('fp-new-pass-confirm').value;
+
+      if (otpInput !== pendingReset.otp) {
+        errEl.textContent = 'Incorrect 6-digit Reset OTP.';
+        return;
+      }
+      if (newPass !== newPassConfirm) {
+        errEl.textContent = 'New Password and Confirm New Password do not match.';
+        return;
+      }
+
+      const users = getUsers();
+      users[pendingReset.email].passHash = await hashPassword(newPass);
+      saveUsers(users);
+
+      setActiveSession({ type: 'user', email: pendingReset.email });
+      const updatedUser = users[pendingReset.email];
+      pendingReset = null;
+
       renderAppState();
-      showToast('Logged out');
+      showToast('Password updated successfully!');
+      triggerSignInWelcome(updatedUser);
     });
 
-    /* 5. Dashboard Rendering */
+    /* =====================================================================
+       DASHBOARD RENDERING & LOGOUT
+    ====================================================================== */
+    const authView = document.getElementById('auth-view');
+    const dashView = document.getElementById('dashboard-view');
+    const navUserChip = document.getElementById('nav-user-chip');
+    const navUserName = document.getElementById('nav-user-name');
+    const viewReceiptNavBtn = document.getElementById('view-receipt-nav-btn');
+    const logoutBtn = document.getElementById('logout-btn');
     const freeBtn = document.getElementById('free-action-btn');
 
     function renderAppState() {
-      const user = getCurrentUser();
-      if (!user) {
+      const sess = getActiveSession();
+      if (!sess) {
         authView.classList.remove('hidden');
         dashView.classList.add('hidden');
         navUserChip.classList.add('hidden');
+        viewReceiptNavBtn.classList.add('hidden');
         logoutBtn.classList.add('hidden');
+        showAuthPanel('login');
         setTimeout(() => sizeWave('auth-wave'), 30);
+        return;
+      }
+
+      const isGuest = sess.type === 'guest';
+      const user = isGuest ? { name: 'Guest User', email: '', enrolled: sess.enrolled || {}, receipts: {} } : getUsers()[sess.email];
+
+      if (!user) {
+        localStorage.removeItem(SESSION_KEY);
+        renderAppState();
         return;
       }
 
@@ -1261,19 +1928,32 @@
       navUserChip.classList.remove('hidden');
       logoutBtn.classList.remove('hidden');
 
-      navUserName.textContent = user.name;
+      navUserName.textContent = isGuest ? 'Guest User' : user.name;
       document.getElementById('dash-welcome-name').textContent = user.name;
-      document.getElementById('wl-email').value = user.email;
+      document.getElementById('dash-role-kicker').textContent = isGuest ? 'GUEST PREVIEW SESSION' : `VERIFIED ENGINEER • ${user.email}`;
+      document.getElementById('wl-email').value = isGuest ? '' : user.email;
 
       const hasFree = Boolean(user.enrolled && user.enrolled.free);
       document.getElementById('stat-enrolled-count').textContent = (hasFree ? '1' : '0') + ' / 1';
-      document.getElementById('stat-plan-badge').textContent = hasFree ? 'ENROLLED' : 'MEMBER';
+      document.getElementById('stat-plan-badge').textContent = isGuest ? 'GUEST' : (hasFree ? 'ENROLLED' : 'VERIFIED');
+
       freeBtn.textContent = hasFree ? '▶ Open Free Classroom →' : 'Enroll Free via Checkout (₹0) →';
+      document.getElementById('free-card-caption').innerHTML = isGuest
+        ? '<span>Guest Mode: Instant Classroom Preview (Sign Up for Official Email Receipt)</span>'
+        : '<span>✓ Instant Official Receipt &amp; Congratulatory Email to Registered Mail ID</span>';
+
+      // Show Receipt quick-view button in header only for registered enrolled users
+      viewReceiptNavBtn.classList.toggle('hidden', isGuest || !hasFree);
 
       setTimeout(() => sizeWave('foc-wave'), 30);
     }
 
-    /* Filter Tabs */
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem(SESSION_KEY);
+      renderAppState();
+      showToast('Signed out successfully');
+    });
+
     document.querySelectorAll('[data-cfilter]').forEach(pill => {
       pill.addEventListener('click', () => {
         const f = pill.dataset.cfilter;
@@ -1285,76 +1965,159 @@
       });
     });
 
-    /* 6. Payment Gateway Checkout & Free Course Activation */
+    /* =====================================================================
+       ENROLLMENT CHECKOUT, OFFICIAL RECEIPT & CONGRATULATION EMAIL
+       (Strictly Skipped for Guest Users!)
+    ====================================================================== */
     const payModal = document.getElementById('payment-modal');
+    const receiptModal = document.getElementById('receipt-modal');
+    const playerModal = document.getElementById('player-modal');
 
-    function completeEnrollment(courseId, paymentRef) {
-      const email = getSessionEmail();
-      const users = getUsers();
-      if (!email || !users[email]) return;
-      users[email].enrolled = users[email].enrolled || {};
-      users[email].receipts = users[email].receipts || {};
-      users[email].enrolled[courseId] = true;
-      users[email].receipts[courseId] = paymentRef;
-      saveUsers(users);
-      payModal.classList.remove('open');
-      renderAppState();
-      showToast('Enrolled! Receipt: ' + paymentRef);
-      openClassroom();
+    function populateReceiptView(user, receiptObj) {
+      document.getElementById('congrats-dear-name').textContent = `Dear ${user.name},`;
+      document.getElementById('rcp-no-txt').textContent = `Receipt #: ${receiptObj.receiptNo}`;
+      document.getElementById('rcp-date-txt').textContent = `Issued: ${receiptObj.issuedAt}`;
+      document.getElementById('rcp-bill-name').textContent = user.name;
+      document.getElementById('rcp-bill-email').textContent = `User ID: ${user.email}`;
+      document.getElementById('rcp-bill-phone').textContent = `Mobile: ${user.phone || 'Verified'}`;
+      document.getElementById('rcp-txn-id').textContent = receiptObj.txnId;
     }
 
     freeBtn.addEventListener('click', () => {
-      const user = getCurrentUser();
-      if (!user) return;
+      const sess = getActiveSession();
+      if (!sess) return;
 
+      if (sess.type === 'guest') {
+        if (sess.enrolled && sess.enrolled.free) {
+          openClassroom('GUEST_SESSION');
+          return;
+        }
+        // Guest User: Direct instant access WITHOUT generating official receipt or congratulation mail
+        sess.enrolled = { free: true };
+        setActiveSession(sess);
+        renderAppState();
+        openClassroom('GUEST_PREVIEW (No Receipt Issued)');
+        return;
+      }
+
+      const user = getUsers()[sess.email];
       if (user.enrolled && user.enrolled.free) {
-        openClassroom();
+        openClassroom(user.receipts.free.receiptNo);
         return;
       }
 
-      if (RAZORPAY_KEY_ID && FREE_COURSE.amountInr > 0 && window.Razorpay) {
-        const rzp = new window.Razorpay({
-          key: RAZORPAY_KEY_ID,
-          amount: FREE_COURSE.amountInr * 100,
-          currency: 'INR',
-          name: 'Abinash Dash — FOC Academy',
-          description: FREE_COURSE.title,
-          prefill: { name: user.name, email: user.email },
-          theme: { color: '#1d4ed8' },
-          handler: function (res) {
-            completeEnrollment('free', res.razorpay_payment_id || ('RZP_' + Date.now()));
-          }
-        });
-        rzp.open();
-        return;
-      }
-
-      document.getElementById('pay-course-title').textContent = FREE_COURSE.title;
-      document.getElementById('pay-user-email').textContent = user.name + ' • ' + user.email;
-      document.getElementById('pay-plan-label').textContent = FREE_COURSE.planLabel;
-      document.getElementById('pay-amount-txt').textContent = '₹0';
+      document.getElementById('pay-user-email').textContent = `${user.name} • ${user.email}`;
       payModal.classList.add('open');
     });
 
     document.getElementById('close-pay-btn').addEventListener('click', () => payModal.classList.remove('open'));
-    payModal.addEventListener('click', (e) => { if (e.target === payModal) payModal.classList.remove('open'); });
 
-    document.getElementById('gateway-checkout-form').addEventListener('submit', (e) => {
+    document.getElementById('gateway-checkout-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = document.getElementById('confirm-pay-btn');
-      const prev = btn.textContent;
-      btn.textContent = 'Generating Gateway Receipt...';
-      btn.disabled = true;
+      const sess = getActiveSession();
+      if (!sess || sess.type === 'guest') return;
 
-      setTimeout(() => {
-        btn.disabled = false;
-        btn.textContent = prev;
-        const refId = 'FREE_GW_' + Math.random().toString(36).substring(2, 8).toUpperCase();
-        completeEnrollment('free', refId);
-      }, 500);
+      const btn = document.getElementById('confirm-pay-btn');
+      btn.disabled = true;
+      btn.textContent = 'Issuing Official Receipt & Dispatching Email...';
+
+      const users = getUsers();
+      const user = users[sess.email];
+
+      const now = new Date();
+      const dateFormatted = now.toLocaleString('en-IN', {
+        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true
+      });
+      const randSeq = Math.floor(100000 + Math.random() * 900000);
+      const receiptObj = {
+        receiptNo: `INV-ADA-${now.getFullYear()}-${randSeq}`,
+        txnId: `TXN_ADA_${Math.random().toString(36).substring(2, 10).toUpperCase()}`,
+        issuedAt: dateFormatted,
+        courseTitle: FREE_COURSE.title,
+        amountPaid: 'INR 0.00 (100% Foundational Scholarship Waiver)'
+      };
+
+      user.enrolled = user.enrolled || {};
+      user.receipts = user.receipts || {};
+      user.enrolled.free = true;
+      user.receipts.free = receiptObj;
+      saveUsers(users);
+
+      // Dispatch Authentic Congratulatory Message + Itemized Official Receipt to Registered Email ID
+      const emailResult = await sendRealEmail({
+        toEmail: user.email,
+        toName: user.name,
+        subject: `Enrollment Confirmed & Official Receipt (${receiptObj.receiptNo}) — Abinash Dash Academy`,
+        bodyText:
+`Dear ${user.name},
+
+Congratulations on officially enrolling in "${FREE_COURSE.title}" at Abinash Dash Academy!
+
+Your classroom access is now active with lifetime validity. Below is your official enrollment fee receipt for your records:
+
+------------------------------------------------------------
+OFFICIAL ENROLLMENT RECEIPT — ABINASH DASH ACADEMY
+Powered by PelMach Private Limited, Bengaluru, Karnataka
+------------------------------------------------------------
+Receipt Number   : ${receiptObj.receiptNo}
+Transaction Ref  : ${receiptObj.txnId}
+Date & Time      : ${receiptObj.issuedAt}
+Billed To        : ${user.name}
+Registered Email : ${user.email}
+Registered Phone : ${user.phone}
+SAC Code         : 999293 (Technical e-Learning Services)
+------------------------------------------------------------
+Course Enrolled  : ${FREE_COURSE.title}
+Standard Fee     : INR 999.00
+Scholarship      : - INR 999.00 (100% Waiver)
+GST (18%)        : INR 0.00
+NET AMOUNT PAID  : INR 0.00
+Payment Status   : PAID / CONFIRMED
+------------------------------------------------------------
+
+Access your classroom anytime at:
+https://abinashdashengineer.github.io/course.html
+
+Wishing you an inspiring and rigorous engineering learning journey!
+
+Warm regards,
+Abinash Dash
+Founder, Abinash Dash Academy & PelMach Private Limited`
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'Complete Enrollment →';
+      payModal.classList.remove('open');
+
+      document.getElementById('rcp-dispatch-status').textContent = emailResult.ok
+        ? `Official receipt & congratulatory mail sent to ${user.email}`
+        : `Official receipt generated for ${user.email} (Connect EmailJS keys in LIVE_CONFIG for live SMTP delivery)`;
+
+      populateReceiptView(user, receiptObj);
+      renderAppState();
+      receiptModal.classList.add('open');
     });
 
-    /* 7. Coming Soon Waitlist Notification Form */
+    viewReceiptNavBtn.addEventListener('click', () => {
+      const sess = getActiveSession();
+      if (!sess || sess.type === 'guest') return;
+      const user = getUsers()[sess.email];
+      if (user && user.receipts && user.receipts.free) {
+        populateReceiptView(user, user.receipts.free);
+        receiptModal.classList.add('open');
+      }
+    });
+
+    document.getElementById('close-rcp-btn').addEventListener('click', () => receiptModal.classList.remove('open'));
+    document.getElementById('print-rcp-btn').addEventListener('click', () => window.print());
+    document.getElementById('launch-from-rcp-btn').addEventListener('click', () => {
+      receiptModal.classList.remove('open');
+      const sess = getActiveSession();
+      const user = sess && sess.type === 'user' ? getUsers()[sess.email] : null;
+      openClassroom(user && user.receipts.free ? user.receipts.free.receiptNo : 'ACTIVE');
+    });
+
+    /* Coming Soon Waitlist Notification Form */
     document.getElementById('waitlist-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const email = document.getElementById('wl-email').value.trim();
@@ -1364,30 +2127,22 @@
       showToast('Opening email app for waitlist confirmation...');
     });
 
-    /* 8. Classroom Player Modal */
-    const playerModal = document.getElementById('player-modal');
-    function openClassroom() {
-      const user = getCurrentUser();
-      if (!user) return;
-
-      document.getElementById('player-receipt').textContent =
-        'Gateway Receipt ID: ' + ((user.receipts && user.receipts.free) || 'FREE_ACTIVE');
-
+    /* Classroom Player */
+    function openClassroom(refLabel) {
+      document.getElementById('player-receipt').textContent = 'Reference: ' + refLabel;
       document.getElementById('player-lessons').innerHTML = FREE_COURSE.lessons.map((item, i) => `
         <div class="mod-row">
           <span>${item}</span>
           <span class="mod-status mono">▶ ${i === 0 ? 'Start Lesson' : 'Ready'}</span>
         </div>
       `).join('');
-
       playerModal.classList.add('open');
       setTimeout(() => sizeWave('player-wave'), 40);
     }
 
     document.getElementById('close-player-btn').addEventListener('click', () => playerModal.classList.remove('open'));
-    playerModal.addEventListener('click', (e) => { if (e.target === playerModal) playerModal.classList.remove('open'); });
 
-    /* 9. Live 3-Phase SVPWM Waveform Canvases */
+    /* Live 3-Phase SVPWM Waveform Canvases */
     const waveIds = ['auth-wave', 'foc-wave', 'player-wave'];
     function sizeWave(id) {
       const c = document.getElementById(id);
