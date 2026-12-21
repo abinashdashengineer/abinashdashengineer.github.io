@@ -7,7 +7,7 @@
   <title>Abinash Dash | Senior Discipline Engineer — Motor Control</title>
 
   <!-- Custom AD SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060913' stroke='%232563eb' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23f8fafc'%3EAD%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050811' stroke='%232563eb' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23f8fafc'%3EAD%3C/text%3E%3C/svg%3E" />
 
   <!-- Open Graph / LinkedIn / WhatsApp Preview Card -->
   <meta property="og:type" content="website" />
@@ -36,7 +36,7 @@
       --surface: #0d1324;
       --surface-2: #131c33;
       --surface-hover: #17223d;
-      --nav-bg: rgba(5, 8, 17, 0.86);
+      --nav-bg: rgba(5, 8, 17, 0.90);
 
       --text: #f8fafc;
       --text-2: #cbd5e1;
@@ -54,7 +54,7 @@
       --cyan-border: rgba(6, 182, 212, 0.30);
       --badge-bg: rgba(148, 163, 184, 0.15);
 
-      --border: rgba(148, 163, 184, 0.11);
+      --border: rgba(148, 163, 184, 0.12);
       --border-strong: rgba(148, 163, 184, 0.22);
       --input-bg: rgba(5, 8, 17, 0.85);
 
@@ -70,7 +70,7 @@
       --surface: #ffffff;
       --surface-2: #f1f5f9;
       --surface-hover: #f8fafc;
-      --nav-bg: rgba(255, 255, 255, 0.90);
+      --nav-bg: rgba(255, 255, 255, 0.92);
 
       --text: #0f172a;
       --text-2: #334155;
@@ -101,7 +101,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 82px;
+      scroll-padding-top: 78px;
       -webkit-text-size-adjust: 100%;
     }
 
@@ -141,11 +141,15 @@
     }
 
     /* =========================================================
-       2. RADIAL PMSM ROTOR & FLUX-DIAL EV INTRO
+       2. RADIAL PMSM ROTOR & FLUX-DIAL EV INTRO (100dvh SAFE)
     ========================================================== */
     .boot-screen {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100vh;
+      height: 100dvh;
       z-index: 9999;
       background: radial-gradient(circle at 50% 48%, #0b152c 0%, #050812 58%, #020409 100%);
       color: #f8fafc;
@@ -153,7 +157,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 22px 24px 28px;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px));
       overflow: hidden;
       transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
     }
@@ -161,7 +165,7 @@
     .boot-screen.done {
       opacity: 0;
       visibility: hidden;
-      transform: scale(1.05);
+      transform: scale(1.04);
       pointer-events: none;
     }
 
@@ -180,7 +184,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       position: relative;
       z-index: 3;
     }
@@ -189,14 +193,14 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(14, 20, 38, 0.72);
+      background: rgba(14, 20, 38, 0.76);
       border: 1px solid rgba(59, 130, 246, 0.32);
       backdrop-filter: blur(10px);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: #93c5fd;
     }
 
@@ -210,24 +214,20 @@
     }
 
     .boot-skip {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #e2e8f0;
-      padding: 7px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(10px);
-      transition: all 0.2s ease;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .boot-skip:hover {
-      background: #3b82f6;
-      border-color: #3b82f6;
-      color: #ffffff;
-    }
+    .boot-skip:hover { background: #3b82f6; border-color: #3b82f6; color: #ffffff; }
 
     .boot-center-hud {
       position: relative;
@@ -242,15 +242,15 @@
     }
 
     .boot-kicker {
-      font-size: 0.66rem;
-      letter-spacing: 0.22em;
+      font-size: 0.64rem;
+      letter-spacing: 0.2em;
       color: #38bdf8;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .boot-rpm-num {
-      font-size: clamp(2.35rem, 6vw, 3.8rem);
+      font-size: clamp(2.1rem, 5.6vw, 3.7rem);
       font-weight: 800;
       line-height: 1;
       letter-spacing: -0.04em;
@@ -261,23 +261,23 @@
     }
 
     .boot-unit {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       letter-spacing: 0.18em;
       color: #8695ad;
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
     .boot-mini-pills {
       display: flex;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .boot-mini-pills span {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.82);
       border: 1px solid rgba(56, 189, 248, 0.25);
       color: #cbd5e1;
     }
@@ -286,25 +286,25 @@
 
     .boot-bottom {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       position: relative;
       z-index: 3;
       text-align: center;
     }
 
     .boot-owner {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
-      letter-spacing: 0.18em;
-      margin-bottom: 5px;
+      letter-spacing: 0.16em;
+      margin-bottom: 4px;
     }
 
     .boot-owner span { color: #60a5fa; }
 
     .boot-status-txt {
-      font-size: 0.71rem;
+      font-size: 0.69rem;
       color: #8695ad;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       min-height: 16px;
     }
 
@@ -342,7 +342,7 @@
       font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
     .see-more-pill::after {
@@ -398,7 +398,7 @@
     }
 
     /* =========================================================
-       4. STICKY EXECUTIVE NAVBAR
+       4. STICKY EXECUTIVE NAVBAR (FIXED IOS BACKDROP DROPDOWN BUG)
     ========================================================== */
     .scroll-bar {
       position: fixed;
@@ -523,7 +523,6 @@
       color: #ffffff;
       white-space: nowrap;
     }
-    .nav-resume-btn:hover { opacity: 0.92; }
 
     .menu-btn {
       display: none;
@@ -532,15 +531,15 @@
       color: var(--text);
       border-radius: 8px;
       width: 38px;
-      height: 36px;
-      font-size: 1rem;
+      height: 38px;
+      font-size: 1.05rem;
       cursor: pointer;
       align-items: center;
       justify-content: center;
     }
 
     /* =========================================================
-       5. COMPACT HERO + LAYERED PORTRAIT (ZERO TEXT OVER PHOTO)
+       5. COMPACT HERO + CLEAN LAYERED PORTRAIT
     ========================================================== */
     .hero { padding: 40px 0 34px; }
 
@@ -557,6 +556,7 @@
       border-radius: 22px;
       padding: 32px;
       box-shadow: var(--shadow);
+      min-width: 0;
     }
 
     .hero-top-meta {
@@ -605,7 +605,7 @@
     .viewer-sep { width: 1px; height: 11px; background: var(--border-strong); }
 
     .hero h1 {
-      font-size: clamp(2.35rem, 4.6vw, 3.5rem);
+      font-size: clamp(2.25rem, 4.6vw, 3.5rem);
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1.06;
@@ -615,7 +615,7 @@
     .accent-text { color: var(--accent); }
 
     .hero-tagline {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       font-weight: 600;
       color: var(--accent-2);
       margin-bottom: 16px;
@@ -629,7 +629,6 @@
       margin-bottom: 22px;
       cursor: pointer;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -794,6 +793,7 @@
       padding: 17px 19px;
       box-shadow: var(--shadow-sm);
       transition: border-color 0.18s ease, transform 0.18s ease;
+      min-width: 0;
     }
 
     .kpi-card.highlight-kpi {
@@ -805,7 +805,7 @@
     .kpi-card:hover { border-color: var(--accent-border); transform: translateY(-2px); }
 
     .kpi-num {
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       font-weight: 800;
       color: var(--accent-light);
       display: flex;
@@ -894,7 +894,7 @@
     .m-icon.green { background: rgba(16, 185, 129, 0.15); color: var(--ok); }
 
     /* =========================================================
-       7. FIXED 7-TAB DOSSIER HUB (ZERO SIDELINED PATENT TAB!)
+       7. DOSSIER HUB (7-COL DESKTOP / ALL-VISIBLE 2-COL GRID MOBILE)
     ========================================================== */
     .dossier-hub {
       padding: 50px 0 54px;
@@ -930,7 +930,7 @@
     }
 
     .hub-header h2 {
-      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -942,7 +942,6 @@
       margin-top: 4px;
     }
 
-    /* Desktop: 7 Equal-Proportioned Segmented Columns -> Never Clips "Patent & Papers"! */
     .dossier-tabs-wrap {
       background: var(--surface);
       border: 1px solid var(--border-strong);
@@ -951,7 +950,7 @@
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 5px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -1013,7 +1012,7 @@
 
     .dossier-pane {
       display: none;
-      animation: paneFade 0.26s ease;
+      animation: paneFade 0.25s ease;
     }
 
     .dossier-pane.active { display: block; }
@@ -1038,7 +1037,7 @@
     .interactive-card:hover {
       border-color: var(--accent-border);
       background: var(--surface-hover);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow);
     }
 
@@ -1088,7 +1087,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 212px;
+      min-height: 210px;
       padding: 20px;
     }
 
@@ -1116,7 +1115,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 192px;
+      min-height: 190px;
       padding: 18px;
     }
 
@@ -1158,7 +1157,7 @@
       color: var(--ok);
     }
     .bench-content { padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
-    .bench-content h3 { font-size: 1.08rem; font-weight: 800; }
+    .bench-content h3 { font-size: 1.06rem; font-weight: 800; }
     .bench-actions {
       display: flex;
       justify-content: space-between;
@@ -1182,7 +1181,7 @@
     }
     .action-link:hover { background: var(--accent); color: #ffffff; }
 
-    /* PelMach Founder Banner inside Hub */
+    /* PelMach Founder Banner */
     .founder-banner {
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
@@ -1212,7 +1211,7 @@
     .stat-tile strong { display: block; font-size: 0.95rem; color: var(--accent-light); overflow-wrap: break-word; }
     .stat-tile span { font-size: 0.73rem; color: var(--text-3); display: block; margin-top: 3px; }
 
-    /* Skills Matrix Filter inside Hub */
+    /* Skills Matrix Filter */
     .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .filter-pill {
       background: var(--surface);
@@ -1240,7 +1239,7 @@
       color: var(--text-2);
     }
 
-    /* Patent Vault Card inside Hub */
+    /* Patent Vault Card */
     .patent-vault {
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) 240px;
@@ -1301,7 +1300,7 @@
     }
 
     .contact-left-col h2 {
-      font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+      font-size: clamp(1.85rem, 3.4vw, 2.7rem);
       font-weight: 800;
       line-height: 1.1;
       letter-spacing: -0.035em;
@@ -1318,6 +1317,7 @@
       color: var(--text);
       font-size: 0.94rem;
       font-weight: 600;
+      min-width: 0;
     }
 
     .contact-direct-icon {
@@ -1333,7 +1333,7 @@
     }
     .contact-direct-icon svg { width: 18px; height: 18px; }
 
-    .contact-direct-link { color: var(--text); text-decoration: none; word-break: break-word; }
+    .contact-direct-link { color: var(--text); text-decoration: none; word-break: break-word; min-width: 0; }
     .contact-direct-link:hover { color: var(--accent-light); }
 
     .inline-copy-icon {
@@ -1341,10 +1341,11 @@
       border: none;
       color: var(--accent-light);
       cursor: pointer;
-      padding: 4px;
+      padding: 6px;
       display: inline-grid;
       place-items: center;
       border-radius: 6px;
+      flex-shrink: 0;
     }
 
     .contact-cv-link {
@@ -1352,7 +1353,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 15px;
+      padding: 10px 15px;
       border-radius: 10px;
       background: var(--surface-2);
       border: 1px solid var(--border-strong);
@@ -1376,7 +1377,7 @@
       padding: 12px 14px;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       outline: none;
     }
 
@@ -1463,10 +1464,11 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
     .drawer-body { padding: 24px; overflow-y: auto; flex: 1; -webkit-overflow-scrolling: touch; }
-    .drawer-body h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+    .drawer-body h3 { font-size: 1.28rem; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
     .drawer-sub { font-size: 0.88rem; font-weight: 600; color: var(--accent-light); margin-bottom: 18px; }
 
     .drawer-award {
@@ -1599,7 +1601,7 @@
     .mobile-dock { display: none; }
 
     /* =========================================================
-       10. RIGOROUS RESPONSIVE BREAKPOINTS (DESKTOP, TABLET & MOBILE)
+       10. BULLETPROOF MOBILE & TABLET RESPONSIVENESS
     ========================================================== */
     @media (max-width: 1140px) {
       .nav-resume-btn { display: none; }
@@ -1610,36 +1612,16 @@
       .exp-grid, .pillars-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
-    /* Switch Dossier Tabs from 7-Col Grid to Padded Auto-Centering Strip Below 980px */
-    @media (max-width: 980px) {
-      .dossier-tabs-wrap {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x proximity;
-        padding: 6px 10px;
-        gap: 6px;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-      }
-      .dossier-tabs-wrap::-webkit-scrollbar { display: none; }
-
-      .dossier-tab {
-        flex: 0 0 auto;
-        padding: 10px 14px;
-        font-size: 0.8rem;
-        scroll-snap-align: center;
-      }
-    }
-
-    @media (max-width: 920px) {
+    @media (max-width: 960px) {
       .menu-btn { display: inline-flex; }
 
+      /* Position ABSOLUTE relative to .nav-inner (avoids iOS backdrop-filter fixed-child trap!) */
       .nav-menu {
         display: none;
-        position: fixed;
-        top: 70px;
-        left: 14px;
-        right: 14px;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 12px;
+        right: 12px;
         transform: none !important;
         background: var(--surface);
         border: 1px solid var(--border-strong);
@@ -1650,20 +1632,26 @@
         gap: 4px;
         box-shadow: var(--shadow-lg);
         z-index: 1250;
-        max-height: calc(100vh - 92px);
+        max-height: calc(100dvh - 86px);
         overflow-y: auto;
       }
       .nav-menu.open { display: flex; }
       .nav-link { width: 100%; padding: 11px 14px; font-size: 0.9rem; justify-content: space-between; }
       .nav-course-pill { margin-left: 0; justify-content: center; margin-top: 4px; }
 
+      /* Wrapped 4-Column Tablet Tab Grid (All 7 Tabs Visible at Once!) */
+      .dossier-tabs-wrap {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+
       .hero-bento,
       .founder-banner,
       .patent-vault,
       .contact-split-wrap { grid-template-columns: minmax(0, 1fr); }
 
-      .hero-portrait-wrap { order: -1; padding: 6px 14px 22px 26px; }
-      .profile-layered-rig { max-width: 228px; }
+      .hero-portrait-wrap { order: -1; padding: 6px 12px 20px 24px; }
+      .profile-layered-rig { max-width: 224px; }
 
       .kpi-grid,
       .exp-grid,
@@ -1671,43 +1659,72 @@
     }
 
     @media (max-width: 640px) {
-      html { scroll-padding-top: 70px; }
+      html { scroll-padding-top: 68px; }
       body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 
       .container { padding: 0 16px; }
       .nav-inner { padding: 0 16px; height: 58px; }
-      .nav-menu { top: 64px; left: 12px; right: 12px; }
 
-      .boot-screen { padding: 16px 16px 22px; }
-      .boot-badge { font-size: 0.61rem; padding: 5px 10px; max-width: 64vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      /* Boot Intro Mobile Safe Spacing */
+      .boot-badge { font-size: 0.6rem; padding: 5px 10px; }
+      .boot-badge span:last-child { max-width: 52vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .boot-skip { font-size: 0.68rem; padding: 6px 12px; }
-      .boot-rpm-num { font-size: 2.2rem; }
-      .boot-mini-pills span { font-size: 0.62rem; padding: 3px 8px; }
+      .boot-rpm-num { font-size: 2rem; }
+      .boot-mini-pills span { font-size: 0.6rem; padding: 3px 8px; }
 
-      .hero { padding: 18px 0 26px; }
-      .hero-main-card { padding: 20px; border-radius: 18px; }
-      .profile-layered-rig { max-width: 186px; }
+      /* Hero Mobile Polish */
+      .hero { padding: 16px 0 24px; }
+      .hero-bento { gap: 20px; }
+      .hero-main-card { padding: 18px; border-radius: 18px; }
+      .hero-portrait-wrap { padding: 4px 8px 18px 20px; }
+      .profile-layered-rig { max-width: 176px; }
       .profile-photo-shell,
-      .profile-offset-frame { border-radius: 20px 20px 74px 20px; }
-      .profile-offset-frame.frame-back-2 { transform: translate(-14px, 14px) rotate(-4deg); }
-      .profile-offset-frame.frame-back-1 { transform: translate(-7px, 7px) rotate(-2deg); }
+      .profile-offset-frame { border-radius: 18px 18px 68px 18px; }
+      .profile-offset-frame.frame-back-2 { transform: translate(-12px, 12px) rotate(-4deg); }
+      .profile-offset-frame.frame-back-1 { transform: translate(-6px, 6px) rotate(-2deg); }
 
-      .hero h1 { font-size: 1.92rem; }
-      .hero-tagline { font-size: 0.93rem; margin-bottom: 12px; }
-      .bio-trigger-card { padding: 12px 13px; margin-bottom: 16px; }
-      .bio-tags span { font-size: 0.68rem; padding: 3px 8px; }
+      .role-badge { font-size: 0.7rem; padding: 5px 10px; line-height: 1.35; border-radius: 10px; }
+      .telemetry-pill { font-size: 0.69rem; padding: 5px 10px; }
+
+      .hero h1 { font-size: 1.88rem; }
+      .hero-tagline { font-size: 0.92rem; margin-bottom: 12px; }
+
+      /* Stack Bio Tags & "Click to see more" Cleanly on Phones */
+      .bio-trigger-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 13px;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .bio-tags span { font-size: 0.69rem; padding: 4px 8px; }
 
       .btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .btn { padding: 11px 8px; font-size: 0.78rem; min-height: 44px; text-align: center; }
+      .btn { padding: 11px 8px; font-size: 0.78rem; min-height: 46px; text-align: center; }
 
-      .kpi-grid { margin-top: 16px; gap: 10px; }
-      .kpi-card { padding: 14px; }
-      .kpi-num { font-size: 1.1rem; }
+      .kpi-grid { margin-top: 14px; gap: 10px; }
+      .kpi-card { padding: 14px; border-radius: 14px; }
+      .kpi-num { font-size: 1.08rem; }
       .kpi-label { font-size: 0.73rem; }
 
-      .dossier-hub { padding: 36px 0 40px; }
-      .dossier-tabs-wrap { padding: 6px 8px; border-radius: 14px; }
-      .dossier-tab { padding: 9px 13px; font-size: 0.78rem; }
+      /* ALL-VISIBLE 2-COLUMN DOSSIER TAB GRID ON PHONES (ZERO HIDDEN TABS!) */
+      .dossier-hub { padding: 32px 0 38px; }
+      .dossier-tabs-wrap {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 6px;
+        gap: 6px;
+        border-radius: 14px;
+      }
+      .dossier-tab {
+        padding: 10px 10px;
+        font-size: 0.76rem;
+        justify-content: flex-start;
+      }
+      /* Span 7th tab ("Patent & IP") full width across bottom of 2-col grid for clean symmetry */
+      .dossier-tab:last-child {
+        grid-column: span 2;
+        justify-content: center;
+      }
 
       .exp-grid,
       .pillars-grid,
@@ -1715,33 +1732,39 @@
       .grid-3 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 
       .exp-card, .pillar-box { min-height: 0; padding: 16px; }
+      .pelmach-row { align-items: flex-start; }
+      .patent-thumb img { max-height: 145px; }
 
       .filter-row {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding-bottom: 4px;
-        scrollbar-width: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
       }
-      .filter-row::-webkit-scrollbar { display: none; }
-      .filter-pill { flex-shrink: 0; }
+      .filter-pill { text-align: center; padding: 8px 10px; font-size: 0.75rem; }
+      .filter-pill:first-child { grid-column: span 2; }
 
-      .contact-sec { padding: 36px 0 44px; }
-      .contact-split-wrap { padding: 22px 16px; gap: 26px; border-radius: 18px; }
-      .contact-direct-item { font-size: 0.86rem; gap: 10px; }
+      /* Contact Mobile Form (16px font prevents iOS Safari auto-zoom bug) */
+      .contact-sec { padding: 34px 0 42px; }
+      .contact-split-wrap { padding: 20px 16px; gap: 24px; border-radius: 18px; }
+      .contact-direct-item { font-size: 0.85rem; gap: 10px; }
+      .form-field input,
+      .form-field textarea { font-size: 16px; padding: 12px 13px; }
 
+      /* Mobile Bottom Sheet Drawer */
       .detail-drawer {
         top: auto;
         left: 0;
         right: 0;
         bottom: 0;
         width: 100%;
-        max-height: 86vh;
+        max-height: 85dvh;
         border-radius: 22px 22px 0 0;
         transform: translateY(105%);
       }
       .detail-drawer.open { transform: translateY(0); }
-      .drawer-body { padding: 20px 18px calc(26px + env(safe-area-inset-bottom, 0px)); }
+      .drawer-body { padding: 18px 16px calc(26px + env(safe-area-inset-bottom, 0px)); }
 
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
       .toast { left: 16px; right: 16px; bottom: 84px; text-align: center; }
 
       .mobile-dock {
@@ -1781,20 +1804,25 @@
       .dock-link svg { width: 16px; height: 16px; stroke: currentColor; }
       .dock-link.active { color: var(--accent-light); background: var(--accent-soft); }
     }
+
+    /* Extra-narrow phones (320px - 360px) */
+    @media (max-width: 360px) {
+      .btn-row { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .founder-stats { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- =========================================================
-       1. RADIAL PMSM ROTOR & FLUX-DIAL EV INTRO
-  ========================================================== -->
+  <!-- 1. RADIAL PMSM ROTOR & FLUX-DIAL EV INTRO -->
   <div id="boot-screen" class="boot-screen" aria-label="EV PMSM Flux Dial Initialization">
     <canvas id="boot-radial-canvas" aria-hidden="true"></canvas>
 
     <div class="boot-top mono">
       <div class="boot-badge">
         <span class="boot-live-dot"></span>
-        <span>800V PMSM TRACTION DRIVE &bull; FOC TELEMETRY</span>
+        <span>800V PMSM DRIVE &bull; FOC</span>
       </div>
       <button type="button" id="boot-skip" class="boot-skip mono">Enter Portfolio →</button>
     </div>
@@ -1851,9 +1879,7 @@
   </header>
 
   <main>
-    <!-- =========================================================
-         COMPACT HERO + CLEAN LAYERED PORTRAIT (ZERO TEXT OVER PHOTO)
-    ========================================================== -->
+    <!-- COMPACT HERO + CLEAN LAYERED PORTRAIT -->
     <section id="about" class="hero">
       <div class="container">
         <div class="hero-bento">
@@ -1874,7 +1900,6 @@
             <h1>Abinash <span class="accent-text">Dash</span></h1>
             <p class="hero-tagline">Motor Control, EV Power Electronics &amp; Embedded Systems</p>
 
-            <!-- Compact Bio Pill Row -->
             <div class="bio-trigger-card" data-open-drawer="bio" role="button" tabindex="0" aria-label="Open Full Executive Summary">
               <div class="bio-tags mono">
                 <span>4+ Yrs EV Full-Stack</span>
@@ -1911,7 +1936,6 @@
           </div>
         </div>
 
-        <!-- 4 Executive KPI Tiles -->
         <div class="kpi-grid">
           <div class="kpi-card">
             <span class="kpi-num mono">4+ Yrs</span>
@@ -1936,9 +1960,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         OVERFLOWING INFINITE SKILLS MARQUEE RIBBON
-    ========================================================== -->
+    <!-- OVERFLOWING INFINITE SKILLS MARQUEE RIBBON -->
     <div class="skills-marquee-band" aria-label="Core Engineering Skills Marquee">
       <div class="skills-marquee-viewport">
         <div class="skills-marquee-track">
@@ -1975,21 +1997,17 @@
       </div>
     </div>
 
-    <!-- =========================================================
-         FIXED 7-COLUMN INTERACTIVE EXECUTIVE DOSSIER HUB
-         (Zero Sidelined Patent Tab on Desktop or Mobile!)
-    ========================================================== -->
+    <!-- INTERACTIVE EXECUTIVE DOSSIER HUB (ALL 7 TABS VISIBLE ON DESKTOP & MOBILE!) -->
     <section id="dossier" class="dossier-hub">
       <div class="container">
         <div class="hub-header">
           <div>
             <span class="sec-eyebrow mono">Interactive Engineering Dossier</span>
             <h2>Explore Portfolio <span class="accent-text">Dimensions</span></h2>
-            <p class="hub-sub">Switch tabs below to browse sections without endless scrolling—click any card to inspect full verbatim details.</p>
+            <p class="hub-sub">Select any dimension below—tap any card to inspect full verbatim details.</p>
           </div>
         </div>
 
-        <!-- 7-Column Precision Vector Segmented Control -->
         <div class="dossier-tabs-wrap" id="dossier-tabs-wrap" role="tablist" aria-label="Portfolio Sections">
           <button type="button" class="dossier-tab active" role="tab" aria-selected="true" data-hub-tab="exp">
             <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
@@ -2220,7 +2238,7 @@
                   </svg>
                 </div>
                 <div>
-                  <h3 style="font-size:1.16rem;font-weight:800;">Founder — PelMach Private Limited</h3>
+                  <h3 style="font-size:1.14rem;font-weight:800;">Founder — PelMach Private Limited</h3>
                   <span class="mono" style="font-size:0.74rem;color:var(--text-3);">Registered Indian EdTech Entity &bull; Bengaluru &amp; Balasore, Odisha</span>
                 </div>
               </div>
@@ -2320,7 +2338,7 @@
 
           <div class="grid-2">
             <div class="interactive-card" style="cursor:default;transform:none;" data-scat="motor">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                 <h3 style="font-size:1rem;font-weight:800;">Motor Control &amp; Control Design</h3>
                 <span class="pill-tag accent mono">CORE</span>
               </div>
@@ -2333,7 +2351,7 @@
             </div>
 
             <div class="interactive-card" style="cursor:default;transform:none;" data-scat="embedded">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                 <h3 style="font-size:1rem;font-weight:800;">Embedded, Modeling &amp; HIL</h3>
                 <span class="pill-tag accent mono">MCU / MBD</span>
               </div>
@@ -2346,7 +2364,7 @@
             </div>
 
             <div class="interactive-card" style="cursor:default;transform:none;" data-scat="power">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                 <h3 style="font-size:1rem;font-weight:800;">Power Electronics, Hardware &amp; Bench Debug</h3>
                 <span class="pill-tag accent mono">HW / EMC</span>
               </div>
@@ -2360,7 +2378,7 @@
             </div>
 
             <div class="interactive-card" style="cursor:default;transform:none;" data-scat="systems">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                 <h3 style="font-size:1rem;font-weight:800;">Systems, Calibration &amp; Standards</h3>
                 <span class="pill-tag accent mono">ISO / ASPICE</span>
               </div>
@@ -2382,7 +2400,7 @@
                 <span class="pill-tag accent mono">Published German Patent &bull; DE 10 2025 102 415 A1</span>
                 <span class="see-more-pill"><span class="see-more-dot"></span><span>Click to see more</span><svg class="see-more-arrow" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
               </div>
-              <h3 style="font-size:1.12rem;font-weight:800;margin-bottom:8px;">Control Unit for Controlling an Inverter, Regenerative Braking System for a Vehicle &amp; Battery Charging Method</h3>
+              <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:8px;">Control Unit for Controlling an Inverter, Regenerative Braking System for a Vehicle &amp; Battery Charging Method</h3>
               <p class="mono" style="font-size:0.76rem;color:var(--text-3);margin-bottom:14px;">
                 DPMA Munich (23.07.2026) &bull; Inventor: Abinash Dash, 80687 München, DE &bull; Applicant: Schaeffler Technologies AG &amp; Co. KG
               </p>
@@ -2427,9 +2445,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         2-COLUMN CONTACT SECTION + FORM
-    ========================================================== -->
+    <!-- 2-COLUMN CONTACT SECTION + FORM -->
     <section id="contact" class="contact-sec">
       <div class="container">
         <div class="contact-split-wrap">
@@ -2520,7 +2536,7 @@
     <button type="button" class="dock-link" data-jump-tab="innovation">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
       <span>Patent</span>
-    </a>
+    </button>
     <a href="#contact" class="dock-link" data-dock-sec="contact">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
       <span>Contact</span>
@@ -2611,14 +2627,14 @@
     function closeBoot() {
       cancelAnimationFrame(bootRaf);
       bootScreen.classList.add('done');
-      sessionStorage.setItem('ad_booted_radial_v10', '1');
+      sessionStorage.setItem('ad_booted_radial_v11', '1');
     }
 
     function startBoot() {
       bootScreen.classList.remove('done');
       sizeRadialCanvas();
       const start = performance.now();
-      const dur = 2100;
+      const dur = 2050;
 
       function frame(now) {
         const p = Math.min((now - start) / dur, 1);
@@ -2634,19 +2650,21 @@
         const h = window.innerHeight;
         const cx = w / 2;
         const cy = h / 2;
-        const minDim = Math.min(w, h);
-        const R = Math.min(Math.max(minDim * (w < 640 ? 0.35 : 0.31), 118), 245);
+        // Mobile-safe radius clamping so ring never touches top badge or bottom progress bar
+        const maxVertR = (h - 210) * 0.42;
+        const maxHorzR = w * 0.36;
+        const R = Math.max(96, Math.min(maxVertR, maxHorzR, 240));
         const omega = now * (0.002 + eased * 0.006);
 
         rCtx.clearRect(0, 0, w, h);
 
-        const halo = rCtx.createRadialGradient(cx, cy, R * 0.35, cx, cy, R * 1.6);
+        const halo = rCtx.createRadialGradient(cx, cy, R * 0.35, cx, cy, R * 1.55);
         halo.addColorStop(0, 'rgba(59, 130, 246, 0.16)');
         halo.addColorStop(0.55, 'rgba(6, 182, 212, 0.07)');
         halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
         rCtx.fillStyle = halo;
         rCtx.beginPath();
-        rCtx.arc(cx, cy, R * 1.6, 0, Math.PI * 2);
+        rCtx.arc(cx, cy, R * 1.55, 0, Math.PI * 2);
         rCtx.fill();
 
         const ticks = 72;
@@ -2665,6 +2683,8 @@
 
         const slots = 12;
         const phaseCols = ['#3b82f6', '#06b6d4', '#10b981'];
+        const slotW = w < 640 ? 11 : 14;
+        const slotH = w < 640 ? 16 : 20;
         for (let s = 0; s < slots; s++) {
           const sAng = (s / slots) * Math.PI * 2;
           const excitation = 0.5 + 0.5 * Math.sin(omega * 2 - sAng * 2);
@@ -2673,7 +2693,7 @@
           rCtx.rotate(sAng);
           rCtx.fillStyle = phaseCols[s % 3];
           rCtx.globalAlpha = 0.18 + excitation * 0.72 * eased;
-          drawSlotRect(rCtx, -7, -10, 14, 20, 4);
+          drawSlotRect(rCtx, -slotW / 2, -slotH / 2, slotW, slotH, 4);
           rCtx.fill();
           rCtx.restore();
         }
@@ -2721,11 +2741,11 @@
 
     document.getElementById('boot-skip').addEventListener('click', closeBoot);
     document.getElementById('replay-boot').addEventListener('click', startBoot);
-    if (sessionStorage.getItem('ad_booted_radial_v10') === '1') closeBoot();
+    if (sessionStorage.getItem('ad_booted_radial_v11') === '1') closeBoot();
     else startBoot();
 
     /* =========================================================
-       2. EXECUTIVE DOSSIER TAB HUB (WITH AUTO-CENTERING ON MOBILE)
+       2. EXECUTIVE DOSSIER TAB HUB
     ========================================================== */
     const hubTabs = document.querySelectorAll('[data-hub-tab]');
     const hubPanes = document.querySelectorAll('[data-hub-pane]');
@@ -2733,25 +2753,17 @@
     const navJumpBtns = document.querySelectorAll('.navbar [data-jump-tab]');
 
     function activateDossierTab(targetKey, shouldScroll) {
-      let activeBtn = null;
       hubTabs.forEach(t => {
         const match = t.dataset.hubTab === targetKey;
         t.classList.toggle('active', match);
         t.setAttribute('aria-selected', String(match));
-        if (match) activeBtn = t;
       });
       hubPanes.forEach(p => p.classList.toggle('active', p.dataset.hubPane === targetKey));
 
-      // Sync top navbar highlight
       document.querySelectorAll('.navbar .nav-link').forEach(l => l.classList.remove('active'));
       navJumpBtns.forEach(b => {
         if (b.dataset.jumpTab === targetKey) b.classList.add('active');
       });
-
-      // On tablet/mobile scrollable tab strip, smoothly center the active pill so it's never clipped
-      if (activeBtn && window.innerWidth <= 980) {
-        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
 
       if (shouldScroll) {
         document.getElementById('dossier').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2767,7 +2779,6 @@
       btn.addEventListener('click', () => activateDossierTab(btn.dataset.jumpTab, true));
     });
 
-    /* Scroll-Spy for About / Dossier / Contact */
     const secSpy = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (!e.isIntersecting) return;
@@ -3257,7 +3268,6 @@
       scrollBar.style.width = max > 0 ? ((window.scrollY / max) * 100) + '%' : '0%';
     }, { passive: true });
 
-    /* Separate Skills Filter inside Skills Tab */
     const skillPills = document.querySelectorAll('[data-sfilter]');
     const skillCards = document.querySelectorAll('[data-scat]');
     skillPills.forEach(btn => {
@@ -3270,7 +3280,6 @@
       });
     });
 
-    /* Patent Modal */
     const patentModal = document.getElementById('patent-modal');
     const openPatent = () => {
       patentModal.classList.add('open');
