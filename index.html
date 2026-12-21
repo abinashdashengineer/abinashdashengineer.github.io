@@ -2571,3 +2571,128 @@
         const p = Math.min((now - start) / dur, 1);
         const eased = 1 - Math.pow(1 - p, 2);
         bootFill.style.width = Math.round(eased * 100) + '%';
+        bootVolts.textContent = Math.round(eased * 800);
+        bootMsg.textContent = stages[Math.min(Math.floor(p * stages.length), stages.length - 1)];
+
+        if (p < 1) bootRaf = requestAnimationFrame(step);
+        else setTimeout(closeBoot, 180);
+      }
+      bootRaf = requestAnimationFrame(step);
+    }
+
+    document.getElementById('boot-skip').addEventListener('click', closeBoot);
+    document.getElementById('replay-boot').addEventListener('click', startBoot);
+    if (sessionStorage.getItem('ad_booted_v2') === '1') closeBoot();
+    else startBoot();
+
+    /* 4. Dark / Light Mode Toggle */
+    const modeBtn = document.getElementById('mode-toggle');
+    const modeIcon = document.getElementById('mode-icon');
+    const modeLabel = document.getElementById('mode-label');
+
+    modeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-mode', next);
+      modeIcon.textContent = next === 'dark' ? '🌙' : '☀️';
+      modeLabel.textContent = next === 'dark' ? 'Dark' : 'Light';
+    });
+
+    /* 5. Dynamic Navbar Scroll Elevation, Mobile Menu, Dock & Scroll-Spy */
+    const navbar = document.getElementById('navbar');
+    const scrollBar = document.getElementById('scroll-bar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.width = max > 0 ? ((window.scrollY / max) * 100) + '%' : '0%';
+    }, { passive: true });
+
+    const navMenu = document.getElementById('nav-menu');
+    document.getElementById('menu-btn').addEventListener('click', () => navMenu.classList.toggle('open'));
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    const dockLinks = document.querySelectorAll('.dock-link');
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = '#' + e.target.id;
+          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+          dockLinks.forEach(d => d.classList.toggle('active', d.dataset.dock === id));
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+
+    /* 6. Work Experience Tabs & Mobile Expanders */
+    const expLayout = document.getElementById('exp-layout');
+    const expModeBtn = document.getElementById('exp-mode-btn');
+    document.querySelectorAll('.exp-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        expLayout.classList.remove('all-open');
+        expModeBtn.textContent = 'Show Full Timeline';
+        document.querySelectorAll('.exp-tab').forEach(t => t.classList.toggle('active', t === tab));
+        document.querySelectorAll('.exp-panel').forEach(p => p.classList.toggle('active', p.dataset.expPanel === tab.dataset.target));
+      });
+    });
+    expModeBtn.addEventListener('click', () => {
+      const open = expLayout.classList.toggle('all-open');
+      expModeBtn.textContent = open ? 'Tabbed View' : 'Show Full Timeline';
+    });
+
+    document.querySelectorAll('.mobile-expand-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panel = btn.closest('.exp-panel');
+        const collapsed = panel.classList.toggle('mobile-collapsed');
+        btn.textContent = collapsed ? btn.dataset.moreLabel : '− Show Compact Summary';
+      });
+    });
+
+    /* 7. Skills & Publications Filter Tabs */
+    const skillTabs = document.querySelectorAll('[data-sfilter]');
+    const skillCards = document.querySelectorAll('[data-scat]');
+    function filterSkills(f) {
+      skillTabs.forEach(b => b.classList.toggle('active', b.dataset.sfilter === f));
+      skillCards.forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.scat === f) ? 'block' : 'none';
+      });
+    }
+    skillTabs.forEach(btn => btn.addEventListener('click', () => filterSkills(btn.dataset.sfilter)));
+    if (window.matchMedia('(max-width: 640px)').matches) filterSkills('motor');
+
+    const pubsSubGrid = document.getElementById('pubs-sub-grid');
+    document.querySelectorAll('[data-pfilter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-pfilter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.pfilter;
+        document.querySelectorAll('[data-pcat]').forEach(c => {
+          const isPatentHero = c.classList.contains('patent-hero-card');
+          const show = (f === 'all' || c.dataset.pcat === f);
+          c.style.display = show ? (isPatentHero ? 'grid' : 'flex') : 'none';
+        });
+        if (pubsSubGrid) pubsSubGrid.style.display = (f === 'ip') ? 'none' : '';
+      });
+    });
+
+    /* 8. Patent Modal */
+    const patentModal = document.getElementById('patent-modal');
+    const openPatent = () => patentModal.classList.add('open');
+    const closePatent = () => patentModal.classList.remove('open');
+    document.getElementById('open-patent-btn').addEventListener('click', openPatent);
+    document.getElementById('patent-thumb-trigger').addEventListener('click', openPatent);
+    document.getElementById('kpi-patent-trigger').addEventListener('click', openPatent);
+    document.getElementById('close-patent-btn').addEventListener('click', closePatent);
+    patentModal.addEventListener('click', e => { if (e.target === patentModal) closePatent(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePatent(); });
+
+    /* 9. Copy Email */
+    const copyBtn = document.getElementById('copy-btn');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('abinash.dash.job@gmail.com').then(() => {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800);
+      });
+    });
+  </script>
+</body>
+</html>
