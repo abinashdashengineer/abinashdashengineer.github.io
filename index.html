@@ -7,7 +7,7 @@
   <title>Abinash Dash | Senior Discipline Engineer — Motor Control</title>
 
   <!-- Custom AD SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060913' stroke='%233b82f6' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23f8fafc'%3EAD%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060913' stroke='%232563eb' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23f8fafc'%3EAD%3C/text%3E%3C/svg%3E" />
 
   <!-- Open Graph / LinkedIn / WhatsApp Preview Card -->
   <meta property="og:type" content="website" />
@@ -27,20 +27,20 @@
 
   <style>
     /* =========================================================
-       1. EXECUTIVE MIDNIGHT SLATE & COBALT-CYAN DESIGN TOKENS
+       1. ARCHITECTURAL ENTERPRISE DESIGN SYSTEM (DARK & LIGHT)
     ========================================================== */
     :root,
     [data-mode="dark"] {
-      --bg: #060913;
-      --bg-alt: #0a0f1e;
-      --surface: #0e1426;
-      --surface-2: #141c34;
-      --surface-hover: #18223e;
-      --nav-bg: rgba(6, 9, 19, 0.86);
+      --bg: #050811;
+      --bg-alt: #090e1c;
+      --surface: #0d1324;
+      --surface-2: #131c33;
+      --surface-hover: #17223d;
+      --nav-bg: rgba(5, 8, 17, 0.86);
 
       --text: #f8fafc;
       --text-2: #cbd5e1;
-      --text-3: #8494ad;
+      --text-3: #8695ad;
 
       --accent: #3b82f6;
       --accent-light: #60a5fa;
@@ -52,54 +52,56 @@
       --accent-border: rgba(59, 130, 246, 0.34);
       --cyan-soft: rgba(6, 182, 212, 0.12);
       --cyan-border: rgba(6, 182, 212, 0.30);
+      --badge-bg: rgba(148, 163, 184, 0.15);
 
       --border: rgba(148, 163, 184, 0.11);
       --border-strong: rgba(148, 163, 184, 0.22);
-      --input-bg: rgba(5, 8, 18, 0.85);
+      --input-bg: rgba(5, 8, 17, 0.85);
 
-      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.32);
-      --shadow: 0 22px 52px -16px rgba(0, 0, 0, 0.78);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.30);
+      --shadow: 0 22px 50px -16px rgba(0, 0, 0, 0.76);
       --shadow-lg: 0 32px 80px -12px rgba(0, 0, 0, 0.92);
       --radius: 18px;
     }
 
     [data-mode="light"] {
-      --bg: #f8fafc;
-      --bg-alt: #f1f5f9;
+      --bg: #f6f8fb;
+      --bg-alt: #eef2f7;
       --surface: #ffffff;
       --surface-2: #f1f5f9;
       --surface-hover: #f8fafc;
-      --nav-bg: rgba(248, 250, 252, 0.90);
+      --nav-bg: rgba(255, 255, 255, 0.90);
 
       --text: #0f172a;
       --text-2: #334155;
       --text-3: #64748b;
 
       --accent: #1d4ed8;
-      --accent-light: #2563eb;
+      --accent-light: #1d4ed8;
       --accent-2: #0891b2;
       --ok: #059669;
       --gold: #d97706;
 
       --accent-soft: rgba(29, 78, 216, 0.08);
-      --accent-border: rgba(29, 78, 216, 0.26);
+      --accent-border: rgba(29, 78, 216, 0.25);
       --cyan-soft: rgba(8, 145, 178, 0.08);
       --cyan-border: rgba(8, 145, 178, 0.24);
+      --badge-bg: rgba(15, 23, 42, 0.08);
 
       --border: rgba(15, 23, 42, 0.09);
-      --border-strong: rgba(15, 23, 42, 0.18);
+      --border-strong: rgba(15, 23, 42, 0.17);
       --input-bg: #f8fafc;
 
       --shadow-sm: 0 2px 12px rgba(15, 23, 42, 0.05);
-      --shadow: 0 16px 40px -16px rgba(15, 23, 42, 0.10);
-      --shadow-lg: 0 26px 64px -16px rgba(15, 23, 42, 0.18);
+      --shadow: 0 16px 40px -16px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 26px 64px -16px rgba(15, 23, 42, 0.16);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 84px;
+      scroll-padding-top: 82px;
       -webkit-text-size-adjust: 100%;
     }
 
@@ -114,6 +116,8 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    body.lock-scroll { overflow: hidden; }
+
     body::before {
       content: '';
       position: fixed;
@@ -121,15 +125,15 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 75% 42% at 50% -10%, rgba(59, 130, 246, 0.15), transparent 68%),
-        radial-gradient(ellipse 55% 40% at 90% 80%, rgba(6, 182, 212, 0.08), transparent 65%);
+        radial-gradient(ellipse 75% 42% at 50% -10%, rgba(59, 130, 246, 0.13), transparent 68%),
+        radial-gradient(ellipse 55% 40% at 90% 80%, rgba(6, 182, 212, 0.07), transparent 65%);
     }
 
     .mono { font-family: 'JetBrains Mono', monospace; }
 
     .container {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
       position: relative;
@@ -137,7 +141,7 @@
     }
 
     /* =========================================================
-       2. INNOVATIVE RADIAL EV ROTOR & FLUX-DIAL INTRO (DESKTOP & MOBILE)
+       2. RADIAL PMSM ROTOR & FLUX-DIAL EV INTRO
     ========================================================== */
     .boot-screen {
       position: fixed;
@@ -151,13 +155,13 @@
       justify-content: space-between;
       padding: 22px 24px 28px;
       overflow: hidden;
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
     }
 
     .boot-screen.done {
       opacity: 0;
       visibility: hidden;
-      transform: scale(1.06);
+      transform: scale(1.05);
       pointer-events: none;
     }
 
@@ -202,11 +206,12 @@
       border-radius: 50%;
       background: #10b981;
       box-shadow: 0 0 10px #10b981;
+      flex-shrink: 0;
     }
 
     .boot-skip {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: #e2e8f0;
       padding: 7px 15px;
       border-radius: 999px;
@@ -215,6 +220,7 @@
       cursor: pointer;
       backdrop-filter: blur(10px);
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
 
     .boot-skip:hover {
@@ -223,7 +229,6 @@
       color: #ffffff;
     }
 
-    /* Center Digital Cockpit Hub Inside the Rotating Stator/Rotor Ring */
     .boot-center-hud {
       position: relative;
       z-index: 3;
@@ -245,7 +250,7 @@
     }
 
     .boot-rpm-num {
-      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-size: clamp(2.35rem, 6vw, 3.8rem);
       font-weight: 800;
       line-height: 1;
       letter-spacing: -0.04em;
@@ -258,7 +263,7 @@
     .boot-unit {
       font-size: 0.72rem;
       letter-spacing: 0.18em;
-      color: #8494ad;
+      color: #8695ad;
       margin-top: 6px;
     }
 
@@ -298,7 +303,7 @@
 
     .boot-status-txt {
       font-size: 0.71rem;
-      color: #8494ad;
+      color: #8695ad;
       margin-bottom: 10px;
       min-height: 16px;
     }
@@ -333,14 +338,12 @@
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--accent-light);
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
       transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
-
-    [data-mode="light"] .see-more-pill { color: var(--accent); }
 
     .see-more-pill::after {
       content: '';
@@ -418,7 +421,7 @@
     }
 
     .nav-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
       height: 64px;
@@ -459,15 +462,15 @@
     .nav-menu {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
     }
 
     .nav-link {
       text-decoration: none;
       color: var(--text-2);
-      font-size: 0.80rem;
+      font-size: 0.79rem;
       font-weight: 600;
-      padding: 7px 11px;
+      padding: 7px 10px;
       border-radius: 8px;
       transition: background 0.16s ease, color 0.16s ease;
       white-space: nowrap;
@@ -482,13 +485,13 @@
 
     .nav-link:hover { color: var(--text); background: var(--surface-2); }
     .nav-link.active { color: var(--accent-light); background: var(--accent-soft); }
-    [data-mode="light"] .nav-link.active { color: var(--accent); }
 
     .nav-course-pill {
       color: var(--accent-2);
       background: var(--cyan-soft);
       border: 1px solid var(--cyan-border);
       font-weight: 700;
+      margin-left: 4px;
     }
     .nav-course-pill:hover { background: var(--accent-2); color: #ffffff; }
 
@@ -514,12 +517,13 @@
       text-decoration: none;
       font-size: 0.74rem;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 8px;
       background: var(--accent);
       color: #ffffff;
       white-space: nowrap;
     }
+    .nav-resume-btn:hover { opacity: 0.92; }
 
     .menu-btn {
       display: none;
@@ -538,11 +542,11 @@
     /* =========================================================
        5. COMPACT HERO + LAYERED PORTRAIT (ZERO TEXT OVER PHOTO)
     ========================================================== */
-    .hero { padding: 42px 0 36px; }
+    .hero { padding: 40px 0 34px; }
 
     .hero-bento {
       display: grid;
-      grid-template-columns: minmax(0, 1.42fr) 330px;
+      grid-template-columns: minmax(0, 1.44fr) 325px;
       gap: 36px;
       align-items: center;
     }
@@ -598,7 +602,6 @@
     }
 
     .telemetry-pill strong { color: var(--accent-light); font-weight: 700; }
-    [data-mode="light"] .telemetry-pill strong { color: var(--accent); }
     .viewer-sep { width: 1px; height: 11px; background: var(--border-strong); }
 
     .hero h1 {
@@ -618,7 +621,6 @@
       margin-bottom: 16px;
     }
 
-    /* Compact Bio Trigger Card (Holds Key Tags on Homepage -> Opens Full Bio on Click) */
     .bio-trigger-card {
       background: var(--bg-alt);
       border: 1px solid var(--border);
@@ -668,6 +670,7 @@
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
+      font-family: inherit;
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
@@ -683,7 +686,6 @@
       border: 1px solid var(--accent-border);
       color: var(--accent-light);
     }
-    [data-mode="light"] .btn-resume { color: var(--accent); }
     .btn-resume:hover { background: var(--accent); color: #ffffff; }
 
     .btn-ghost {
@@ -704,7 +706,7 @@
     .profile-layered-rig {
       position: relative;
       width: 100%;
-      max-width: 296px;
+      max-width: 292px;
       aspect-ratio: 4 / 4.65;
     }
 
@@ -728,6 +730,10 @@
       background: rgba(13, 19, 36, 0.45);
       transform: translate(-10px, 10px) rotate(-2.2deg);
       z-index: 1;
+    }
+
+    [data-mode="light"] .profile-offset-frame.frame-back-1 {
+      background: rgba(29, 78, 216, 0.06);
     }
 
     .profile-layered-rig:hover .profile-offset-frame.frame-back-2 {
@@ -808,7 +814,6 @@
       gap: 6px;
       margin-bottom: 4px;
     }
-    [data-mode="light"] .kpi-num { color: var(--accent); }
 
     .kpi-badge-mini {
       font-size: 10px;
@@ -832,15 +837,15 @@
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       background: var(--bg-alt);
-      padding: 16px 0;
+      padding: 15px 0;
       overflow: hidden;
     }
 
     .skills-marquee-viewport {
       width: 100%;
       overflow: hidden;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
     }
 
     .skills-marquee-track {
@@ -867,7 +872,7 @@
       background: var(--surface);
       border: 1px solid var(--border-strong);
       color: var(--text);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 700;
       white-space: nowrap;
       box-shadow: var(--shadow-sm);
@@ -879,22 +884,20 @@
       border-radius: 6px;
       display: inline-grid;
       place-items: center;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 800;
       flex-shrink: 0;
     }
 
     .m-icon.cobalt { background: var(--accent-soft); color: var(--accent-light); }
-    [data-mode="light"] .m-icon.cobalt { color: var(--accent); }
     .m-icon.cyan { background: var(--cyan-soft); color: var(--accent-2); }
     .m-icon.green { background: rgba(16, 185, 129, 0.15); color: var(--ok); }
 
     /* =========================================================
-       7. INNOVATION: SINGLE-VIEW EXECUTIVE DOSSIER HUB
-          (Eliminates Long Homepage Scroll — 100% Content On-Demand!)
+       7. FIXED 7-TAB DOSSIER HUB (ZERO SIDELINED PATENT TAB!)
     ========================================================== */
     .dossier-hub {
-      padding: 52px 0 56px;
+      padding: 50px 0 54px;
     }
 
     .hub-header {
@@ -902,7 +905,7 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
@@ -939,37 +942,45 @@
       margin-top: 4px;
     }
 
-    /* Segmented Lens Switcher Bar */
+    /* Desktop: 7 Equal-Proportioned Segmented Columns -> Never Clips "Patent & Papers"! */
     .dossier-tabs-wrap {
       background: var(--surface);
       border: 1px solid var(--border-strong);
-      border-radius: 15px;
+      border-radius: 16px;
       padding: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
       margin-bottom: 26px;
       box-shadow: var(--shadow-sm);
-      scrollbar-width: none;
     }
-    .dossier-tabs-wrap::-webkit-scrollbar { display: none; }
 
     .dossier-tab {
       border: none;
       background: transparent;
       color: var(--text-2);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.77rem;
       font-weight: 700;
-      padding: 10px 15px;
-      border-radius: 10px;
+      padding: 10px 8px;
+      border-radius: 11px;
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: background 0.18s ease, color 0.18s ease;
+      justify-content: center;
+      gap: 6px;
+      min-width: 0;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .dossier-tab svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 2;
+      flex-shrink: 0;
+      opacity: 0.85;
     }
 
     .dossier-tab:hover {
@@ -983,22 +994,32 @@
       box-shadow: 0 6px 18px -6px rgba(59, 130, 246, 0.55);
     }
 
+    .dossier-tab.active svg { opacity: 1; }
+
     .tab-count {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       padding: 1px 6px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.14);
+      background: var(--badge-bg);
+      color: var(--text-2);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .dossier-tab.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
     }
 
     .dossier-pane {
       display: none;
-      animation: paneFade 0.28s ease;
+      animation: paneFade 0.26s ease;
     }
 
     .dossier-pane.active { display: block; }
 
     @keyframes paneFade {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -1045,7 +1066,6 @@
       border-color: var(--accent-border);
       color: var(--accent-light);
     }
-    [data-mode="light"] .pill-tag.accent { color: var(--accent); }
 
     .pill-tag.gold {
       background: rgba(245, 158, 11, 0.13);
@@ -1110,7 +1130,6 @@
       place-items: center;
       color: var(--accent-light);
     }
-    [data-mode="light"] .pillar-icon { color: var(--accent); }
     .pillar-icon svg { width: 20px; height: 20px; }
     .pillar-box h3 { font-size: 0.95rem; font-weight: 700; line-height: 1.35; margin: 8px 0 14px; }
 
@@ -1146,6 +1165,8 @@
       align-items: center;
       padding-top: 12px;
       border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .action-link {
@@ -1159,7 +1180,6 @@
       color: var(--accent-light);
       transition: background 0.16s ease, color 0.16s ease;
     }
-    [data-mode="light"] .action-link { color: var(--accent); }
     .action-link:hover { background: var(--accent); color: #ffffff; }
 
     /* PelMach Founder Banner inside Hub */
@@ -1190,7 +1210,6 @@
     .founder-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .stat-tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; min-width: 0; }
     .stat-tile strong { display: block; font-size: 0.95rem; color: var(--accent-light); overflow-wrap: break-word; }
-    [data-mode="light"] .stat-tile strong { color: var(--accent); }
     .stat-tile span { font-size: 0.73rem; color: var(--text-3); display: block; margin-top: 3px; }
 
     /* Skills Matrix Filter inside Hub */
@@ -1250,7 +1269,6 @@
     }
 
     .patent-thumb span { display: block; font-size: 0.7rem; font-weight: 700; color: var(--accent-light); margin-top: 8px; }
-    [data-mode="light"] .patent-thumb span { color: var(--accent); }
 
     /* =========================================================
        8. 2-COLUMN CONTACT SECTION + FORM
@@ -1313,7 +1331,6 @@
       place-items: center;
       flex-shrink: 0;
     }
-    [data-mode="light"] .contact-direct-icon { color: var(--accent); }
     .contact-direct-icon svg { width: 18px; height: 18px; }
 
     .contact-direct-link { color: var(--text); text-decoration: none; word-break: break-word; }
@@ -1329,7 +1346,6 @@
       place-items: center;
       border-radius: 6px;
     }
-    [data-mode="light"] .inline-copy-icon { color: var(--accent); }
 
     .contact-cv-link {
       margin-top: 24px;
@@ -1452,7 +1468,6 @@
     .drawer-body { padding: 24px; overflow-y: auto; flex: 1; -webkit-overflow-scrolling: touch; }
     .drawer-body h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
     .drawer-sub { font-size: 0.88rem; font-weight: 600; color: var(--accent-light); margin-bottom: 18px; }
-    [data-mode="light"] .drawer-sub { color: var(--accent); }
 
     .drawer-award {
       padding: 13px 16px;
@@ -1584,14 +1599,39 @@
     .mobile-dock { display: none; }
 
     /* =========================================================
-       10. FLAWLESS MOBILE & TABLET RESPONSIVENESS
+       10. RIGOROUS RESPONSIVE BREAKPOINTS (DESKTOP, TABLET & MOBILE)
     ========================================================== */
-    @media (max-width: 1080px) {
-      .exp-grid, .pillars-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 1140px) {
       .nav-resume-btn { display: none; }
+      .nav-link { padding: 7px 8px; font-size: 0.77rem; }
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1040px) {
+      .exp-grid, .pillars-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* Switch Dossier Tabs from 7-Col Grid to Padded Auto-Centering Strip Below 980px */
+    @media (max-width: 980px) {
+      .dossier-tabs-wrap {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        padding: 6px 10px;
+        gap: 6px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .dossier-tabs-wrap::-webkit-scrollbar { display: none; }
+
+      .dossier-tab {
+        flex: 0 0 auto;
+        padding: 10px 14px;
+        font-size: 0.8rem;
+        scroll-snap-align: center;
+      }
+    }
+
+    @media (max-width: 920px) {
       .menu-btn { display: inline-flex; }
 
       .nav-menu {
@@ -1610,9 +1650,12 @@
         gap: 4px;
         box-shadow: var(--shadow-lg);
         z-index: 1250;
+        max-height: calc(100vh - 92px);
+        overflow-y: auto;
       }
       .nav-menu.open { display: flex; }
       .nav-link { width: 100%; padding: 11px 14px; font-size: 0.9rem; justify-content: space-between; }
+      .nav-course-pill { margin-left: 0; justify-content: center; margin-top: 4px; }
 
       .hero-bento,
       .founder-banner,
@@ -1620,7 +1663,7 @@
       .contact-split-wrap { grid-template-columns: minmax(0, 1fr); }
 
       .hero-portrait-wrap { order: -1; padding: 6px 14px 22px 26px; }
-      .profile-layered-rig { max-width: 230px; }
+      .profile-layered-rig { max-width: 228px; }
 
       .kpi-grid,
       .exp-grid,
@@ -1629,41 +1672,41 @@
 
     @media (max-width: 640px) {
       html { scroll-padding-top: 70px; }
-      body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+      body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 
       .container { padding: 0 16px; }
       .nav-inner { padding: 0 16px; height: 58px; }
       .nav-menu { top: 64px; left: 12px; right: 12px; }
 
-      /* Mobile EV Radial Intro Tuning */
       .boot-screen { padding: 16px 16px 22px; }
-      .boot-badge { font-size: 0.62rem; padding: 5px 10px; }
+      .boot-badge { font-size: 0.61rem; padding: 5px 10px; max-width: 64vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .boot-skip { font-size: 0.68rem; padding: 6px 12px; }
-      .boot-rpm-num { font-size: 2.25rem; }
+      .boot-rpm-num { font-size: 2.2rem; }
       .boot-mini-pills span { font-size: 0.62rem; padding: 3px 8px; }
 
-      .hero { padding: 18px 0 28px; }
+      .hero { padding: 18px 0 26px; }
       .hero-main-card { padding: 20px; border-radius: 18px; }
-      .profile-layered-rig { max-width: 190px; }
+      .profile-layered-rig { max-width: 186px; }
       .profile-photo-shell,
-      .profile-offset-frame { border-radius: 20px 20px 76px 20px; }
-      .profile-offset-frame.frame-back-2 { transform: translate(-15px, 15px) rotate(-4deg); }
+      .profile-offset-frame { border-radius: 20px 20px 74px 20px; }
+      .profile-offset-frame.frame-back-2 { transform: translate(-14px, 14px) rotate(-4deg); }
       .profile-offset-frame.frame-back-1 { transform: translate(-7px, 7px) rotate(-2deg); }
 
-      .hero h1 { font-size: 1.95rem; }
-      .hero-tagline { font-size: 0.94rem; margin-bottom: 12px; }
+      .hero h1 { font-size: 1.92rem; }
+      .hero-tagline { font-size: 0.93rem; margin-bottom: 12px; }
       .bio-trigger-card { padding: 12px 13px; margin-bottom: 16px; }
       .bio-tags span { font-size: 0.68rem; padding: 3px 8px; }
 
       .btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .btn { padding: 11px 10px; font-size: 0.79rem; min-height: 44px; }
+      .btn { padding: 11px 8px; font-size: 0.78rem; min-height: 44px; text-align: center; }
 
       .kpi-grid { margin-top: 16px; gap: 10px; }
       .kpi-card { padding: 14px; }
-      .kpi-num { font-size: 1.12rem; }
+      .kpi-num { font-size: 1.1rem; }
       .kpi-label { font-size: 0.73rem; }
 
       .dossier-hub { padding: 36px 0 40px; }
+      .dossier-tabs-wrap { padding: 6px 8px; border-radius: 14px; }
       .dossier-tab { padding: 9px 13px; font-size: 0.78rem; }
 
       .exp-grid,
@@ -1673,9 +1716,18 @@
 
       .exp-card, .pillar-box { min-height: 0; padding: 16px; }
 
+      .filter-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .filter-row::-webkit-scrollbar { display: none; }
+      .filter-pill { flex-shrink: 0; }
+
       .contact-sec { padding: 36px 0 44px; }
-      .contact-split-wrap { padding: 22px 18px; gap: 26px; border-radius: 18px; }
-      .contact-direct-item { font-size: 0.87rem; }
+      .contact-split-wrap { padding: 22px 16px; gap: 26px; border-radius: 18px; }
+      .contact-direct-item { font-size: 0.86rem; gap: 10px; }
 
       .detail-drawer {
         top: auto;
@@ -1734,7 +1786,7 @@
 <body>
 
   <!-- =========================================================
-       1. INNOVATIVE RADIAL PMSM ROTOR & FLUX-DIAL EV INTRO
+       1. RADIAL PMSM ROTOR & FLUX-DIAL EV INTRO
   ========================================================== -->
   <div id="boot-screen" class="boot-screen" aria-label="EV PMSM Flux Dial Initialization">
     <canvas id="boot-radial-canvas" aria-hidden="true"></canvas>
@@ -1776,14 +1828,14 @@
       </a>
 
       <nav id="nav-menu" class="nav-menu">
-        <a href="#about" class="nav-link active">About</a>
+        <a href="#about" class="nav-link active" data-nav-sec="about">About</a>
         <button type="button" class="nav-link" data-jump-tab="exp">Work Exp</button>
         <button type="button" class="nav-link" data-jump-tab="benches">Testbenches</button>
         <button type="button" class="nav-link" data-jump-tab="founder">Founder</button>
         <button type="button" class="nav-link" data-jump-tab="education">Education</button>
         <button type="button" class="nav-link" data-jump-tab="skills">Skills</button>
         <button type="button" class="nav-link" data-jump-tab="innovation">Innovation</button>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#contact" class="nav-link" data-nav-sec="contact">Contact</a>
         <a href="course.html" target="_blank" rel="noopener noreferrer" class="nav-link nav-course-pill">Course ↗</a>
       </nav>
 
@@ -1822,7 +1874,7 @@
             <h1>Abinash <span class="accent-text">Dash</span></h1>
             <p class="hero-tagline">Motor Control, EV Power Electronics &amp; Embedded Systems</p>
 
-            <!-- Compact Bio Pill Row (Click to inspect full verbatim summary in slide-over sheet) -->
+            <!-- Compact Bio Pill Row -->
             <div class="bio-trigger-card" data-open-drawer="bio" role="button" tabindex="0" aria-label="Open Full Executive Summary">
               <div class="bio-tags mono">
                 <span>4+ Yrs EV Full-Stack</span>
@@ -1924,8 +1976,8 @@
     </div>
 
     <!-- =========================================================
-         SINGLE-VIEW INTERACTIVE EXECUTIVE DOSSIER HUB
-         (Keeps Homepage Ultra-Clean while Housing 100% of Sections!)
+         FIXED 7-COLUMN INTERACTIVE EXECUTIVE DOSSIER HUB
+         (Zero Sidelined Patent Tab on Desktop or Mobile!)
     ========================================================== -->
     <section id="dossier" class="dossier-hub">
       <div class="container">
@@ -1937,15 +1989,47 @@
           </div>
         </div>
 
-        <!-- 7-Dimension Segmented Console Bar -->
-        <div class="dossier-tabs-wrap" role="tablist" aria-label="Portfolio Sections">
-          <button type="button" class="dossier-tab active" role="tab" data-hub-tab="exp">💼 Work Experience <span class="tab-count mono">5</span></button>
-          <button type="button" class="dossier-tab" role="tab" data-hub-tab="pillars">⚡ 5 Reasons <span class="tab-count mono">5</span></button>
-          <button type="button" class="dossier-tab" role="tab" data-hub-tab="benches">🎛️ Workbenches <span class="tab-count mono">2</span></button>
-          <button type="button" class="dossier-tab" role="tab" data-hub-tab="founder">🚀 Founder — PelMach</button>
-          <button type="button" class="dossier-tab" role="tab" data-hub-tab="education">🎓 Education</button>
-          <button type="button" class="dossier-tab" role="tab" data-hub-tab="skills">⚙️ Skills Matrix <span class="tab-count mono">4</span></button>
-          <button type="button" class="dossier-tab" role="tab" data-hub-tab="innovation">📜 Patent &amp; Papers <span class="tab-count mono">4</span></button>
+        <!-- 7-Column Precision Vector Segmented Control -->
+        <div class="dossier-tabs-wrap" id="dossier-tabs-wrap" role="tablist" aria-label="Portfolio Sections">
+          <button type="button" class="dossier-tab active" role="tab" aria-selected="true" data-hub-tab="exp">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <span>Work Exp</span>
+            <span class="tab-count mono">5</span>
+          </button>
+
+          <button type="button" class="dossier-tab" role="tab" aria-selected="false" data-hub-tab="pillars">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>5 Reasons</span>
+            <span class="tab-count mono">5</span>
+          </button>
+
+          <button type="button" class="dossier-tab" role="tab" aria-selected="false" data-hub-tab="benches">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Workbenches</span>
+            <span class="tab-count mono">2</span>
+          </button>
+
+          <button type="button" class="dossier-tab" role="tab" aria-selected="false" data-hub-tab="founder">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span>PelMach</span>
+          </button>
+
+          <button type="button" class="dossier-tab" role="tab" aria-selected="false" data-hub-tab="education">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span>Education</span>
+          </button>
+
+          <button type="button" class="dossier-tab" role="tab" aria-selected="false" data-hub-tab="skills">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Skills</span>
+            <span class="tab-count mono">4</span>
+          </button>
+
+          <button type="button" class="dossier-tab" role="tab" aria-selected="false" data-hub-tab="innovation">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Patent &amp; IP</span>
+            <span class="tab-count mono">4</span>
+          </button>
         </div>
 
         <!-- PANE 1: WORK EXPERIENCE -->
@@ -2421,11 +2505,11 @@
 
   <!-- MOBILE BOTTOM DOCK -->
   <nav class="mobile-dock" aria-label="Mobile Quick Navigation">
-    <a href="#about" class="dock-link active">
+    <a href="#about" class="dock-link active" data-dock-sec="about">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-3.5 4.2-5 7-5s5.5 1.5 7 5"/></svg>
       <span>About</span>
     </a>
-    <button type="button" class="dock-link" data-jump-tab="exp">
+    <button type="button" class="dock-link" data-jump-tab="exp" data-dock-sec="dossier">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
       <span>Dossier</span>
     </button>
@@ -2436,8 +2520,8 @@
     <button type="button" class="dock-link" data-jump-tab="innovation">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
       <span>Patent</span>
-    </button>
-    <a href="#contact" class="dock-link">
+    </a>
+    <a href="#contact" class="dock-link" data-dock-sec="contact">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
       <span>Contact</span>
     </a>
@@ -2486,7 +2570,7 @@
 
   <script>
     /* =========================================================
-       1. INNOVATIVE RADIAL PMSM STATOR-ROTOR FLUX-DIAL INTRO
+       1. RADIAL PMSM STATOR-ROTOR FLUX-DIAL INTRO
     ========================================================== */
     const bootScreen = document.getElementById('boot-screen');
     const radialCanvas = document.getElementById('boot-radial-canvas');
@@ -2514,17 +2598,27 @@
     sizeRadialCanvas();
     window.addEventListener('resize', sizeRadialCanvas);
 
+    function drawSlotRect(ctx, x, y, w, h, r) {
+      if (ctx.roundRect) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+      } else {
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+      }
+    }
+
     function closeBoot() {
       cancelAnimationFrame(bootRaf);
       bootScreen.classList.add('done');
-      sessionStorage.setItem('ad_booted_radial_v9', '1');
+      sessionStorage.setItem('ad_booted_radial_v10', '1');
     }
 
     function startBoot() {
       bootScreen.classList.remove('done');
       sizeRadialCanvas();
       const start = performance.now();
-      const dur = 2200;
+      const dur = 2100;
 
       function frame(now) {
         const p = Math.min((now - start) / dur, 1);
@@ -2541,12 +2635,11 @@
         const cx = w / 2;
         const cy = h / 2;
         const minDim = Math.min(w, h);
-        const R = Math.min(Math.max(minDim * (w < 640 ? 0.36 : 0.32), 125), 250);
+        const R = Math.min(Math.max(minDim * (w < 640 ? 0.35 : 0.31), 118), 245);
         const omega = now * (0.002 + eased * 0.006);
 
         rCtx.clearRect(0, 0, w, h);
 
-        // Ambient Electromagnetic Core Halo
         const halo = rCtx.createRadialGradient(cx, cy, R * 0.35, cx, cy, R * 1.6);
         halo.addColorStop(0, 'rgba(59, 130, 246, 0.16)');
         halo.addColorStop(0.55, 'rgba(6, 182, 212, 0.07)');
@@ -2556,7 +2649,6 @@
         rCtx.arc(cx, cy, R * 1.6, 0, Math.PI * 2);
         rCtx.fill();
 
-        // Outer Precision Degree Tick Dial (72 ticks)
         const ticks = 72;
         for (let i = 0; i < ticks; i++) {
           const ang = (i / ticks) * Math.PI * 2 - Math.PI / 2;
@@ -2571,27 +2663,22 @@
           rCtx.stroke();
         }
 
-        // 12 Energized Stator Winding Slots (3-Phase U/V/W Symmetry)
         const slots = 12;
         const phaseCols = ['#3b82f6', '#06b6d4', '#10b981'];
         for (let s = 0; s < slots; s++) {
           const sAng = (s / slots) * Math.PI * 2;
           const excitation = 0.5 + 0.5 * Math.sin(omega * 2 - sAng * 2);
-          const col = phaseCols[s % 3];
-
           rCtx.save();
           rCtx.translate(cx + Math.cos(sAng) * (R * 0.96), cy + Math.sin(sAng) * (R * 0.96));
           rCtx.rotate(sAng);
-          rCtx.fillStyle = col;
+          rCtx.fillStyle = phaseCols[s % 3];
           rCtx.globalAlpha = 0.18 + excitation * 0.72 * eased;
-          rCtx.beginPath();
-          rCtx.roundRect(-7, -10, 14, 20, 4);
+          drawSlotRect(rCtx, -7, -10, 14, 20, 4);
           rCtx.fill();
           rCtx.restore();
         }
         rCtx.globalAlpha = 1;
 
-        // Sweeping 800V DC-Link Arc
         rCtx.beginPath();
         rCtx.arc(cx, cy, R * 0.80, 0, Math.PI * 2);
         rCtx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
@@ -2609,7 +2696,6 @@
         rCtx.lineCap = 'round';
         rCtx.stroke();
 
-        // Rotating Rotor Flux-Linkage Ring & d-q Vector Tip
         rCtx.save();
         rCtx.translate(cx, cy);
         rCtx.rotate(omega);
@@ -2621,7 +2707,6 @@
         rCtx.stroke();
         rCtx.setLineDash([]);
 
-        // Leading Torque Vector Beacon
         rCtx.fillStyle = '#10b981';
         rCtx.beginPath();
         rCtx.arc(R * 0.80, 0, 4.5, 0, Math.PI * 2);
@@ -2629,26 +2714,45 @@
         rCtx.restore();
 
         if (p < 1) bootRaf = requestAnimationFrame(frame);
-        else setTimeout(closeBoot, 220);
+        else setTimeout(closeBoot, 200);
       }
       bootRaf = requestAnimationFrame(frame);
     }
 
     document.getElementById('boot-skip').addEventListener('click', closeBoot);
     document.getElementById('replay-boot').addEventListener('click', startBoot);
-    if (sessionStorage.getItem('ad_booted_radial_v9') === '1') closeBoot();
+    if (sessionStorage.getItem('ad_booted_radial_v10') === '1') closeBoot();
     else startBoot();
 
     /* =========================================================
-       2. EXECUTIVE DOSSIER TAB HUB & NAVBAR JUMP INTEGRATION
+       2. EXECUTIVE DOSSIER TAB HUB (WITH AUTO-CENTERING ON MOBILE)
     ========================================================== */
     const hubTabs = document.querySelectorAll('[data-hub-tab]');
     const hubPanes = document.querySelectorAll('[data-hub-pane]');
     const navMenu = document.getElementById('nav-menu');
+    const navJumpBtns = document.querySelectorAll('.navbar [data-jump-tab]');
 
     function activateDossierTab(targetKey, shouldScroll) {
-      hubTabs.forEach(t => t.classList.toggle('active', t.dataset.hubTab === targetKey));
+      let activeBtn = null;
+      hubTabs.forEach(t => {
+        const match = t.dataset.hubTab === targetKey;
+        t.classList.toggle('active', match);
+        t.setAttribute('aria-selected', String(match));
+        if (match) activeBtn = t;
+      });
       hubPanes.forEach(p => p.classList.toggle('active', p.dataset.hubPane === targetKey));
+
+      // Sync top navbar highlight
+      document.querySelectorAll('.navbar .nav-link').forEach(l => l.classList.remove('active'));
+      navJumpBtns.forEach(b => {
+        if (b.dataset.jumpTab === targetKey) b.classList.add('active');
+      });
+
+      // On tablet/mobile scrollable tab strip, smoothly center the active pill so it's never clipped
+      if (activeBtn && window.innerWidth <= 980) {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
       if (shouldScroll) {
         document.getElementById('dossier').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -2662,6 +2766,23 @@
     document.querySelectorAll('[data-jump-tab]').forEach(btn => {
       btn.addEventListener('click', () => activateDossierTab(btn.dataset.jumpTab, true));
     });
+
+    /* Scroll-Spy for About / Dossier / Contact */
+    const secSpy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const id = e.target.id;
+        document.querySelectorAll('[data-dock-sec]').forEach(d => {
+          d.classList.toggle('active', d.dataset.dockSec === id);
+        });
+        if (id === 'about' || id === 'contact') {
+          document.querySelectorAll('.navbar .nav-link').forEach(l => {
+            l.classList.toggle('active', l.dataset.navSec === id);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => secSpy.observe(s));
 
     /* =========================================================
        3. VERBATIM CONTENT STORE & SLIDE-OVER INSPECTOR DRAWER
@@ -2996,11 +3117,13 @@
 
       drawerBackdrop.classList.add('open');
       detailDrawer.classList.add('open');
+      document.body.classList.add('lock-scroll');
     }
 
     function closeDrawer() {
       drawerBackdrop.classList.remove('open');
       detailDrawer.classList.remove('open');
+      document.body.classList.remove('lock-scroll');
     }
 
     document.querySelectorAll('[data-open-drawer]').forEach(card => {
@@ -3149,8 +3272,14 @@
 
     /* Patent Modal */
     const patentModal = document.getElementById('patent-modal');
-    const openPatent = () => patentModal.classList.add('open');
-    const closePatent = () => patentModal.classList.remove('open');
+    const openPatent = () => {
+      patentModal.classList.add('open');
+      document.body.classList.add('lock-scroll');
+    };
+    const closePatent = () => {
+      patentModal.classList.remove('open');
+      document.body.classList.remove('lock-scroll');
+    };
     document.getElementById('open-patent-btn').addEventListener('click', openPatent);
     document.getElementById('patent-thumb-trigger').addEventListener('click', openPatent);
     document.getElementById('kpi-patent-trigger').addEventListener('click', openPatent);
