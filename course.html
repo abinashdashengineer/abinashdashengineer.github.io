@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="PMSM FOC Modelling Course — Coming Soon by Abinash Dash." />
+  <title>PMSM FOC Modelling Course — Coming Soon | Abinash Dash</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EAD%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root,
+    [data-mode="light"] {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --text: #0f172a;
+      --text-2: #334155;
+      --text-3: #64748b;
+      --accent: #1d4ed8;
+      --accent-light: #1d4ed8;
+      --accent-2: #0891b2;
+      --ok: #059669;
+      --accent-soft: rgba(29, 78, 216, 0.08);
+      --accent-border: rgba(29, 78, 216, 0.26);
+      --cyan-soft: rgba(8, 145, 178, 0.08);
+      --cyan-border: rgba(8, 145, 178, 0.26);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.17);
+      --input-bg: #f8fafc;
+      --shadow: 0 18px 46px -16px rgba(15, 23, 42, 0.11);
+    }
+
+    [data-mode="dark"] {
+      --bg: #050811;
+      --surface: #0d1324;
+      --surface-2: #131c33;
+      --nav-bg: rgba(5, 8, 17, 0.88);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --text-3: #8695ad;
+      --accent: #3b82f6;
+      --accent-light: #60a5fa;
+      --accent-2: #06b6d4;
+      --ok: #10b981;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --accent-border: rgba(59, 130, 246, 0.34);
+      --cyan-soft: rgba(6, 182, 212, 0.12);
+      --cyan-border: rgba(6, 182, 212, 0.32);
+      --border: rgba(148, 163, 184, 0.12);
+      --border-strong: rgba(148, 163, 184, 0.22);
+      --input-bg: rgba(5, 8, 17, 0.9);
+      --shadow: 0 26px 68px -16px rgba(0, 0, 0, 0.85);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .topbar {
+      position: relative;
+      z-index: 10;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .brand-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.74rem;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-2);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent-light); }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .launch-card {
+      width: 100%;
+      max-width: 620px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 34px 30px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: var(--accent-2);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    #foc-wave {
+      width: 100%;
+      height: 106px;
+      display: block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4.2vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .grad-txt {
+      background: linear-gradient(100deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.93rem;
+      color: var(--text-2);
+      max-width: 480px;
+      margin: 0 auto 20px;
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .topic-pills span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+
+    .waitlist-row {
+      display: flex;
+      gap: 10px;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .waitlist-input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 15px;
+      border-radius: 11px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+    .waitlist-input:focus { border-color: var(--accent); }
+
+    .waitlist-btn {
+      padding: 12px 20px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(95deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+
+    @media (max-width: 560px) {
+      .launch-card { padding: 24px 18px; border-radius: 20px; }
+      .waitlist-row { flex-direction: column; }
+      .waitlist-btn { width: 100%; min-height: 46px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge mono">AD</span>
+        <span>Abinash <span style="color:var(--accent);">Dash</span></span>
+      </a>
+
+      <div class="top-actions">
+        <button type="button" id="theme-btn" class="pill-btn mono">☀️ Light</button>
+        <a href="index.html" class="pill-btn mono">← Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <article class="launch-card">
+      <div class="status-badge mono">
+        <span class="pulse-dot"></span>
+        <span>Course Coming Soon</span>
+      </div>
+
+      <canvas id="foc-wave" aria-hidden="true"></canvas>
+
+      <h1>PMSM <span class="grad-txt">FOC Modelling</span> Course</h1>
+      <p class="subtitle">
+        Practical, model-based motor control from d-q machine equations &amp; MATLAB/Simulink simulation to SVPWM and Embedded C readiness.
+      </p>
+
+      <div class="topic-pills mono">
+        <span>d-q Plant Model</span>
+        <span>Clarke &amp; Park</span>
+        <span>PI Tuning &amp; SVPWM</span>
+        <span>Simulink → Embedded C</span>
+      </div>
+
+      <form id="waitlist-form" class="waitlist-row">
+        <input type="email" id="wl-email" class="waitlist-input" placeholder="Enter your email for launch update..." required />
+        <button type="submit" class="waitlist-btn">Notify Me →</button>
+      </form>
+    </article>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 Abinash Dash &bull; PMSM FOC Modelling Course
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('theme-btn');
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-mode') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-mode', next);
+      themeBtn.textContent = next === 'light' ? '☀️ Light' : '🌙 Dark';
+    });
+
+    document.getElementById('waitlist-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('wl-email').value.trim();
+      const subject = encodeURIComponent('Waitlist — PMSM FOC Modelling Course');
+      const body = encodeURIComponent(`Hi Abinash,\n\nPlease notify me when the PMSM FOC Modelling Course launches.\n\nEmail: ${email}`);
+      window.location.href = `mailto:abinash.dash.job@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    const canvas = document.getElementById('foc-wave');
+    const ctx = canvas.getContext('2d');
+    function sizeC() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r = canvas.getBoundingClientRect();
+      canvas.width = r.width * dpr;
+      canvas.height = r.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    sizeC();
+    window.addEventListener('resize', sizeC);
+
+    function draw(now) {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(100,116,139,0.18)';
+      ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+
+      ['#1d4ed8', '#0891b2', '#059669'].forEach((col, idx) => {
+        ctx.beginPath();
+        const off = (idx * 2 * Math.PI) / 3;
+        for (let x = 0; x <= w; x += 3) {
+          const a = (x / w) * Math.PI * 3.5 - now * 0.004 + off;
+          const va = Math.sin(a), vb = Math.sin(a - 2.0944), vc = Math.sin(a + 2.0944);
+          const v0 = -0.5 * (Math.max(va, vb, vc) + Math.min(va, vb, vc));
+          const y = h / 2 - (va + v0) * (h * 0.35);
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  </script>
+</body>
+</html>
