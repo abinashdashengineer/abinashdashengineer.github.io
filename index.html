@@ -37,14 +37,14 @@
       --bg-elev: #151923;
       --bg-card: #12161f;
       --bg-card-hover: #171c27;
-      --bg-nav: rgba(11, 13, 18, 0.86);
+      --bg-nav: rgba(11, 13, 18, 0.88);
 
       --text: #f3f5f8;
       --text-2: #c5ccd8;
       --text-3: #8792a4;
 
-      --accent: #e2a04a;        /* Warm Automotive Copper-Gold */
-      --accent-2: #60a5fa;      /* Technical Precision Blue */
+      --accent: #e2a04a;
+      --accent-2: #60a5fa;
       --accent-soft: rgba(226, 160, 74, 0.11);
       --accent-border: rgba(226, 160, 74, 0.34);
       --blue-soft: rgba(96, 165, 250, 0.11);
@@ -69,7 +69,7 @@
       --bg-elev: #e4e4dd;
       --bg-card: #ffffff;
       --bg-card-hover: #fcfcfa;
-      --bg-nav: rgba(245, 245, 242, 0.90);
+      --bg-nav: rgba(245, 245, 242, 0.92);
 
       --text: #11151c;
       --text-2: #333b48;
@@ -101,7 +101,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 84px;
+      scroll-padding-top: 82px;
       -webkit-text-size-adjust: 100%;
     }
 
@@ -109,14 +109,13 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.64;
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       width: 100%;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Architectural Blueprint Grid Backdrop */
     body::before {
       content: '';
       position: fixed;
@@ -136,7 +135,7 @@
 
     .container {
       width: 100%;
-      max-width: 1220px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
       position: relative;
@@ -145,8 +144,8 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transform: translateY(12px);
+      transition: opacity 0.42s ease, transform 0.42s ease;
     }
     .reveal.in-view {
       opacity: 1;
@@ -154,7 +153,107 @@
     }
 
     /* =========================================================
-       2. PICTORIAL EV POWERTRAIN BOOT SEQUENCE
+       2. INNOVATIVE TAP-TO-UNFOLD PROGRESSIVE DISCLOSURE ENGINE
+          (Zero "Read More" text — Tactile '+' Node & Smooth Grid Drawer)
+    ========================================================== */
+    .unfold-card {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+    }
+
+    .unfold-card:hover {
+      border-color: var(--accent-border);
+      background-color: var(--bg-card-hover);
+    }
+
+    .unfold-card.is-open {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow);
+      user-select: text;
+    }
+
+    /* Tactile Corner '+' Node */
+    .unfold-node {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .unfold-node svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      stroke-width: 2.3;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .unfold-card:hover .unfold-node {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .unfold-card.is-open .unfold-node {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--btn-text);
+    }
+
+    .unfold-card.is-open .unfold-node svg {
+      transform: rotate(45deg);
+    }
+
+    /* Smooth CSS Grid 0fr -> 1fr Drawer */
+    .unfold-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, margin-top 0.26s ease;
+      margin-top: 0;
+    }
+
+    .unfold-drawer > .unfold-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .unfold-card.is-open > .unfold-drawer,
+    .unfold-card.is-open .unfold-drawer {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 12px;
+    }
+
+    /* Subtle pulse bar along bottom of closed interactive cards */
+    .unfold-cue-line {
+      height: 2px;
+      width: 28px;
+      border-radius: 99px;
+      background: var(--accent-border);
+      margin-top: 12px;
+      transition: width 0.25s ease, opacity 0.2s ease;
+    }
+
+    .unfold-card:hover .unfold-cue-line {
+      width: 52px;
+      background: var(--accent);
+    }
+
+    .unfold-card.is-open .unfold-cue-line {
+      display: none;
+    }
+
+    /* =========================================================
+       3. PICTORIAL EV POWERTRAIN BOOT SEQUENCE
     ========================================================== */
     .boot-screen {
       position: fixed;
@@ -232,17 +331,8 @@
       margin-bottom: 18px;
     }
 
-    .boot-svg {
-      width: 100%;
-      height: 92px;
-      display: block;
-    }
-
-    .rotor-spin-anim {
-      transform-origin: 365px 46px;
-      animation: bootSpin 2.2s linear infinite;
-    }
-
+    .boot-svg { width: 100%; height: 92px; display: block; }
+    .rotor-spin-anim { transform-origin: 365px 46px; animation: bootSpin 2.2s linear infinite; }
     @keyframes bootSpin { to { transform: rotate(360deg); } }
 
     .boot-readout-row {
@@ -252,40 +342,13 @@
       margin-bottom: 6px;
     }
 
-    .boot-title {
-      font-size: 1.18rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-    }
-
+    .boot-title { font-size: 1.18rem; font-weight: 800; letter-spacing: 0.08em; }
     .boot-title span { color: #e2a04a; }
+    .boot-volts { font-size: 1.15rem; font-weight: 700; color: #60a5fa; }
+    .boot-msg { font-size: 11px; color: #8792a4; margin-bottom: 12px; min-height: 16px; }
 
-    .boot-volts {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #60a5fa;
-    }
-
-    .boot-msg {
-      font-size: 11px;
-      color: #8792a4;
-      margin-bottom: 12px;
-      min-height: 16px;
-    }
-
-    .boot-bar {
-      height: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .boot-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #e2a04a, #60a5fa);
-      transition: width 0.06s linear;
-    }
+    .boot-bar { height: 4px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
+    .boot-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e2a04a, #60a5fa); transition: width 0.06s linear; }
 
     .boot-telemetry-row {
       margin-top: 12px;
@@ -294,11 +357,10 @@
       font-size: 10px;
       color: #8792a4;
     }
-
     .boot-telemetry-row strong { color: #f3f5f8; }
 
     /* =========================================================
-       3. TOP PROGRESS & EXECUTIVE HEADER BAR
+       4. TOP PROGRESS & EXECUTIVE HEADER BAR
     ========================================================== */
     .scroll-bar {
       position: fixed;
@@ -321,10 +383,10 @@
     }
 
     .nav-inner {
-      max-width: 1220px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 24px;
-      height: 68px;
+      height: 66px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -356,19 +418,10 @@
       font-weight: 800;
     }
 
-    .brand-name {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
+    .brand-name { display: inline-flex; align-items: center; gap: 5px; }
     .brand-name span { color: var(--accent); }
 
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .nav-menu { display: flex; align-items: center; gap: 4px; }
 
     .nav-link {
       text-decoration: none;
@@ -388,15 +441,8 @@
       gap: 4px;
     }
 
-    .nav-link:hover {
-      color: var(--text);
-      background: var(--bg-elev);
-    }
-
-    .nav-link.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
+    .nav-link:hover { color: var(--text); background: var(--bg-elev); }
+    .nav-link.active { color: var(--accent); background: var(--accent-soft); }
 
     .nav-dropdown { position: relative; }
     .nav-caret { font-size: 0.65rem; transition: transform 0.2s ease; }
@@ -460,12 +506,7 @@
     .mega-text strong { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 2px; }
     .mega-text span { display: block; font-size: 0.72rem; color: var(--text-3); }
 
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .nav-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .cmd-btn,
     .mode-toggle {
@@ -484,10 +525,7 @@
     }
 
     .cmd-btn:hover,
-    .mode-toggle:hover {
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
+    .mode-toggle:hover { border-color: var(--accent-border); color: var(--accent); }
 
     .cmd-kbd {
       font-size: 10px;
@@ -527,14 +565,14 @@
     }
 
     /* =========================================================
-       4. RESTRUCTURED HERO DOSSIER + PICTORIAL FOC ARCHITECTURE
+       5. COMPACT FRONT HERO DOSSIER (TAP BRIEF TO UNFOLD SUMMARY)
     ========================================================== */
-    .hero { padding: 52px 0 60px; }
+    .hero { padding: 40px 0 46px; }
 
     .hero-bento {
       display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
-      gap: 24px;
+      grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.72fr);
+      gap: 20px;
       align-items: stretch;
     }
 
@@ -542,7 +580,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 36px;
+      padding: 32px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
@@ -554,7 +592,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .role-badge {
@@ -565,7 +603,7 @@
       border-radius: 8px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       color: var(--text);
     }
@@ -609,36 +647,65 @@
     .viewer-telemetry-pill strong { color: var(--accent); font-weight: 700; }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+      font-size: clamp(2.35rem, 4.5vw, 3.45rem);
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1.08;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .accent-text { color: var(--accent); }
 
     .hero-tagline {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 600;
       color: var(--accent-2);
       margin-bottom: 16px;
     }
 
-    .hero-summary {
-      font-size: 0.97rem;
+    /* Compact Tap-to-Unfold Executive Brief Surface */
+    .hero-brief-box {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+    }
+
+    .hero-brief-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-brief-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-brief-pills span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
       color: var(--text-2);
-      line-height: 1.7;
-      margin-bottom: 28px;
+    }
+
+    .hero-summary {
+      font-size: 0.94rem;
+      color: var(--text-2);
+      line-height: 1.68;
+      padding-top: 4px;
     }
 
     .hero-summary strong { color: var(--text); font-weight: 600; }
 
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .btn {
       display: inline-flex;
@@ -647,7 +714,7 @@
       gap: 7px;
       padding: 11px 18px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
@@ -659,7 +726,6 @@
       color: var(--btn-text);
       border: 1px solid transparent;
     }
-
     .btn-solid:hover { transform: translateY(-2px); }
 
     .btn-resume {
@@ -667,7 +733,6 @@
       border: 1px solid var(--accent-border);
       color: var(--accent);
     }
-
     .btn-resume:hover { background: var(--accent); color: var(--btn-text); }
 
     .btn-ghost {
@@ -675,15 +740,14 @@
       border: 1px solid var(--border);
       color: var(--text);
     }
-
     .btn-ghost:hover { border-color: var(--accent-border); color: var(--accent); }
 
-    /* Portrait Column Card (Zero Text Over Portrait) */
+    /* Portrait Card (Zero Overlay Text) */
     .hero-portrait-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 16px;
+      padding: 14px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
@@ -693,8 +757,8 @@
     .portrait-stage {
       width: 100%;
       height: 100%;
-      min-height: 320px;
-      max-height: 430px;
+      min-height: 280px;
+      max-height: 380px;
       border-radius: 14px;
       overflow: hidden;
       background: var(--bg-elev);
@@ -712,12 +776,7 @@
       display: block;
     }
 
-    .photo-fallback {
-      display: none;
-      width: 100%;
-      height: 100%;
-      place-items: center;
-    }
+    .photo-fallback { display: none; width: 100%; height: 100%; place-items: center; }
 
     .photo-fallback-initials {
       width: 88px;
@@ -734,17 +793,17 @@
 
     /* 4-Column Executive KPI Row */
     .kpi-grid {
-      margin-top: 20px;
+      margin-top: 16px;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
 
     .kpi-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      padding: 16px 18px;
       box-shadow: var(--shadow-sm);
       transition: border-color 0.18s ease, transform 0.18s ease;
     }
@@ -761,14 +820,14 @@
     }
 
     .kpi-num {
-      font-size: 1.34rem;
+      font-size: 1.28rem;
       font-weight: 800;
       color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .kpi-badge-mini {
@@ -781,15 +840,15 @@
       font-weight: 700;
     }
 
-    .kpi-label { font-size: 0.81rem; color: var(--text-2); line-height: 1.45; }
+    .kpi-label { font-size: 0.79rem; color: var(--text-2); line-height: 1.4; }
 
-    /* Pictorial Signal-Chain Architecture Strip */
+    /* Compact Tap-to-Unfold FOC Architecture Strip */
     .arch-strip {
-      margin-top: 20px;
+      margin-top: 14px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 22px;
+      border-radius: 14px;
+      padding: 14px 18px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -797,136 +856,137 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .arch-strip-title {
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent);
     }
 
-    .arch-strip-sub {
-      font-size: 0.72rem;
-      color: var(--text-3);
+    .arch-strip-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
+
+    .arch-strip-sub { font-size: 0.72rem; color: var(--text-3); }
 
     .arch-diagram-wrap {
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      padding-top: 6px;
     }
 
-    .arch-svg {
-      width: 100%;
-      min-width: 680px;
-      height: auto;
-      display: block;
-    }
+    .arch-svg { width: 100%; min-width: 680px; height: auto; display: block; }
 
     /* =========================================================
-       5. SHARED SECTION HEADERS & CARDS
+       6. COMPACT SECTIONS & PROGRESSIVE CARDS
     ========================================================== */
     .section {
-      padding: 72px 0;
+      padding: 54px 0;
       border-top: 1px solid var(--border);
     }
 
-    .sec-head {
-      max-width: 720px;
-      margin-bottom: 34px;
+    .sec-head-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
     }
+
+    .sec-head { max-width: 680px; margin-bottom: 24px; }
+    .sec-head-bar .sec-head { margin-bottom: 0; }
 
     .sec-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .sec-eyebrow::before {
       content: '';
-      width: 18px;
+      width: 16px;
       height: 2px;
       background: var(--accent);
       display: inline-block;
     }
 
     .sec-head h2 {
-      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      font-size: clamp(1.58rem, 2.8vw, 2.1rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.16;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
-    .sec-head p { color: var(--text-2); font-size: 0.95rem; }
+    .sec-head p { color: var(--text-2); font-size: 0.91rem; }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 20px;
       box-shadow: var(--shadow-sm);
       min-width: 0;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .card:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-card-hover);
     }
 
     /* =========================================================
-       6. PICTORIAL 5 REASONS BENTO MATRIX
+       7. PICTORIAL 5 REASONS BENTO (COMPACT FRONT -> TAP TO UNFOLD)
     ========================================================== */
     .reasons-grid {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .reason-card {
-      grid-column: span 2;
       display: flex;
       flex-direction: column;
+      padding: 18px;
     }
-
-    .reason-card:nth-child(4),
-    .reason-card:nth-child(5) { grid-column: span 3; }
 
     .reason-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 16px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .reason-idx {
       display: inline-block;
-      font-size: 0.7rem;
+      font-size: 0.67rem;
       font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 6px;
     }
 
+    .reason-visual-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .reason-pictogram {
-      width: 52px;
-      height: 44px;
-      border-radius: 10px;
+      width: 44px;
+      height: 38px;
+      border-radius: 9px;
       background: var(--bg-elev);
       border: 1px solid var(--border);
       display: grid;
@@ -934,31 +994,20 @@
       flex-shrink: 0;
     }
 
-    .reason-pictogram svg { width: 38px; height: 32px; }
-
-    .reason-card h3 { font-size: 1.04rem; font-weight: 700; margin-bottom: 8px; }
-    .reason-card p { font-size: 0.89rem; color: var(--text-2); line-height: 1.6; }
+    .reason-pictogram svg { width: 32px; height: 26px; }
+    .reason-card h3 { font-size: 0.96rem; font-weight: 700; line-height: 1.32; }
+    .reason-card p { font-size: 0.86rem; color: var(--text-2); line-height: 1.58; padding-top: 4px; }
 
     /* =========================================================
-       7. WORK EXPERIENCE SPLIT DOSSIER
+       8. WORK EXPERIENCE SPLIT DOSSIER (CLEAN COLLAPSED DEFAULT)
     ========================================================== */
-    .exp-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      margin-bottom: 26px;
-    }
-
-    .exp-top-bar .sec-head { margin-bottom: 0; }
-
     .view-btn {
       background: var(--bg-elev);
       border: 1px solid var(--accent-border);
       color: var(--accent);
-      padding: 9px 15px;
+      padding: 8px 14px;
       border-radius: 8px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -968,8 +1017,8 @@
 
     .exp-layout {
       display: grid;
-      grid-template-columns: 290px minmax(0, 1fr);
-      gap: 22px;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 20px;
       align-items: start;
     }
 
@@ -978,7 +1027,7 @@
       flex-direction: column;
       gap: 8px;
       position: sticky;
-      top: 86px;
+      top: 84px;
     }
 
     .exp-tab {
@@ -987,7 +1036,7 @@
       border: 1px solid var(--border);
       border-left: 3px solid transparent;
       border-radius: 12px;
-      padding: 13px 15px;
+      padding: 12px 14px;
       color: var(--text);
       cursor: pointer;
       font-family: inherit;
@@ -1008,8 +1057,8 @@
       align-items: center;
       gap: 6px;
       font-weight: 700;
-      font-size: 0.91rem;
-      margin-bottom: 3px;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
     }
 
     .mini-tag {
@@ -1023,32 +1072,32 @@
     }
 
     .mini-tag.gold { background: rgba(245, 158, 11, 0.15); color: var(--gold); }
-    .exp-tab-role { font-size: 0.78rem; color: var(--text-2); display: block; }
-    .exp-tab-date { font-size: 0.71rem; color: var(--accent); display: block; margin-top: 4px; }
+    .exp-tab-role { font-size: 0.77rem; color: var(--text-2); display: block; }
+    .exp-tab-date { font-size: 0.7rem; color: var(--accent); display: block; margin-top: 3px; }
 
     .exp-panel { display: none; }
     .exp-panel.active { display: block; }
 
     .exp-layout.all-open { grid-template-columns: minmax(0, 1fr); }
     .exp-layout.all-open .exp-nav { display: none; }
-    .exp-layout.all-open .exp-panel { display: block; margin-bottom: 18px; }
+    .exp-layout.all-open .exp-panel { display: block; margin-bottom: 16px; }
 
     .exp-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 14px;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
-    .exp-header h3 { font-size: 1.2rem; font-weight: 800; }
-    .exp-org { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-top: 2px; }
+    .exp-header h3 { font-size: 1.15rem; font-weight: 800; }
+    .exp-org { color: var(--accent); font-weight: 600; font-size: 0.88rem; margin-top: 2px; }
 
     .pill-date {
-      font-size: 0.74rem;
-      padding: 5px 11px;
+      font-size: 0.73rem;
+      padding: 4px 10px;
       border-radius: 7px;
       background: var(--blue-soft);
       border: 1px solid var(--blue-border);
@@ -1057,13 +1106,13 @@
     }
 
     .award-box {
-      padding: 13px 16px;
+      padding: 11px 14px;
       border-radius: 10px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--text);
-      font-size: 0.86rem;
-      margin-bottom: 18px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
     }
 
     .award-box strong { color: var(--accent); }
@@ -1072,14 +1121,20 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--bg-alt);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .exp-accordion:hover,
+    .exp-accordion[open] {
+      border-color: var(--accent-border);
     }
 
     .exp-accordion summary {
       list-style: none;
       cursor: pointer;
-      padding: 12px 16px;
+      padding: 12px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1087,34 +1142,55 @@
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: var(--accent-2);
       background: var(--bg-elev);
       user-select: none;
     }
 
     .exp-accordion summary::-webkit-details-marker { display: none; }
-    .exp-accordion summary::after { content: '▾'; font-size: 0.9rem; transition: transform 0.2s ease; }
-    .exp-accordion:not([open]) summary::after { transform: rotate(-90deg); }
-    .exp-accordion-body { padding: 16px 18px 8px; }
+    .exp-accordion summary::after {
+      content: '+';
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.22s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .exp-accordion[open] summary::after {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--btn-text);
+      transform: rotate(45deg);
+    }
+
+    .exp-accordion-body { padding: 14px 16px 6px; }
 
     .bullet-list { padding-left: 18px; color: var(--text-2); }
-    .bullet-list li { margin-bottom: 10px; font-size: 0.9rem; line-height: 1.62; }
+    .bullet-list li { margin-bottom: 9px; font-size: 0.89rem; line-height: 1.6; }
     .bullet-list strong { color: var(--text); font-weight: 600; }
 
     .chip-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 18px;
-      padding-top: 16px;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
     .chip-row span {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 6px;
       background: var(--bg-elev);
       border: 1px solid var(--border);
@@ -1122,12 +1198,12 @@
     }
 
     /* =========================================================
-       8. PICTORIAL VIRTUAL WORKBENCHES
+       9. PICTORIAL VIRTUAL WORKBENCHES (COMPACT FRONT -> TAP TO UNFOLD)
     ========================================================== */
     .bench-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
+      gap: 20px;
     }
 
     .bench-card {
@@ -1139,14 +1215,14 @@
 
     .bench-preview {
       width: 100%;
-      height: 170px;
+      height: 148px;
       background: var(--bg-alt);
       border-bottom: 1px solid var(--border);
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
     }
 
     .bench-svg { width: 100%; height: 100%; }
@@ -1165,18 +1241,25 @@
     }
 
     .bench-body {
-      padding: 22px 24px 24px;
+      padding: 18px 22px 20px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
 
-    .bench-card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
-    .bench-card p { color: var(--text-2); font-size: 0.9rem; margin-bottom: 18px; }
+    .bench-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .bench-card h3 { font-size: 1.08rem; font-weight: 800; line-height: 1.3; }
+    .bench-card p { color: var(--text-2); font-size: 0.88rem; line-height: 1.6; padding-top: 2px; }
 
     .bench-footer {
-      margin-top: auto;
-      padding-top: 14px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -1186,23 +1269,23 @@
     }
 
     /* =========================================================
-       9. FOUNDER'S JOURNEY (PELMACH)
+       10. FOUNDER'S JOURNEY (PELMACH — COMPACT FRONT + UNFOLD)
     ========================================================== */
     .founder-hero-card {
       border-color: var(--accent-border);
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
-      gap: 28px;
+      gap: 24px;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
-    .founder-brand-row { display: flex; align-items: center; gap: 14px; margin: 10px 0 14px; }
+    .founder-brand-row { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
 
     .pelmach-logo-box {
-      width: 68px;
-      height: 68px;
-      border-radius: 15px;
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
       background: var(--bg-elev);
       border: 1.5px solid var(--accent-border);
       display: grid;
@@ -1212,28 +1295,28 @@
     }
 
     .pelmach-logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 6px; display: none; }
-    .pelmach-vector-logo { width: 46px; height: 46px; }
-    .founder-title-block h3 { font-size: 1.24rem; font-weight: 800; line-height: 1.22; }
+    .pelmach-vector-logo { width: 44px; height: 44px; }
+    .founder-title-block h3 { font-size: 1.18rem; font-weight: 800; line-height: 1.22; }
 
     .verified-entity-line {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--accent-2);
       font-weight: 600;
       margin-top: 3px;
     }
 
-    .founder-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .f-stat { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 15px; }
-    .f-stat strong { display: block; font-size: 1.06rem; color: var(--accent); }
-    .f-stat span { font-size: 0.76rem; color: var(--text-3); }
+    .founder-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .f-stat { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; }
+    .f-stat strong { display: block; font-size: 1.02rem; color: var(--accent); }
+    .f-stat span { font-size: 0.74rem; color: var(--text-3); }
 
-    .media-proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .media-proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .press-card { display: flex; flex-direction: column; justify-content: space-between; }
-    .press-source-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .press-Outlet { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 800; }
+    .press-source-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .press-Outlet { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 800; }
     .press-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
     .verified-chip {
@@ -1245,14 +1328,21 @@
       color: var(--accent-2);
     }
 
-    .press-card h4 { font-size: 0.96rem; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
-    .press-quote { font-size: 0.84rem; color: var(--text-2); border-left: 2px solid var(--accent); padding-left: 11px; margin-bottom: 16px; }
-    .press-links-row { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px; }
+    .press-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .press-card h4 { font-size: 0.94rem; font-weight: 700; line-height: 1.38; }
+    .press-quote { font-size: 0.83rem; color: var(--text-2); border-left: 2px solid var(--accent); padding-left: 11px; margin-top: 4px; }
+    .press-links-row { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px; }
     .social-verify-strip { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .mini-ref-link {
       text-decoration: none;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       padding: 6px 10px;
       border-radius: 6px;
@@ -1263,15 +1353,15 @@
     .mini-ref-link:hover { border-color: var(--accent); color: var(--accent); }
 
     /* =========================================================
-       10. EDUCATION, SKILLS & PATENT / PUBLICATIONS VAULT
+       11. EDUCATION, SKILLS & PATENT / PUBLICATIONS VAULT
     ========================================================== */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 
-    .card-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
 
     .tag-pill {
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 6px;
@@ -1283,7 +1373,7 @@
     .tag-pill.solid { background: var(--accent); color: var(--btn-text); border-color: transparent; }
 
     .score-pill {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 6px;
@@ -1291,17 +1381,17 @@
       border: 1px solid var(--border);
     }
 
-    .sub-org { font-size: 0.9rem; font-weight: 600; color: var(--accent-2); margin: 4px 0 8px; }
+    .sub-org { font-size: 0.88rem; font-weight: 600; color: var(--accent-2); margin-top: 4px; }
 
-    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 
     .f-tab {
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-2);
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
@@ -1318,14 +1408,20 @@
       gap: 10px;
     }
 
-    .skill-pct { font-size: 0.76rem; color: var(--accent); font-weight: 700; }
+    .skill-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-    .skill-bar { height: 4px; background: var(--bg-elev); border-radius: 99px; margin: 10px 0 14px; overflow: hidden; }
+    .skill-pct { font-size: 0.74rem; color: var(--accent); font-weight: 700; }
+
+    .skill-bar { height: 4px; background: var(--bg-elev); border-radius: 99px; margin: 10px 0 4px; overflow: hidden; }
     .skill-bar > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; }
 
-    .skill-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 6px; }
     .skill-list span {
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 500;
       padding: 5px 10px;
       border-radius: 7px;
@@ -1334,21 +1430,17 @@
       color: var(--text);
     }
 
-    /* Patent Vault Card with Pictorial Boost-Recuperation Schematic + Official Document */
+    /* Patent Vault Card */
     .patent-hero-card {
       grid-column: span 2;
       display: grid;
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
-      gap: 24px;
+      gap: 22px;
       align-items: center;
       border-color: var(--accent-border);
     }
 
-    .patent-visual-col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .patent-visual-col { display: flex; flex-direction: column; gap: 10px; }
 
     .patent-circuit-box {
       background: var(--bg-alt);
@@ -1376,32 +1468,32 @@
     }
 
     .patent-thumb-box:hover { transform: translateY(-2px); }
-    .patent-thumb-box img { width: 100%; max-height: 185px; object-fit: contain; border-radius: 8px; background: #ffffff; display: block; }
-    .patent-thumb-caption { font-size: 0.72rem; color: var(--accent); font-weight: 700; margin-top: 8px; display: block; }
+    .patent-thumb-box img { width: 100%; max-height: 165px; object-fit: contain; border-radius: 8px; background: #ffffff; display: block; }
+    .patent-thumb-caption { font-size: 0.71rem; color: var(--accent); font-weight: 700; margin-top: 6px; display: block; }
 
-    .patent-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
-    .p-meta-item { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 0.75rem; }
-    .p-meta-item span { display: block; font-size: 0.65rem; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.05em; }
+    .patent-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+    .p-meta-item { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.74rem; }
+    .p-meta-item span { display: block; font-size: 0.64rem; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.05em; }
 
-    .pubs-sub-grid { grid-column: span 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .pubs-sub-grid { grid-column: span 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .pub-card { display: flex; flex-direction: column; }
 
     .pub-footer {
       margin-top: auto;
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--text-3);
     }
 
     .doi-btn {
       text-decoration: none;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 7px;
@@ -1415,7 +1507,7 @@
     .doi-btn:hover { background: var(--accent); color: var(--btn-text); }
 
     /* =========================================================
-       11. MODALS & TOAST
+       12. MODALS & TOAST
     ========================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1513,24 +1605,24 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     /* =========================================================
-       12. CONTACT, FOOTER & MOBILE BOTTOM BAR
+       13. CONTACT, FOOTER & MOBILE BOTTOM BAR
     ========================================================== */
     .contact-panel {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      gap: 36px;
+      gap: 32px;
       align-items: center;
       border-color: var(--accent-border);
     }
 
-    .contact-list { display: grid; gap: 12px; }
+    .contact-list { display: grid; gap: 10px; }
 
     .contact-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 15px 18px;
+      padding: 14px 16px;
       border-radius: 12px;
       background: var(--bg-elev);
       border: 1px solid var(--border);
@@ -1540,8 +1632,8 @@
     }
 
     .contact-row:hover { border-color: var(--accent-border); }
-    .c-label { font-size: 0.68rem; color: var(--accent); letter-spacing: 0.1em; display: block; }
-    .c-val { font-size: 0.92rem; font-weight: 600; word-break: break-word; }
+    .c-label { font-size: 0.67rem; color: var(--accent); letter-spacing: 0.1em; display: block; }
+    .c-val { font-size: 0.91rem; font-weight: 600; word-break: break-word; }
 
     .copy-pill {
       background: var(--accent-soft);
@@ -1557,8 +1649,8 @@
 
     .footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0;
-      font-size: 0.82rem;
+      padding: 24px 0;
+      font-size: 0.81rem;
       color: var(--text-3);
       position: relative;
       z-index: 2;
@@ -1574,7 +1666,7 @@
       border-radius: 999px;
       background: var(--bg-elev);
       border: 1px solid var(--border);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--text-2);
     }
 
@@ -1587,7 +1679,7 @@
       color: var(--text-2);
       padding: 6px 11px;
       border-radius: 6px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       cursor: pointer;
       text-decoration: none;
     }
@@ -1596,11 +1688,12 @@
     .mobile-dock { display: none; }
 
     /* =========================================================
-       13. FLAWLESS MOBILE & TABLET UX (ZERO OVERFLOW / ZERO CLIPPING)
+       14. RIGOROUS MOBILE & TABLET RESPONSIVENESS
     ========================================================== */
-    @media (max-width: 1100px) {
+    @media (max-width: 1120px) {
       .cmd-btn .cmd-kbd { display: none; }
       .nav-resume-btn { display: none; }
+      .reasons-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @media (max-width: 960px) {
@@ -1610,15 +1703,11 @@
       .patent-hero-card,
       .contact-panel { grid-template-columns: minmax(0, 1fr); }
 
-      .hero-portrait-card { order: -1; padding: 14px; }
-      .portrait-stage { min-height: 0; max-height: 300px; width: 230px; aspect-ratio: 4 / 4.4; margin: 0 auto; }
+      .hero-portrait-card { order: -1; padding: 12px; }
+      .portrait-stage { min-height: 0; max-height: 270px; width: 210px; aspect-ratio: 4 / 4.4; margin: 0 auto; }
 
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .reasons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .reason-card,
-      .reason-card:nth-child(4),
-      .reason-card:nth-child(5) { grid-column: span 1; }
-
       .bench-grid,
       .media-proof-grid { grid-template-columns: minmax(0, 1fr); }
 
@@ -1633,7 +1722,7 @@
         scrollbar-width: none;
       }
       .exp-nav::-webkit-scrollbar { display: none; }
-      .exp-tab { min-width: 205px; flex-shrink: 0; }
+      .exp-tab { min-width: 196px; flex-shrink: 0; }
     }
 
     @media (max-width: 860px) {
@@ -1643,7 +1732,7 @@
       .nav-menu {
         display: none;
         position: absolute;
-        top: 68px;
+        top: 66px;
         left: 16px;
         right: 16px;
         background: var(--bg-card);
@@ -1656,7 +1745,7 @@
         box-shadow: var(--shadow-lg);
       }
       .nav-menu.open { display: flex; }
-      .nav-link { padding: 11px 14px; font-size: 0.9rem; justify-content: space-between; }
+      .nav-link { padding: 11px 14px; font-size: 0.9rem; justify-content: space-between; min-height: 44px; }
 
       .mega-menu {
         position: static;
@@ -1674,30 +1763,33 @@
     }
 
     @media (max-width: 640px) {
-      html { scroll-padding-top: 72px; }
+      html { scroll-padding-top: 70px; }
       body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
 
       .container { padding: 0 16px; }
-      .nav-inner { padding: 0 16px; height: 60px; }
-      .brand { font-size: 0.96rem; gap: 8px; }
-      .brand-badge { width: 30px; height: 30px; font-size: 0.74rem; }
-      .mode-toggle { padding: 6px 10px; font-size: 0.72rem; }
+      .nav-inner { padding: 0 16px; height: 58px; }
+      .brand { font-size: 0.95rem; gap: 8px; }
+      .brand-badge { width: 30px; height: 30px; font-size: 0.73rem; }
+      .mode-toggle { padding: 6px 10px; font-size: 0.71rem; min-height: 36px; }
 
       .boot-card { padding: 18px; }
-      .boot-svg { height: 74px; }
+      .boot-svg { height: 72px; }
 
-      .hero { padding: 20px 0 36px; }
-      .hero-main-card { padding: 20px; border-radius: 16px; }
-      .hero-portrait-card { padding: 12px; border-radius: 16px; }
-      .portrait-stage { width: 156px; max-height: 182px; border-radius: 12px; }
+      .hero { padding: 16px 0 28px; }
+      .hero-bento { gap: 14px; }
+      .hero-main-card { padding: 18px; border-radius: 16px; }
+      .hero-portrait-card { padding: 10px; border-radius: 16px; }
+      .portrait-stage { width: 142px; max-height: 164px; border-radius: 12px; }
 
-      .hero-top-meta { gap: 8px; margin-bottom: 14px; }
-      .role-badge { font-size: 0.72rem; padding: 5px 10px; line-height: 1.35; }
-      .viewer-telemetry-pill { font-size: 0.7rem; padding: 5px 10px; }
+      .hero-top-meta { gap: 7px; margin-bottom: 12px; }
+      .role-badge { font-size: 0.71rem; padding: 5px 10px; line-height: 1.35; }
+      .viewer-telemetry-pill { font-size: 0.69rem; padding: 5px 10px; }
 
-      .hero h1 { font-size: 1.95rem; margin-bottom: 8px; }
-      .hero-tagline { font-size: 0.95rem; margin-bottom: 12px; }
-      .hero-summary { font-size: 0.89rem; line-height: 1.62; margin-bottom: 20px; }
+      .hero h1 { font-size: 1.88rem; margin-bottom: 6px; }
+      .hero-tagline { font-size: 0.92rem; margin-bottom: 12px; }
+      .hero-brief-box { padding: 12px 13px; margin-bottom: 16px; border-radius: 12px; }
+      .hero-brief-pills span { font-size: 0.68rem; padding: 3px 7px; }
+      .hero-summary { font-size: 0.86rem; line-height: 1.6; }
 
       .btn-row {
         display: grid;
@@ -1705,70 +1797,77 @@
         gap: 8px;
       }
       .btn {
-        padding: 11px 10px;
-        font-size: 0.8rem;
+        padding: 10px 8px;
+        font-size: 0.78rem;
         text-align: center;
-        min-height: 42px;
+        min-height: 44px;
       }
 
-      .kpi-grid { margin-top: 14px; gap: 10px; }
-      .kpi-card { padding: 14px; border-radius: 12px; }
-      .kpi-num { font-size: 1.12rem; }
-      .kpi-label { font-size: 0.75rem; }
+      .kpi-grid { margin-top: 12px; gap: 10px; }
+      .kpi-card { padding: 13px; border-radius: 12px; }
+      .kpi-num { font-size: 1.08rem; }
+      .kpi-label { font-size: 0.73rem; }
 
-      .arch-strip { margin-top: 14px; padding: 14px; border-radius: 14px; }
+      .arch-strip { margin-top: 12px; padding: 12px 14px; border-radius: 12px; }
+      .arch-strip-sub { display: none; }
 
-      .section { padding: 44px 0; }
-      .sec-head { margin-bottom: 22px; }
-      .sec-head h2 { font-size: 1.48rem; }
-      .sec-head p { font-size: 0.88rem; }
-      .card { padding: 18px; border-radius: 14px; }
+      .section { padding: 34px 0; }
+      .sec-head, .sec-head-bar { margin-bottom: 18px; }
+      .sec-head h2 { font-size: 1.42rem; }
+      .sec-head p { font-size: 0.85rem; }
+      .card { padding: 16px; border-radius: 14px; }
 
-      /* Clean 1-Column Mobile Stack (No Clumsy Overflow Carousels) */
+      /* Clean 1-Column Mobile Stack with Tap-to-Unfold Compactness */
       .reasons-grid,
       .grid-2,
       .grid-3 {
         grid-template-columns: minmax(0, 1fr);
-        gap: 12px;
+        gap: 10px;
       }
 
-      .exp-top-bar { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 16px; }
-      .exp-tab { min-width: 172px; padding: 11px 13px; }
-      .exp-header { flex-direction: column; gap: 8px; }
-      .exp-header h3 { font-size: 1.08rem; }
-      .exp-accordion summary { padding: 11px 13px; font-size: 0.7rem; }
-      .exp-accordion-body { padding: 13px 14px 6px; }
-      .bullet-list li { font-size: 0.86rem; }
+      .reason-card { padding: 15px; }
+      .reason-top { margin-bottom: 8px; }
+      .reason-pictogram { width: 38px; height: 34px; }
+      .reason-card h3 { font-size: 0.93rem; }
 
-      .bench-preview { height: 140px; }
-      .bench-body { padding: 18px; }
+      .exp-tab { min-width: 168px; padding: 10px 12px; }
+      .exp-header { flex-direction: column; gap: 6px; padding-bottom: 12px; margin-bottom: 12px; }
+      .exp-header h3 { font-size: 1.05rem; }
+      .exp-accordion summary { padding: 11px 12px; font-size: 0.69rem; min-height: 44px; }
+      .exp-accordion-body { padding: 12px 13px 4px; }
+      .bullet-list li { font-size: 0.84rem; }
 
-      .founder-brand-row { align-items: flex-start; }
-      .pelmach-logo-box { width: 56px; height: 56px; }
-      .founder-title-block h3 { font-size: 1.1rem; }
-      .founder-metrics { gap: 10px; }
-      .f-stat { padding: 12px; }
+      .bench-preview { height: 124px; }
+      .bench-body { padding: 16px; }
+      .bench-card h3 { font-size: 1.01rem; }
+
+      .founder-hero-card { gap: 16px; }
+      .pelmach-logo-box { width: 52px; height: 52px; }
+      .founder-title-block h3 { font-size: 1.05rem; }
+      .founder-metrics { gap: 8px; }
+      .f-stat { padding: 11px; }
+      .f-stat strong { font-size: 0.96rem; }
 
       .filter-tabs {
         flex-wrap: nowrap;
         overflow-x: auto;
         padding-bottom: 4px;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
         scrollbar-width: none;
       }
       .filter-tabs::-webkit-scrollbar { display: none; }
-      .f-tab { flex-shrink: 0; font-size: 0.77rem; padding: 7px 13px; }
+      .f-tab { flex-shrink: 0; font-size: 0.76rem; padding: 7px 12px; min-height: 36px; }
 
       .patent-meta-grid { grid-template-columns: minmax(0, 1fr); }
-      .patent-thumb-box img { max-height: 165px; }
+      .patent-thumb-box img { max-height: 150px; }
 
-      .contact-row { padding: 13px 14px; }
-      .c-val { font-size: 0.86rem; }
+      .contact-panel { gap: 18px; }
+      .contact-row { padding: 12px 14px; min-height: 52px; }
+      .c-val { font-size: 0.84rem; }
 
       .footer-row { flex-direction: column; align-items: flex-start; gap: 12px; }
       .toast { left: 16px; right: 16px; bottom: 84px; justify-content: center; }
 
-      /* Mobile Safe-Area Bottom Navigation Bar */
       .mobile-dock {
         position: fixed;
         left: 12px;
@@ -1783,7 +1882,7 @@
         border: 1px solid var(--border-strong);
         border-radius: 14px;
         padding: 5px 4px;
-        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
       }
 
       .dock-link {
@@ -1794,8 +1893,10 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: center;
         gap: 3px;
         padding: 6px 2px;
+        min-height: 46px;
         border-radius: 10px;
       }
 
@@ -1814,29 +1915,23 @@
         <button type="button" id="boot-skip" class="boot-skip mono">Skip →</button>
       </div>
 
-      <!-- Pictorial Inverter-to-PMSM Schematic Diagram -->
       <div class="boot-schematic">
         <svg class="boot-svg" viewBox="0 0 420 92" fill="none" aria-hidden="true">
-          <!-- 800V DC Bus Block -->
           <rect x="10" y="20" width="76" height="52" rx="8" fill="#151a26" stroke="#e2a04a" stroke-width="1.4" />
           <text x="48" y="43" text-anchor="middle" fill="#e2a04a" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">800V DC</text>
           <text x="48" y="58" text-anchor="middle" fill="#8792a4" font-family="JetBrains Mono,monospace" font-size="8">LINK BUS</text>
 
-          <!-- DC Link Rails -->
           <line x1="86" y1="34" x2="132" y2="34" stroke="#e2a04a" stroke-width="1.5" />
           <line x1="86" y1="58" x2="132" y2="58" stroke="#60a5fa" stroke-width="1.5" />
 
-          <!-- AURIX SVPWM Inverter Stage -->
           <rect x="132" y="16" width="114" height="60" rx="8" fill="#151a26" stroke="#60a5fa" stroke-width="1.4" />
           <text x="189" y="39" text-anchor="middle" fill="#f3f5f8" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">AURIX FOC</text>
           <path d="M148 56 H160 V46 H172 V56 H184 V46 H196 V56 H208 V46 H220 V56 H230" stroke="#60a5fa" stroke-width="1.3" />
 
-          <!-- 3-Phase AC Lines Ia, Ib, Ic -->
           <line x1="246" y1="30" x2="324" y2="30" stroke="#e2a04a" stroke-width="1.4" stroke-dasharray="4 3" />
           <line x1="246" y1="46" x2="324" y2="46" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4 3" />
           <line x1="246" y1="62" x2="324" y2="62" stroke="#60a5fa" stroke-width="1.4" stroke-dasharray="4 3" />
 
-          <!-- PMSM Machine Pictogram -->
           <circle cx="365" cy="46" r="32" fill="#151a26" stroke="#34d399" stroke-width="1.5" />
           <circle cx="365" cy="46" r="24" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="4 3" />
           <g class="rotor-spin-anim">
@@ -1939,7 +2034,7 @@
 
   <main>
     <!-- =========================================================
-         HERO DOSSIER + PICTORIAL CLOSED-LOOP FOC BLOCK DIAGRAM
+         HERO DOSSIER (MINIMAL FRONT + TAP TO UNFOLD FULL SUMMARY & SCHEMATIC)
     ========================================================== -->
     <section id="about" class="hero">
       <div class="container">
@@ -1962,9 +2057,28 @@
 
               <h1>Abinash <span class="accent-text">Dash</span></h1>
               <p class="hero-tagline">Motor Control, EV Power Electronics &amp; Embedded Systems</p>
-              <p class="hero-summary">
-                Motor control and systems engineer with <strong>4+ years of full-stack EV experience</strong>—developing Field-Oriented Control (FOC) algorithms for PMSM and BLDC machines across Embedded C on <strong>Infineon AURIX</strong>, MATLAB/Simulink model-based design, SVPWM inverter control, <strong>800 V traction inverter</strong> thermal protection, HIL/dyno validation, and schematic-to-oscilloscope hardware debug.
-              </p>
+
+              <!-- Compact Interactive Executive Brief (Tap anywhere on box to unfold full bio) -->
+              <div class="hero-brief-box unfold-card" data-unfold role="button" tabindex="0" aria-expanded="false">
+                <div class="hero-brief-head">
+                  <div class="hero-brief-pills mono">
+                    <span>PMSM / BLDC FOC</span>
+                    <span>Infineon AURIX</span>
+                    <span>800 V Inverters</span>
+                    <span>HIL / Dyno</span>
+                  </div>
+                  <span class="unfold-node" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </span>
+                </div>
+                <div class="unfold-drawer">
+                  <div class="unfold-inner">
+                    <p class="hero-summary">
+                      Motor control and systems engineer with <strong>4+ years of full-stack EV experience</strong>—developing Field-Oriented Control (FOC) algorithms for PMSM and BLDC machines across Embedded C on <strong>Infineon AURIX</strong>, MATLAB/Simulink model-based design, SVPWM inverter control, <strong>800 V traction inverter</strong> thermal protection, HIL/dyno validation, and schematic-to-oscilloscope hardware debug.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div class="btn-row">
@@ -2011,71 +2125,83 @@
           </div>
         </div>
 
-        <!-- Pictorial Closed-Loop FOC & HV Traction Architecture Diagram -->
-        <div class="arch-strip reveal">
+        <!-- Tap-to-Unfold Pictorial Closed-Loop FOC Architecture Strip -->
+        <div class="arch-strip unfold-card reveal" data-unfold role="button" tabindex="0" aria-expanded="false">
           <div class="arch-strip-head mono">
             <span class="arch-strip-title">Full-Stack Domain Architecture // Simulink → Embedded AURIX → 800 V Power Stage → HIL/Dyno</span>
-            <span class="arch-strip-sub">Closed-Loop FOC Signal Flow</span>
+            <span class="arch-strip-right">
+              <span class="arch-strip-sub">Closed-Loop FOC Signal Flow</span>
+              <span class="unfold-node" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </span>
           </div>
-          <div class="arch-diagram-wrap">
-            <svg class="arch-svg" viewBox="0 0 980 86" fill="none" aria-hidden="true">
-              <!-- Node 1 -->
-              <rect x="4" y="12" width="156" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--accent-border)" />
-              <text x="82" y="36" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">d-q PI REGULATOR</text>
-              <text x="82" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">Id*, Iq* &amp; Field Weakening</text>
+          <div class="unfold-drawer">
+            <div class="unfold-inner">
+              <div class="arch-diagram-wrap">
+                <svg class="arch-svg" viewBox="0 0 980 86" fill="none" aria-hidden="true">
+                  <rect x="4" y="12" width="156" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--accent-border)" />
+                  <text x="82" y="36" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">d-q PI REGULATOR</text>
+                  <text x="82" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">Id*, Iq* &amp; Field Weakening</text>
 
-              <path d="M160 41 H194" stroke="var(--accent)" stroke-width="1.5" />
-              <polygon points="194,37 202,41 194,45" fill="var(--accent)" />
+                  <path d="M160 41 H194" stroke="var(--accent)" stroke-width="1.5" />
+                  <polygon points="194,37 202,41 194,45" fill="var(--accent)" />
 
-              <!-- Node 2 -->
-              <rect x="204" y="12" width="166" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--border-strong)" />
-              <text x="287" y="36" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">INV PARK &amp; SVPWM</text>
-              <text x="287" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">Min-Max + Dead-Time Comp</text>
+                  <rect x="204" y="12" width="166" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--border-strong)" />
+                  <text x="287" y="36" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">INV PARK &amp; SVPWM</text>
+                  <text x="287" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">Min-Max + Dead-Time Comp</text>
 
-              <path d="M370 41 H404" stroke="var(--accent-2)" stroke-width="1.5" />
-              <polygon points="404,37 412,41 404,45" fill="var(--accent-2)" />
+                  <path d="M370 41 H404" stroke="var(--accent-2)" stroke-width="1.5" />
+                  <polygon points="404,37 412,41 404,45" fill="var(--accent-2)" />
 
-              <!-- Node 3 -->
-              <rect x="414" y="12" width="176" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--blue-border)" />
-              <text x="502" y="36" text-anchor="middle" fill="var(--accent-2)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">GATE DRIVER &amp; 800V</text>
-              <text x="502" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">3-Phase Inverter + Thermal</text>
+                  <rect x="414" y="12" width="176" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--blue-border)" />
+                  <text x="502" y="36" text-anchor="middle" fill="var(--accent-2)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">GATE DRIVER &amp; 800V</text>
+                  <text x="502" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">3-Phase Inverter + Thermal</text>
 
-              <path d="M590 41 H624" stroke="var(--ok)" stroke-width="1.5" />
-              <polygon points="624,37 632,41 624,45" fill="var(--ok)" />
+                  <path d="M590 41 H624" stroke="var(--ok)" stroke-width="1.5" />
+                  <polygon points="624,37 632,41 624,45" fill="var(--ok)" />
 
-              <!-- Node 4 -->
-              <rect x="634" y="12" width="150" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--border-strong)" />
-              <text x="709" y="36" text-anchor="middle" fill="var(--ok)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">PMSM / BLDC</text>
-              <text x="709" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">Traction Machine &amp; Dyno</text>
+                  <rect x="634" y="12" width="150" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--border-strong)" />
+                  <text x="709" y="36" text-anchor="middle" fill="var(--ok)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">PMSM / BLDC</text>
+                  <text x="709" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">Traction Machine &amp; Dyno</text>
 
-              <path d="M784 41 H816" stroke="var(--accent)" stroke-width="1.5" />
-              <polygon points="816,37 824,41 816,45" fill="var(--accent)" />
+                  <path d="M784 41 H816" stroke="var(--accent)" stroke-width="1.5" />
+                  <polygon points="816,37 824,41 816,45" fill="var(--accent)" />
 
-              <!-- Node 5 -->
-              <rect x="826" y="12" width="150" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--accent-border)" />
-              <text x="901" y="36" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">RESOLVER &amp; ADC</text>
-              <text x="901" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">PWM-Sync &amp; Clarke/Park</text>
-            </svg>
+                  <rect x="826" y="12" width="150" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--accent-border)" />
+                  <text x="901" y="36" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">RESOLVER &amp; ADC</text>
+                  <text x="901" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">PWM-Sync &amp; Clarke/Park</text>
+                </svg>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         01 // 5 REASONS TO CONNECT (WITH CUSTOM PICTORIAL SCHEMATICS)
+         01 // 5 REASONS TO CONNECT (HEADLINE PILES -> TAP TO UNFOLD)
     ========================================================== -->
     <section id="why-connect" class="section">
       <div class="container">
-        <div class="sec-head reveal">
-          <div class="sec-eyebrow mono">01 // Value Proposition</div>
-          <h2>5 Reasons to <span class="accent-text">Connect With Me</span></h2>
-          <p>Full-stack command across control algorithms, automotive microcontroller firmware, and high-voltage inverter hardware.</p>
+        <div class="sec-head-bar reveal">
+          <div class="sec-head">
+            <div class="sec-eyebrow mono">01 // Value Proposition</div>
+            <h2>5 Reasons to <span class="accent-text">Connect With Me</span></h2>
+            <p>Full-stack command across control algorithms, automotive microcontroller firmware, and high-voltage inverter hardware.</p>
+          </div>
+          <button type="button" class="view-btn mono" data-batch-toggle="#why-connect">Unfold All (5)</button>
         </div>
 
         <div class="reasons-grid reveal">
-          <article class="card reason-card">
+          <article class="card reason-card unfold-card" data-unfold role="button" tabindex="0" aria-expanded="false">
             <div class="reason-top">
               <span class="reason-idx mono">01 &bull; FOC &amp; AURIX</span>
+              <span class="unfold-node" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </div>
+            <div class="reason-visual-row">
               <div class="reason-pictogram" aria-hidden="true">
                 <svg viewBox="0 0 40 32" fill="none">
                   <circle cx="20" cy="16" r="12" stroke="var(--accent-2)" stroke-width="1.3" stroke-dasharray="3 2" />
@@ -2084,14 +2210,24 @@
                   <line x1="8" y1="16" x2="32" y2="16" stroke="currentColor" stroke-opacity="0.25" />
                 </svg>
               </div>
+              <h3>Full-Stack FOC &amp; Embedded Mastery</h3>
             </div>
-            <h3>Full-Stack FOC &amp; Embedded Mastery</h3>
-            <p>End-to-end execution from MATLAB/Simulink Clarke-Park &amp; SVPWM modeling to interrupt-driven Embedded C on Infineon AURIX MCUs.</p>
+            <div class="unfold-cue-line" aria-hidden="true"></div>
+            <div class="unfold-drawer">
+              <div class="unfold-inner">
+                <p>End-to-end execution from MATLAB/Simulink Clarke-Park &amp; SVPWM modeling to interrupt-driven Embedded C on Infineon AURIX MCUs.</p>
+              </div>
+            </div>
           </article>
 
-          <article class="card reason-card">
+          <article class="card reason-card unfold-card" data-unfold role="button" tabindex="0" aria-expanded="false">
             <div class="reason-top">
               <span class="reason-idx mono">02 &bull; 800V INVERTERS</span>
+              <span class="unfold-node" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </div>
+            <div class="reason-visual-row">
               <div class="reason-pictogram" aria-hidden="true">
                 <svg viewBox="0 0 40 32" fill="none">
                   <line x1="10" y1="5" x2="30" y2="5" stroke="var(--accent)" stroke-width="1.5" />
@@ -2101,14 +2237,24 @@
                   <line x1="20" y1="14" x2="20" y2="18" stroke="var(--ok)" stroke-width="1.5" />
                 </svg>
               </div>
+              <h3>High-Voltage Protection &amp; Safety</h3>
             </div>
-            <h3>High-Voltage Protection &amp; Safety</h3>
-            <p>Proven ownership of 800 V stator/rotor thermal protection, torque derating, L2/L3 requirements, ISO 26262 safety, and ASPICE compliance.</p>
+            <div class="unfold-cue-line" aria-hidden="true"></div>
+            <div class="unfold-drawer">
+              <div class="unfold-inner">
+                <p>Proven ownership of 800 V stator/rotor thermal protection, torque derating, L2/L3 requirements, ISO 26262 safety, and ASPICE compliance.</p>
+              </div>
+            </div>
           </article>
 
-          <article class="card reason-card">
+          <article class="card reason-card unfold-card" data-unfold role="button" tabindex="0" aria-expanded="false">
             <div class="reason-top">
               <span class="reason-idx mono">03 &bull; POWER HARDWARE</span>
+              <span class="unfold-node" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </div>
+            <div class="reason-visual-row">
               <div class="reason-pictogram" aria-hidden="true">
                 <svg viewBox="0 0 40 32" fill="none">
                   <path d="M4 22 H12 V10 H20 V22 H28 V10 H36" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -2116,48 +2262,73 @@
                   <circle cx="28" cy="10" r="2" fill="var(--accent-2)" />
                 </svg>
               </div>
+              <h3>Power Electronics &amp; Bench Debug</h3>
             </div>
-            <h3>Power Electronics &amp; Bench Debug</h3>
-            <p>Hands-on design across DC-DC topologies, MOSFET gate drivers, KiCad/OrCAD schematics, EMC readiness, and oscilloscope I2C/SPI timing.</p>
+            <div class="unfold-cue-line" aria-hidden="true"></div>
+            <div class="unfold-drawer">
+              <div class="unfold-inner">
+                <p>Hands-on design across DC-DC topologies, MOSFET gate drivers, KiCad/OrCAD schematics, EMC readiness, and oscilloscope I2C/SPI timing.</p>
+              </div>
+            </div>
           </article>
 
-          <article class="card reason-card">
+          <article class="card reason-card unfold-card" data-unfold role="button" tabindex="0" aria-expanded="false">
             <div class="reason-top">
               <span class="reason-idx mono">04 &bull; HIL &amp; DYNO</span>
+              <span class="unfold-node" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </div>
+            <div class="reason-visual-row">
               <div class="reason-pictogram" aria-hidden="true">
                 <svg viewBox="0 0 40 32" fill="none">
                   <path d="M4 20 Q 12 6, 20 18 T 36 12" stroke="var(--ok)" stroke-width="1.8" fill="none" />
                   <path d="M4 24 Q 12 10, 20 20 T 36 14" stroke="var(--accent-2)" stroke-width="1.2" stroke-dasharray="3 2" fill="none" />
                 </svg>
               </div>
+              <h3>Precision Calibration &amp; Validation</h3>
             </div>
-            <h3>Precision Calibration &amp; Validation</h3>
-            <p>Deep dSPACE HIL, dyno, and ILB validation with ETAS INCA &amp; COMPAS—closing rotor thermal estimation within 15% of telemetry.</p>
+            <div class="unfold-cue-line" aria-hidden="true"></div>
+            <div class="unfold-drawer">
+              <div class="unfold-inner">
+                <p>Deep dSPACE HIL, dyno, and ILB validation with ETAS INCA &amp; COMPAS—closing rotor thermal estimation within 15% of telemetry.</p>
+              </div>
+            </div>
           </article>
 
-          <article class="card reason-card">
+          <article class="card reason-card unfold-card" data-unfold role="button" tabindex="0" aria-expanded="false">
             <div class="reason-top">
-              <span class="reason-idx mono">05 &bull; GERMAN PATENT &amp; FOUNDER</span>
+              <span class="reason-idx mono">05 &bull; PATENT &amp; FOUNDER</span>
+              <span class="unfold-node" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </div>
+            <div class="reason-visual-row">
               <div class="reason-pictogram" aria-hidden="true">
                 <svg viewBox="0 0 40 32" fill="none">
                   <circle cx="20" cy="13" r="7" stroke="var(--accent)" stroke-width="1.6" />
                   <path d="M16 19 L14 28 L20 25 L26 28 L24 19" stroke="var(--accent-2)" stroke-width="1.4" stroke-linejoin="round" />
                 </svg>
               </div>
+              <h3>Published German Patent Inventor &amp; Founder</h3>
             </div>
-            <h3>Published German Patent Inventor &amp; Founder</h3>
-            <p>Co-inventor on published German Patent DE 10 2025 102 415 A1 (Munich), author of 3 IEEE/Q2 papers, and Founder of PelMach Private Limited.</p>
+            <div class="unfold-cue-line" aria-hidden="true"></div>
+            <div class="unfold-drawer">
+              <div class="unfold-inner">
+                <p>Co-inventor on published German Patent DE 10 2025 102 415 A1 (Munich), author of 3 IEEE/Q2 papers, and Founder of PelMach Private Limited.</p>
+              </div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         02 // WORK EXPERIENCE
+         02 // WORK EXPERIENCE (COLLAPSED ACCORDIONS BY DEFAULT)
     ========================================================== -->
     <section id="work-exp" class="section">
       <div class="container">
-        <div class="exp-top-bar reveal">
+        <div class="sec-head-bar reveal">
           <div class="sec-head">
             <div class="sec-eyebrow mono">02 // Career Trajectory</div>
             <h2>Work <span class="accent-text">Experience</span></h2>
@@ -2209,10 +2380,17 @@
                 </div>
                 <span class="pill-date mono">Oct 26, 2026 – Present</span>
               </div>
-              <ul class="bullet-list">
-                <li>Leading motor control discipline engineering for automotive electric propulsion and high-efficiency traction inverter programs.</li>
-                <li>Architecting and refining PMSM/BLDC Field-Oriented Control strategies, embedded microcontroller integration, and system-level validation against automotive safety and NVH/efficiency targets.</li>
-              </ul>
+
+              <details class="exp-accordion">
+                <summary class="mono">Discipline Scope &amp; Deliverables (2)</summary>
+                <div class="exp-accordion-body">
+                  <ul class="bullet-list">
+                    <li>Leading motor control discipline engineering for automotive electric propulsion and high-efficiency traction inverter programs.</li>
+                    <li>Architecting and refining PMSM/BLDC Field-Oriented Control strategies, embedded microcontroller integration, and system-level validation against automotive safety and NVH/efficiency targets.</li>
+                  </ul>
+                </div>
+              </details>
+
               <div class="chip-row">
                 <span>Motor Control Discipline</span><span>FOC / SVPWM</span><span>EV Traction Inverters</span><span>Automotive Powertrain</span>
               </div>
@@ -2232,7 +2410,7 @@
                 <strong>★ Honors &amp; Recognition:</strong> Recognized with an <strong>L&amp;T Technology Services Spot / Performance Excellence Award</strong> for full-stack motor control firmware delivery and first-pass hardware bring-up &amp; EMC qualification.
               </div>
 
-              <details class="exp-accordion" open>
+              <details class="exp-accordion">
                 <summary class="mono">FOC Algorithm Design &amp; Infineon AURIX Embedded Software (8)</summary>
                 <div class="exp-accordion-body">
                   <ul class="bullet-list">
@@ -2248,7 +2426,7 @@
                 </div>
               </details>
 
-              <details class="exp-accordion" open>
+              <details class="exp-accordion">
                 <summary class="mono">Power Electronics, Hardware Bring-Up &amp; Signal Integrity (5)</summary>
                 <div class="exp-accordion-body">
                   <ul class="bullet-list">
@@ -2275,7 +2453,7 @@
                 </div>
                 <span class="pill-date mono">Mar 2025 – Sep 2025</span>
               </div>
-              <details class="exp-accordion" open>
+              <details class="exp-accordion">
                 <summary class="mono">Key Responsibilities &amp; Deliverables (5)</summary>
                 <div class="exp-accordion-body">
                   <ul class="bullet-list">
@@ -2304,7 +2482,7 @@
               <div class="award-box">
                 <strong>★ Honors &amp; Awards:</strong> Received <strong>Spot Award</strong> &amp; <strong>Limelight Award</strong> for technical leadership on the 800 V Traction Inverter Base and Customer Programs, alongside filing a German Patent disclosure and publishing a peer-reviewed conference paper.
               </div>
-              <details class="exp-accordion" open>
+              <details class="exp-accordion">
                 <summary class="mono">800V Traction Inverter Ownership &amp; Calibration (8)</summary>
                 <div class="exp-accordion-body">
                   <ul class="bullet-list">
@@ -2333,11 +2511,16 @@
                 </div>
                 <span class="pill-date mono">Aug 2021 – May 2022</span>
               </div>
-              <ul class="bullet-list">
-                <li>Designed and developed a <strong>BLDC motor drive using trapezoidal commutation</strong>, implemented and verified in MATLAB/Simulink.</li>
-                <li>Performed bench testing, firmware coding, and tuning of <strong>BLDC and PMSM motors</strong> across multiple drive configurations, and carried out PCB debug and root cause troubleshooting; produced schematic designs in <strong>KiCad and OrCAD</strong>.</li>
-                <li>Developed test procedures and test cases to verify <strong>Hall sensor switching logic</strong> for BLDC drives, <strong>reducing test time by 30%</strong> with improved precision, and authored the supporting technical documentation.</li>
-              </ul>
+              <details class="exp-accordion">
+                <summary class="mono">BLDC Drive Design &amp; PCB Engineering (3)</summary>
+                <div class="exp-accordion-body">
+                  <ul class="bullet-list">
+                    <li>Designed and developed a <strong>BLDC motor drive using trapezoidal commutation</strong>, implemented and verified in MATLAB/Simulink.</li>
+                    <li>Performed bench testing, firmware coding, and tuning of <strong>BLDC and PMSM motors</strong> across multiple drive configurations, and carried out PCB debug and root cause troubleshooting; produced schematic designs in <strong>KiCad and OrCAD</strong>.</li>
+                    <li>Developed test procedures and test cases to verify <strong>Hall sensor switching logic</strong> for BLDC drives, <strong>reducing test time by 30%</strong> with improved precision, and authored the supporting technical documentation.</li>
+                  </ul>
+                </div>
+              </details>
               <div class="chip-row">
                 <span>BLDC &amp; PMSM Drives</span><span>Trapezoidal Commutation</span><span>KiCad &amp; OrCAD</span><span>PCB Debug</span><span>Hall Sensor Verification</span>
               </div>
@@ -2348,7 +2531,7 @@
     </section>
 
     <!-- =========================================================
-         03 // VIRTUAL CONTROL WORKBENCHES (DETAILED PICTORIAL DIAGRAMS)
+         03 // VIRTUAL CONTROL WORKBENCHES (PICTORIAL + TAP TO UNFOLD SPECS)
     ========================================================== -->
     <section id="testbenches" class="section">
       <div class="container">
@@ -2360,16 +2543,14 @@
 
         <div class="bench-grid reveal">
           <!-- Bench 1 -->
-          <article class="card bench-card">
+          <article class="card bench-card unfold-card" data-unfold role="button" tabindex="0" aria-expanded="false">
             <div class="bench-preview">
               <span class="bench-live-pill mono">● LIVE BENCH</span>
               <svg class="bench-svg" viewBox="0 0 420 140" fill="none" aria-hidden="true">
-                <!-- Left: 3-phase waveforms -->
                 <line x1="16" y1="70" x2="220" y2="70" stroke="currentColor" stroke-opacity="0.16" />
                 <path d="M16 70 Q 42 18, 68 70 T 120 70 T 172 70 T 220 70" stroke="var(--accent)" stroke-width="2" />
                 <path d="M16 95 Q 42 42, 68 95 T 120 45 T 172 95 T 220 55" stroke="var(--accent-2)" stroke-width="1.8" stroke-dasharray="4 3" />
                 <path d="M16 45 Q 42 98, 68 45 T 120 95 T 172 45 T 220 85" stroke="var(--ok)" stroke-width="1.5" stroke-opacity="0.75" />
-                <!-- Right: d-q Rotating Phasor Circle -->
                 <circle cx="328" cy="70" r="46" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2" />
                 <circle cx="328" cy="70" r="34" stroke="var(--accent-2)" stroke-opacity="0.45" stroke-dasharray="4 3" />
                 <line x1="274" y1="70" x2="382" y2="70" stroke="currentColor" stroke-opacity="0.16" />
@@ -2384,29 +2565,35 @@
                 <span class="tag-pill mono">FOC Reference Frames</span>
                 <span class="mono" style="font-size:0.75rem;color:var(--text-3);">abc → αβ → dq0</span>
               </div>
-              <h3>Clarke &amp; Park Transformation Bench</h3>
-              <p>
-                Interactive stator-to-rotor reference-frame analyzer demonstrating real-time three-phase (<em>a-b-c</em>) to stationary orthogonal (<em>α-β</em>) and synchronous rotating (<em>d-q</em>) vector projections, phase-angle alignment, and decoupled flux/torque current behavior.
-              </p>
+              <div class="bench-title-row">
+                <h3>Clarke &amp; Park Transformation Bench</h3>
+                <span class="unfold-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </div>
+              <div class="unfold-drawer">
+                <div class="unfold-inner">
+                  <p>
+                    Interactive stator-to-rotor reference-frame analyzer demonstrating real-time three-phase (<em>a-b-c</em>) to stationary orthogonal (<em>α-β</em>) and synchronous rotating (<em>d-q</em>) vector projections, phase-angle alignment, and decoupled flux/torque current behavior.
+                  </p>
+                </div>
+              </div>
               <div class="bench-footer">
-                <span class="mono" style="font-size:0.75rem;color:var(--text-3);">Motor-Control-Project</span>
+                <span class="mono" style="font-size:0.74rem;color:var(--text-3);">Motor-Control-Project</span>
                 <a href="https://abinashdashengineer.github.io/Motor-Control-Project/" target="_blank" rel="noopener noreferrer" class="doi-btn mono">Launch Workbench ↗</a>
               </div>
             </div>
           </article>
 
           <!-- Bench 2 -->
-          <article class="card bench-card">
+          <article class="card bench-card unfold-card" data-unfold role="button" tabindex="0" aria-expanded="false">
             <div class="bench-preview">
               <span class="bench-live-pill mono">● LIVE BENCH</span>
               <svg class="bench-svg" viewBox="0 0 420 140" fill="none" aria-hidden="true">
                 <line x1="16" y1="70" x2="404" y2="70" stroke="currentColor" stroke-opacity="0.15" />
-                <!-- AM Resolver Envelope -->
                 <path d="M16 70 Q 64 20, 112 70 T 208 70 T 304 70 T 400 70" stroke="var(--accent-2)" stroke-width="1.4" stroke-dasharray="4 3" />
                 <path d="M16 70 Q 64 120, 112 70 T 208 70 T 304 70 T 400 70" stroke="var(--accent-2)" stroke-width="1.4" stroke-dasharray="4 3" />
-                <!-- High-freq modulated carrier -->
                 <path d="M16 70 L26 48 L36 92 L46 36 L56 104 L66 32 L76 106 L86 40 L96 96 L106 58 L116 76 L126 88 L136 50 L146 98 L156 36 L166 104 L176 40 L186 94 L196 58 L208 70" stroke="var(--accent)" stroke-width="1.6" fill="none" />
-                <!-- Tracked Sawtooth Angle theta_e -->
                 <path d="M224 108 L308 32 L308 108 L394 32" stroke="var(--ok)" stroke-width="2.2" fill="none" />
                 <text x="345" y="26" fill="var(--ok)" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">θe (RDC)</text>
               </svg>
@@ -2416,12 +2603,21 @@
                 <span class="tag-pill mono">Rotor Position Sensing</span>
                 <span class="mono" style="font-size:0.75rem;color:var(--text-3);">Excitation &bull; Sin/Cos &bull; RDC</span>
               </div>
-              <h3>Resolver Signal &amp; Angle Tracking Bench</h3>
-              <p>
-                Precision automotive position-sensor workbench examining high-frequency carrier excitation, amplitude-modulated Sine/Cosine secondary envelopes, demodulation, and electrical angle/velocity extraction for EV traction machine control.
-              </p>
+              <div class="bench-title-row">
+                <h3>Resolver Signal &amp; Angle Tracking Bench</h3>
+                <span class="unfold-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </div>
+              <div class="unfold-drawer">
+                <div class="unfold-inner">
+                  <p>
+                    Precision automotive position-sensor workbench examining high-frequency carrier excitation, amplitude-modulated Sine/Cosine secondary envelopes, demodulation, and electrical angle/velocity extraction for EV traction machine control.
+                  </p>
+                </div>
+              </div>
               <div class="bench-footer">
-                <span class="mono" style="font-size:0.75rem;color:var(--text-3);">resolver-bench-works</span>
+                <span class="mono" style="font-size:0.74rem;color:var(--text-3);">resolver-bench-works</span>
                 <a href="https://abinashdashengineer.github.io/resolver-bench-works/" target="_blank" rel="noopener noreferrer" class="doi-btn mono">Launch Workbench ↗</a>
               </div>
             </div>
@@ -2431,7 +2627,7 @@
     </section>
 
     <!-- =========================================================
-         04 // FOUNDER'S JOURNEY (PELMACH)
+         04 // FOUNDER'S JOURNEY (PELMACH — COMPACT FRONT + TAP TO UNFOLD)
     ========================================================== -->
     <section id="founder-journey" class="section">
       <div class="container">
@@ -2441,11 +2637,16 @@
           <p>Independently indexed across Indian startup intelligence platforms, media rankings, and public corporate directories.</p>
         </div>
 
-        <article class="card founder-hero-card reveal">
+        <article class="card founder-hero-card unfold-card reveal" data-unfold role="button" tabindex="0" aria-expanded="false">
           <div>
             <div class="card-meta-row" style="margin-bottom:6px;">
               <span class="tag-pill solid">Entrepreneurial Leadership</span>
-              <span class="mono" style="font-size:0.75rem;color:var(--accent-2);">Inc42 &amp; BestStartup India Profiled</span>
+              <span style="display:inline-flex;align-items:center;gap:10px;">
+                <span class="mono" style="font-size:0.74rem;color:var(--accent-2);">Inc42 &amp; BestStartup India Profiled</span>
+                <span class="unfold-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </span>
             </div>
 
             <div class="founder-brand-row">
@@ -2468,9 +2669,13 @@
               </div>
             </div>
 
-            <p style="color:var(--text-2);font-size:0.92rem;">
-              Founded <strong>PelMach Private Limited</strong> in 2021 as a bootstrapped EdTech company delivering sequential, practical engineering education. Built from the ground up to bridge core electrical, power electronics, and machine-control fundamentals with real-world engineering execution.
-            </p>
+            <div class="unfold-drawer">
+              <div class="unfold-inner">
+                <p style="color:var(--text-2);font-size:0.9rem;padding-top:6px;">
+                  Founded <strong>PelMach Private Limited</strong> in 2021 as a bootstrapped EdTech company delivering sequential, practical engineering education. Built from the ground up to bridge core electrical, power electronics, and machine-control fundamentals with real-world engineering execution.
+                </p>
+              </div>
+            </div>
           </div>
 
           <div class="founder-metrics">
@@ -2494,16 +2699,25 @@
         </article>
 
         <div class="media-proof-grid reveal">
-          <article class="card press-card">
+          <article class="card press-card unfold-card" data-unfold role="button" tabindex="0" aria-expanded="false">
             <div>
               <div class="press-source-bar">
                 <span class="press-Outlet"><span class="press-dot"></span> Inc42 Datalabs</span>
                 <span class="verified-chip mono">✓ VERIFIED PROFILE</span>
               </div>
-              <h4>PelMach Private Limited — Company &amp; Founder Intelligence</h4>
-              <p class="press-quote">
-                “Founded in 2021 by Abinash Dash, PelMach Private Limited operates as a bootstrapped Bengaluru/Odisha EdTech company offering sequential learning solutions…”
-              </p>
+              <div class="press-head-row">
+                <h4>PelMach Private Limited — Company &amp; Founder Intelligence</h4>
+                <span class="unfold-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </div>
+              <div class="unfold-drawer">
+                <div class="unfold-inner">
+                  <p class="press-quote">
+                    “Founded in 2021 by Abinash Dash, PelMach Private Limited operates as a bootstrapped Bengaluru/Odisha EdTech company offering sequential learning solutions…”
+                  </p>
+                </div>
+              </div>
             </div>
             <div class="press-links-row">
               <a href="https://inc42.com/company/pelmach-private-limited/" target="_blank" rel="noopener noreferrer" class="doi-btn mono">Inc42 Company ↗</a>
@@ -2511,32 +2725,50 @@
             </div>
           </article>
 
-          <article class="card press-card">
+          <article class="card press-card unfold-card" data-unfold role="button" tabindex="0" aria-expanded="false">
             <div>
               <div class="press-source-bar">
                 <span class="press-Outlet"><span class="press-dot"></span> BestStartup India</span>
                 <span class="verified-chip mono">★ MEDIA FEATURE</span>
               </div>
-              <h4>9 Orissa Based EdTech Companies — Most Innovative EdTech Startups</h4>
-              <p class="press-quote">
-                Selected on track record, executive leadership, and innovation in Education, Online Courses, and Practical Learning (Balasore, Odisha).
-              </p>
+              <div class="press-head-row">
+                <h4>9 Orissa Based EdTech Companies — Most Innovative EdTech Startups</h4>
+                <span class="unfold-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </div>
+              <div class="unfold-drawer">
+                <div class="unfold-inner">
+                  <p class="press-quote">
+                    Selected on track record, executive leadership, and innovation in Education, Online Courses, and Practical Learning (Balasore, Odisha).
+                  </p>
+                </div>
+              </div>
             </div>
             <div class="press-links-row">
               <a href="https://beststartup.in/9-orissa-based-edtech-companies-the-most-innovative-edtech-companies/" target="_blank" rel="noopener noreferrer" class="doi-btn mono">Read Press Article ↗</a>
             </div>
           </article>
 
-          <article class="card press-card">
+          <article class="card press-card unfold-card" data-unfold role="button" tabindex="0" aria-expanded="false">
             <div>
               <div class="press-source-bar">
                 <span class="press-Outlet"><span class="press-dot"></span> Public &amp; Social Index</span>
                 <span class="verified-chip mono">OSINT &amp; SOCIAL</span>
               </div>
-              <h4>Google Search, LinkedIn &amp; Startup Ecosystem References</h4>
-              <p class="press-quote">
-                Verify PelMach Private Limited and Founder Abinash Dash directly across live Google Search indexing, LinkedIn leadership records, and OSINT startup trackers.
-              </p>
+              <div class="press-head-row">
+                <h4>Google Search, LinkedIn &amp; Startup Ecosystem References</h4>
+                <span class="unfold-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </div>
+              <div class="unfold-drawer">
+                <div class="unfold-inner">
+                  <p class="press-quote">
+                    Verify PelMach Private Limited and Founder Abinash Dash directly across live Google Search indexing, LinkedIn leadership records, and OSINT startup trackers.
+                  </p>
+                </div>
+              </div>
             </div>
             <div class="press-links-row">
               <div class="social-verify-strip">
@@ -2550,7 +2782,7 @@
     </section>
 
     <!-- =========================================================
-         05 // EDUCATION
+         05 // EDUCATION (COMPACT DEGREE CARDS -> TAP TO UNFOLD)
     ========================================================== -->
     <section id="education" class="section">
       <div class="container">
@@ -2560,53 +2792,74 @@
         </div>
 
         <div class="grid-2 reveal">
-          <article class="card">
+          <article class="card unfold-card" data-unfold role="button" tabindex="0" aria-expanded="false">
             <div class="card-meta-row">
               <span class="tag-pill">Postgraduate</span>
-              <span class="score-pill mono">8.5 CGPA</span>
+              <span style="display:inline-flex;align-items:center;gap:8px;">
+                <span class="score-pill mono">8.5 CGPA</span>
+                <span class="unfold-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </span>
             </div>
             <h3>M.Tech, Power Electronics &amp; Drives</h3>
             <div class="sub-org">Manipal Institute of Technology, Manipal</div>
-            <p style="color:var(--text-2);font-size:0.91rem;">Specialized in electric motor drives, power converter topologies, and advanced digital control for EV propulsion.</p>
+            <div class="unfold-drawer">
+              <div class="unfold-inner">
+                <p style="color:var(--text-2);font-size:0.89rem;padding-top:4px;">Specialized in electric motor drives, power converter topologies, and advanced digital control for EV propulsion.</p>
+              </div>
+            </div>
           </article>
 
-          <article class="card">
+          <article class="card unfold-card" data-unfold role="button" tabindex="0" aria-expanded="false">
             <div class="card-meta-row">
               <span class="tag-pill">Undergraduate</span>
-              <span class="score-pill mono">8.12 CGPA</span>
+              <span style="display:inline-flex;align-items:center;gap:8px;">
+                <span class="score-pill mono">8.12 CGPA</span>
+                <span class="unfold-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </span>
             </div>
             <h3>B.Tech, Electrical Engineering</h3>
             <div class="sub-org">College of Engineering &amp; Technology, Bhubaneswar</div>
-            <p style="color:var(--text-2);font-size:0.91rem;">Foundation in electrical machines, power systems, analog/digital electronics, and control engineering.</p>
+            <div class="unfold-drawer">
+              <div class="unfold-inner">
+                <p style="color:var(--text-2);font-size:0.89rem;padding-top:4px;">Foundation in electrical machines, power systems, analog/digital electronics, and control engineering.</p>
+              </div>
+            </div>
           </article>
         </div>
 
         <div class="grid-3 reveal">
-          <div class="card" style="padding:18px 20px;">
-            <span class="mono" style="font-size:0.72rem;color:var(--accent);">MATHWORKS</span>
-            <h4 style="font-size:0.94rem;margin-top:4px;">System Engineering (Basics)</h4>
+          <div class="card" style="padding:15px 18px;">
+            <span class="mono" style="font-size:0.7rem;color:var(--accent);">MATHWORKS</span>
+            <h4 style="font-size:0.92rem;margin-top:3px;">System Engineering (Basics)</h4>
           </div>
-          <div class="card" style="padding:18px 20px;">
-            <span class="mono" style="font-size:0.72rem;color:var(--accent);">COURSERA</span>
-            <h4 style="font-size:0.94rem;margin-top:4px;">Mastering EV Cooling: Thermal Management</h4>
+          <div class="card" style="padding:15px 18px;">
+            <span class="mono" style="font-size:0.7rem;color:var(--accent);">COURSERA</span>
+            <h4 style="font-size:0.92rem;margin-top:3px;">Mastering EV Cooling: Thermal Management</h4>
           </div>
-          <div class="card" style="padding:18px 20px;">
-            <span class="mono" style="font-size:0.72rem;color:var(--accent);">COURSERA</span>
-            <h4 style="font-size:0.94rem;margin-top:4px;">Safety First: EV Maintenance</h4>
+          <div class="card" style="padding:15px 18px;">
+            <span class="mono" style="font-size:0.7rem;color:var(--accent);">COURSERA</span>
+            <h4 style="font-size:0.92rem;margin-top:3px;">Safety First: EV Maintenance</h4>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         06 // SKILLS
+         06 // SKILLS (COMPACT BARS ON FRONT -> TAP DOMAIN TO UNFOLD TAGS)
     ========================================================== -->
     <section id="skills" class="section">
       <div class="container">
-        <div class="sec-head reveal">
-          <div class="sec-eyebrow mono">06 // Interactive Matrix</div>
-          <h2>Skills &amp; <span class="accent-text">Competencies</span></h2>
-          <p>Filter across domains to inspect control algorithms, embedded toolchains, and validation platforms.</p>
+        <div class="sec-head-bar reveal">
+          <div class="sec-head">
+            <div class="sec-eyebrow mono">06 // Interactive Matrix</div>
+            <h2>Skills &amp; <span class="accent-text">Competencies</span></h2>
+            <p>Filter across domains or tap any capability module to inspect toolchains and standards.</p>
+          </div>
+          <button type="button" class="view-btn mono" data-batch-toggle="#skills">Unfold Matrix</button>
         </div>
 
         <div class="filter-tabs reveal">
@@ -2618,56 +2871,92 @@
         </div>
 
         <div class="grid-2 reveal">
-          <div class="card" data-scat="motor">
+          <div class="card unfold-card is-open" data-unfold data-scat="motor" role="button" tabindex="0" aria-expanded="true">
             <div class="skill-head-row">
               <h3>Motor Control &amp; Control Design</h3>
-              <span class="skill-pct mono">CORE</span>
+              <span class="skill-head-right">
+                <span class="skill-pct mono">CORE</span>
+                <span class="unfold-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </span>
             </div>
             <div class="skill-bar"><div style="width:96%"></div></div>
-            <div class="skill-list">
-              <span>Field-Oriented Control (FOC)</span><span>SVPWM</span><span>Trapezoidal Commutation</span>
-              <span>Dead-Time Compensation</span><span>Field Weakening</span><span>Current &amp; Speed Loop Tuning</span>
-              <span>Torque Ripple Reduction</span><span>Digital Control System Design</span>
+            <div class="unfold-drawer">
+              <div class="unfold-inner">
+                <div class="skill-list">
+                  <span>Field-Oriented Control (FOC)</span><span>SVPWM</span><span>Trapezoidal Commutation</span>
+                  <span>Dead-Time Compensation</span><span>Field Weakening</span><span>Current &amp; Speed Loop Tuning</span>
+                  <span>Torque Ripple Reduction</span><span>Digital Control System Design</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="card" data-scat="embedded">
+          <div class="card unfold-card" data-unfold data-scat="embedded" role="button" tabindex="0" aria-expanded="false">
             <div class="skill-head-row">
               <h3>Embedded, Modeling &amp; HIL</h3>
-              <span class="skill-pct mono">MCU / MBD</span>
+              <span class="skill-head-right">
+                <span class="skill-pct mono">MCU / MBD</span>
+                <span class="unfold-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </span>
             </div>
             <div class="skill-bar"><div style="width:92%"></div></div>
-            <div class="skill-list">
-              <span>Embedded C</span><span>Infineon AURIX</span><span>TI Code Composer Studio</span>
-              <span>MATLAB / Simulink</span><span>Model-Based Design</span><span>Plant Modeling</span>
-              <span>dSPACE HIL</span><span>LTspice / Multisim / TINA</span>
+            <div class="unfold-drawer">
+              <div class="unfold-inner">
+                <div class="skill-list">
+                  <span>Embedded C</span><span>Infineon AURIX</span><span>TI Code Composer Studio</span>
+                  <span>MATLAB / Simulink</span><span>Model-Based Design</span><span>Plant Modeling</span>
+                  <span>dSPACE HIL</span><span>LTspice / Multisim / TINA</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="card" data-scat="power">
+          <div class="card unfold-card" data-unfold data-scat="power" role="button" tabindex="0" aria-expanded="false">
             <div class="skill-head-row">
               <h3>Power Electronics, Hardware &amp; Bench Debug</h3>
-              <span class="skill-pct mono">HW / EMC</span>
+              <span class="skill-head-right">
+                <span class="skill-pct mono">HW / EMC</span>
+                <span class="unfold-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </span>
             </div>
             <div class="skill-bar"><div style="width:90%"></div></div>
-            <div class="skill-list">
-              <span>DC-DC (Buck, Boost, Buck-Boost, Flyback, Push-Pull)</span><span>DC-AC Inverters</span>
-              <span>Op-Amp Filter Design</span><span>MOSFET Gate Drivers</span><span>KiCad &amp; OrCAD</span>
-              <span>Layout &amp; Netlist Review</span><span>Board Bring-Up &amp; PCB Debug</span>
-              <span>Oscilloscope Debug</span><span>I2C / SPI Signal Integrity</span><span>EMC Test Readiness</span>
+            <div class="unfold-drawer">
+              <div class="unfold-inner">
+                <div class="skill-list">
+                  <span>DC-DC (Buck, Boost, Buck-Boost, Flyback, Push-Pull)</span><span>DC-AC Inverters</span>
+                  <span>Op-Amp Filter Design</span><span>MOSFET Gate Drivers</span><span>KiCad &amp; OrCAD</span>
+                  <span>Layout &amp; Netlist Review</span><span>Board Bring-Up &amp; PCB Debug</span>
+                  <span>Oscilloscope Debug</span><span>I2C / SPI Signal Integrity</span><span>EMC Test Readiness</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="card" data-scat="systems">
+          <div class="card unfold-card" data-unfold data-scat="systems" role="button" tabindex="0" aria-expanded="false">
             <div class="skill-head-row">
               <h3>Systems, Calibration &amp; Standards</h3>
-              <span class="skill-pct mono">ISO / ASPICE</span>
+              <span class="skill-head-right">
+                <span class="skill-pct mono">ISO / ASPICE</span>
+                <span class="unfold-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </span>
             </div>
             <div class="skill-bar"><div style="width:94%"></div></div>
-            <div class="skill-list">
-              <span>ISO 26262 Functional Safety</span><span>ASPICE</span><span>DOORS &amp; Polarion</span>
-              <span>ETAS INCA</span><span>MDA / CRETA / COMPAS</span><span>Dyno Testing</span>
-              <span>SW Diagnostics</span><span>System Test Case Design</span>
+            <div class="unfold-drawer">
+              <div class="unfold-inner">
+                <div class="skill-list">
+                  <span>ISO 26262 Functional Safety</span><span>ASPICE</span><span>DOORS &amp; Polarion</span>
+                  <span>ETAS INCA</span><span>MDA / CRETA / COMPAS</span><span>Dyno Testing</span>
+                  <span>SW Diagnostics</span><span>System Test Case Design</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -2675,7 +2964,7 @@
     </section>
 
     <!-- =========================================================
-         07 // INNOVATION & PUBLICATIONS (WITH PICTORIAL REGEN SCHEMATIC)
+         07 // INNOVATION & PUBLICATIONS (COMPACT FRONT + TAP TO UNFOLD)
     ========================================================== -->
     <section id="innovation" class="section">
       <div class="container">
@@ -2693,16 +2982,18 @@
         </div>
 
         <div class="grid-2 reveal">
-          <article class="card patent-hero-card" data-pcat="ip">
+          <article class="card patent-hero-card unfold-card" data-unfold data-pcat="ip" role="button" tabindex="0" aria-expanded="false">
             <div>
               <div class="card-meta-row">
                 <span class="tag-pill solid">Published German Patent &bull; Munich, DE</span>
-                <span class="mono" style="font-size:0.75rem;color:var(--ok);font-weight:700;">✓ DE 10 2025 102 415 A1</span>
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  <span class="mono" style="font-size:0.75rem;color:var(--ok);font-weight:700;">✓ DE 10 2025 102 415 A1</span>
+                  <span class="unfold-node" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </span>
+                </span>
               </div>
-              <h3 style="font-size:1.18rem;margin-bottom:8px;">Control Unit for Controlling an Inverter, Regenerative Braking System for a Vehicle &amp; Battery Charging Method</h3>
-              <p style="color:var(--text-2);font-size:0.88rem;">
-                <em>Offenlegungsschrift — Deutsches Patent- und Markenamt (DPMA):</em> Boost-recuperation three-phase half-bridge switching scheme increasing motor back-EMF at low operating speeds to charge high-voltage/battery buses during regenerative braking.
-              </p>
+              <h3 style="font-size:1.12rem;margin-bottom:6px;">Control Unit for Controlling an Inverter, Regenerative Braking System for a Vehicle &amp; Battery Charging Method</h3>
 
               <div class="patent-meta-grid mono">
                 <div class="p-meta-item">
@@ -2710,30 +3001,41 @@
                   <strong>DE 10 2025 102 415 A1 (23.07.2026)</strong>
                 </div>
                 <div class="p-meta-item">
-                  <span>Filing Date &amp; IPC</span>
-                  <strong>23.01.2025 &bull; H02P 27/08, B60L 15/20</strong>
-                </div>
-                <div class="p-meta-item">
                   <span>Inventor Jurisdiction</span>
                   <strong>Abinash Dash, 80687 München, DE</strong>
                 </div>
-                <div class="p-meta-item">
-                  <span>Applicant</span>
-                  <strong>Schaeffler Technologies AG &amp; Co. KG</strong>
+              </div>
+
+              <div class="unfold-drawer">
+                <div class="unfold-inner">
+                  <p style="color:var(--text-2);font-size:0.87rem;margin-bottom:10px;">
+                    <em>Offenlegungsschrift — Deutsches Patent- und Markenamt (DPMA):</em> Boost-recuperation three-phase half-bridge switching scheme increasing motor back-EMF at low operating speeds to charge high-voltage/battery buses during regenerative braking.
+                  </p>
+                  <div class="patent-meta-grid mono" style="margin-top:0;">
+                    <div class="p-meta-item">
+                      <span>Filing Date &amp; IPC</span>
+                      <strong>23.01.2025 &bull; H02P 27/08, B60L 15/20</strong>
+                    </div>
+                    <div class="p-meta-item">
+                      <span>Applicant</span>
+                      <strong>Schaeffler Technologies AG &amp; Co. KG</strong>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <button type="button" id="open-patent-btn" class="doi-btn mono">🔍 View Official DPMA Patent Proof</button>
+              <div style="margin-top:10px;">
+                <button type="button" id="open-patent-btn" class="doi-btn mono">🔍 View Official DPMA Patent Proof</button>
+              </div>
             </div>
 
             <div class="patent-visual-col">
-              <!-- Pictorial Boost-Recuperation Switching Timing Representation -->
               <div class="patent-circuit-box mono">
                 <span>BOOST-RECUPERATION HALF-BRIDGE TIMING (S1–S6)</span>
-                <svg viewBox="0 0 260 54" width="100%" height="54" fill="none" aria-hidden="true">
-                  <path d="M4 16 H36 V6 H54 V16 H84 V6 H102 V16 H140 V6 H162 V16 H256" stroke="var(--accent)" stroke-width="1.4" />
-                  <path d="M4 34 H22 V24 H34 V34 H58 V24 H74 V34 H114 V24 H134 V34 H182 V24 H204 V34 H256" stroke="var(--accent-2)" stroke-width="1.4" />
-                  <path d="M4 48 Q 70 46, 130 38 T 256 22" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="3 2" />
+                <svg viewBox="0 0 260 50" width="100%" height="50" fill="none" aria-hidden="true">
+                  <path d="M4 15 H36 V5 H54 V15 H84 V5 H102 V15 H140 V5 H162 V15 H256" stroke="var(--accent)" stroke-width="1.4" />
+                  <path d="M4 32 H22 V22 H34 V32 H58 V22 H74 V32 H114 V22 H134 V32 H182 V22 H204 V32 H256" stroke="var(--accent-2)" stroke-width="1.4" />
+                  <path d="M4 46 Q 70 44, 130 36 T 256 20" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="3 2" />
                 </svg>
               </div>
 
@@ -2745,46 +3047,73 @@
           </article>
 
           <div class="pubs-sub-grid" id="pubs-sub-grid">
-            <article class="card pub-card" data-pcat="journal">
+            <article class="card pub-card unfold-card" data-unfold data-pcat="journal" role="button" tabindex="0" aria-expanded="false">
               <div class="card-meta-row">
                 <span class="tag-pill">Q2 Journal</span>
-                <span class="mono" style="font-size:0.74rem;color:var(--text-3);">Cogent Engineering &bull; 2023</span>
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  <span class="mono" style="font-size:0.72rem;color:var(--text-3);">Cogent Eng. &bull; 2023</span>
+                  <span class="unfold-node" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </span>
+                </span>
               </div>
-              <h3>Bidirectional Quasi-Z-Source Inverter for BLDC Drive</h3>
-              <p style="color:var(--text-2);font-size:0.89rem;margin-top:6px;">
-                Modified shoot-through hysteresis current control for Bidirectional Quasi-Z-Source Inverters in low-power EV applications.
-              </p>
-              <div class="pub-footer mono">
+              <h3 style="font-size:0.98rem;">Bidirectional Quasi-Z-Source Inverter for BLDC Drive</h3>
+              <div class="unfold-drawer">
+                <div class="unfold-inner">
+                  <p style="color:var(--text-2);font-size:0.86rem;padding-top:4px;">
+                    Modified shoot-through hysteresis current control for Bidirectional Quasi-Z-Source Inverters in low-power EV applications.
+                  </p>
+                </div>
+              </div>
+              <div class="pub-footer mono" style="margin-top:14px;">
                 <span>DOI: 10.1080/23311916.2023.2283279</span>
                 <a href="https://doi.org/10.1080/23311916.2023.2283279" target="_blank" rel="noopener noreferrer" class="doi-btn">Read Paper ↗</a>
               </div>
             </article>
 
-            <article class="card pub-card" data-pcat="ieee">
+            <article class="card pub-card unfold-card" data-unfold data-pcat="ieee" role="button" tabindex="0" aria-expanded="false">
               <div class="card-meta-row">
                 <span class="tag-pill">IEEE Conference</span>
-                <span class="mono" style="font-size:0.74rem;color:var(--text-3);">IEEE NEleX &bull; 2023</span>
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  <span class="mono" style="font-size:0.72rem;color:var(--text-3);">IEEE NEleX &bull; 2023</span>
+                  <span class="unfold-node" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </span>
+                </span>
               </div>
-              <h3>E-Bike Controller: Hysteresis Current Control BLDC Drive</h3>
-              <p style="color:var(--text-2);font-size:0.89rem;margin-top:6px;">
-                Hysteresis current controller-based BLDC motor drive tailored across multiple E-bike riding modes.
-              </p>
-              <div class="pub-footer mono">
+              <h3 style="font-size:0.98rem;">E-Bike Controller: Hysteresis Current Control BLDC Drive</h3>
+              <div class="unfold-drawer">
+                <div class="unfold-inner">
+                  <p style="color:var(--text-2);font-size:0.86rem;padding-top:4px;">
+                    Hysteresis current controller-based BLDC motor drive tailored across multiple E-bike riding modes.
+                  </p>
+                </div>
+              </div>
+              <div class="pub-footer mono" style="margin-top:14px;">
                 <span>DOI: 10.1109/NEleX59773.2023.10421108</span>
                 <a href="https://doi.org/10.1109/NEleX59773.2023.10421108" target="_blank" rel="noopener noreferrer" class="doi-btn">Read Paper ↗</a>
               </div>
             </article>
 
-            <article class="card pub-card" data-pcat="ieee">
+            <article class="card pub-card unfold-card" data-unfold data-pcat="ieee" role="button" tabindex="0" aria-expanded="false">
               <div class="card-meta-row">
                 <span class="tag-pill">IEEE Conference</span>
-                <span class="mono" style="font-size:0.74rem;color:var(--text-3);">IEEE PECCON &bull; 2022</span>
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  <span class="mono" style="font-size:0.72rem;color:var(--text-3);">IEEE PECCON &bull; 2022</span>
+                  <span class="unfold-node" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </span>
+                </span>
               </div>
-              <h3>Hybrid Control Algorithm for BLDC Drive (Battery + Supercapacitor)</h3>
-              <p style="color:var(--text-2);font-size:0.89rem;margin-top:6px;">
-                Hybrid energy-storage control coordinating battery and supercapacitor banks during E-bike acceleration and regeneration.
-              </p>
-              <div class="pub-footer mono">
+              <h3 style="font-size:0.98rem;">Hybrid Control Algorithm for BLDC Drive (Battery + Supercapacitor)</h3>
+              <div class="unfold-drawer">
+                <div class="unfold-inner">
+                  <p style="color:var(--text-2);font-size:0.86rem;padding-top:4px;">
+                    Hybrid energy-storage control coordinating battery and supercapacitor banks during E-bike acceleration and regeneration.
+                  </p>
+                </div>
+              </div>
+              <div class="pub-footer mono" style="margin-top:14px;">
                 <span>DOI: 10.1109/PECCON55017.2022.9851060</span>
                 <a href="https://doi.org/10.1109/PECCON55017.2022.9851060" target="_blank" rel="noopener noreferrer" class="doi-btn">Read Paper ↗</a>
               </div>
@@ -2802,11 +3131,11 @@
         <div class="card contact-panel reveal">
           <div>
             <div class="sec-eyebrow mono">08 // Connect</div>
-            <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:10px;">Let’s Discuss <span class="accent-text">EV &amp; Motor Control</span></h2>
-            <p style="color:var(--text-2);margin-bottom:14px;">
+            <h2 style="font-size:clamp(1.55rem,2.8vw,2.1rem);font-weight:800;margin-bottom:10px;">Let’s Discuss <span class="accent-text">EV &amp; Motor Control</span></h2>
+            <p style="color:var(--text-2);font-size:0.91rem;margin-bottom:14px;">
               Available for technical discussions on high-voltage traction inverters, FOC algorithm architecture, embedded automotive MCUs, and power electronics R&amp;D.
             </p>
-            <span class="mono" style="font-size:0.79rem;color:var(--accent);">📍 Bangalore, Karnataka, India</span>
+            <span class="mono" style="font-size:0.78rem;color:var(--accent);">📍 Bangalore, Karnataka, India</span>
           </div>
 
           <div class="contact-list">
@@ -2924,6 +3253,47 @@
   </footer>
 
   <script>
+    /* 0. Tactile Card-Surface Unfold Engine (Zero "Read More" Labels) */
+    (function initProgressiveUnfold() {
+      function toggleCard(card, forceState) {
+        const next = typeof forceState === 'boolean' ? forceState : !card.classList.contains('is-open');
+        card.classList.toggle('is-open', next);
+        card.setAttribute('aria-expanded', String(next));
+      }
+
+      document.querySelectorAll('[data-unfold]').forEach(card => {
+        card.addEventListener('click', (e) => {
+          // Do not intercept clicks on links, buttons, or patent thumbnail modal triggers
+          if (e.target.closest('a, button, #patent-thumb-trigger')) return;
+          // Do not collapse if user is highlighting/selecting text
+          const sel = window.getSelection && window.getSelection().toString();
+          if (sel && sel.length > 0) return;
+          toggleCard(card);
+        });
+
+        card.addEventListener('keydown', (e) => {
+          if (e.target !== card) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleCard(card);
+          }
+        });
+      });
+
+      // Section-level Unfold / Fold batch toggle buttons
+      document.querySelectorAll('[data-batch-toggle]').forEach(btn => {
+        const origText = btn.textContent;
+        btn.addEventListener('click', () => {
+          const sec = document.querySelector(btn.dataset.batchToggle);
+          if (!sec) return;
+          const cards = Array.from(sec.querySelectorAll('[data-unfold]'));
+          const anyClosed = cards.some(c => !c.classList.contains('is-open'));
+          cards.forEach(c => toggleCard(c, anyClosed));
+          btn.textContent = anyClosed ? 'Compact View' : origText;
+        });
+      });
+    })();
+
     /* 1. Smart Image Fallbacks (Profile, Patent & PelMach Logo) */
     const imgEl = document.getElementById('profile-img');
     const fbEl = document.getElementById('photo-fallback');
@@ -3046,13 +3416,13 @@
     function closeBoot() {
       cancelAnimationFrame(bootRaf);
       bootScreen.classList.add('done');
-      sessionStorage.setItem('ad_booted_v5', '1');
+      sessionStorage.setItem('ad_booted_v6', '1');
     }
 
     function startBoot() {
       bootScreen.classList.remove('done');
       const start = performance.now();
-      const dur = 1650;
+      const dur = 1600;
 
       function frame(now) {
         const p = Math.min((now - start) / dur, 1);
@@ -3073,7 +3443,7 @@
 
     document.getElementById('boot-skip').addEventListener('click', closeBoot);
     document.getElementById('replay-boot').addEventListener('click', startBoot);
-    if (sessionStorage.getItem('ad_booted_v5') === '1') closeBoot();
+    if (sessionStorage.getItem('ad_booted_v6') === '1') closeBoot();
     else startBoot();
 
     /* 5. Dark / Light Mode Toggle */
@@ -3143,7 +3513,7 @@
     }, { threshold: 0.06 });
     document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
 
-    /* 9. Work Experience Tabs & Mobile Accordion Compactness */
+    /* 9. Work Experience Tabs & Full Timeline Toggle */
     const expLayout = document.getElementById('exp-layout');
     const expModeBtn = document.getElementById('exp-mode-btn');
     document.querySelectorAll('.exp-tab').forEach(tab => {
@@ -3156,15 +3526,12 @@
     });
     expModeBtn.addEventListener('click', () => {
       const open = expLayout.classList.toggle('all-open');
-      expModeBtn.textContent = open ? 'Tabbed View' : 'Show Full Timeline';
-    });
-
-    // On mobile screens, collapse secondary accordions initially for clean vertical rhythm
-    if (window.matchMedia('(max-width: 640px)').matches) {
-      document.querySelectorAll('.exp-panel:not(.active) .exp-accordion').forEach((acc, idx) => {
-        if (idx > 0) acc.removeAttribute('open');
+      expLayout.querySelectorAll('.exp-accordion').forEach(acc => {
+        if (open) acc.setAttribute('open', '');
+        else acc.removeAttribute('open');
       });
-    }
+      expModeBtn.textContent = open ? 'Compact View' : 'Show Full Timeline';
+    });
 
     /* 10. Skills & Publications Filter Tabs */
     const skillTabs = document.querySelectorAll('[data-sfilter]');
@@ -3172,11 +3539,15 @@
     function filterSkills(f) {
       skillTabs.forEach(b => b.classList.toggle('active', b.dataset.sfilter === f));
       skillCards.forEach(c => {
-        c.style.display = (f === 'all' || c.dataset.scat === f) ? 'block' : 'none';
+        const show = (f === 'all' || c.dataset.scat === f);
+        c.style.display = show ? 'block' : 'none';
+        if (f !== 'all' && show) {
+          c.classList.add('is-open');
+          c.setAttribute('aria-expanded', 'true');
+        }
       });
     }
     skillTabs.forEach(btn => btn.addEventListener('click', () => filterSkills(btn.dataset.sfilter)));
-    if (window.matchMedia('(max-width: 640px)').matches) filterSkills('motor');
 
     const pubsSubGrid = document.getElementById('pubs-sub-grid');
     document.querySelectorAll('[data-pfilter]').forEach(btn => {
