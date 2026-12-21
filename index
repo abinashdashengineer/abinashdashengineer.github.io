@@ -1,0 +1,3807 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Abinash Dash — Senior Discipline Engineer (Motor Control) at Valeo. Published German Patent Inventor (DE 10 2025 102 415 A1), FOC, PMSM/BLDC, Infineon AURIX, 800V Traction Inverters." />
+  <title>Abinash Dash | Senior Discipline Engineer — Motor Control</title>
+
+  <!-- Custom AD SVG Favicon (Obsidian & Copper-Gold) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12' stroke='%23e2a04a' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23e2a04a'%3EAD%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp Preview Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://abinashdashengineer.github.io/" />
+  <meta property="og:title" content="Abinash Dash | Senior Discipline Engineer — Motor Control" />
+  <meta property="og:description" content="4+ years in EV Motor Control (FOC, SVPWM, Infineon AURIX), 800V Traction Inverters, Published German Patent (DE 10 2025 102 415 A1), and Founder of PelMach." />
+  <meta property="og:image" content="https://abinashdashengineer.github.io/profile.jpg" />
+
+  <!-- X / Twitter Large Summary Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Abinash Dash | Senior Discipline Engineer — Motor Control" />
+  <meta name="twitter:description" content="FOC, PMSM/BLDC, Infineon AURIX, 800V Traction Inverters &amp; Published German Patent DE 10 2025 102 415 A1." />
+  <meta name="twitter:image" content="https://abinashdashengineer.github.io/profile.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       1. AUTOMOTIVE EXECUTIVE PALETTE (OBSIDIAN, COPPER & BLUE)
+    ========================================================== */
+    :root,
+    [data-mode="dark"] {
+      --bg: #0b0d12;
+      --bg-alt: #0f1219;
+      --bg-elev: #151923;
+      --bg-card: #12161f;
+      --bg-card-hover: #171c27;
+      --bg-nav: rgba(11, 13, 18, 0.88);
+
+      --text: #f3f5f8;
+      --text-2: #c5ccd8;
+      --text-3: #8792a4;
+
+      --accent: #e2a04a;        /* Warm Automotive Copper-Gold */
+      --accent-light: #fde68a;  /* Highlight Champagne Gold */
+      --accent-2: #60a5fa;      /* Technical Precision Blue */
+      --accent-soft: rgba(226, 160, 74, 0.11);
+      --accent-border: rgba(226, 160, 74, 0.36);
+      --blue-soft: rgba(96, 165, 250, 0.11);
+      --blue-border: rgba(96, 165, 250, 0.30);
+
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --btn-text: #0b0d12;
+      --ok: #34d399;
+      --gold: #f59e0b;
+
+      --input-bg: rgba(9, 11, 17, 0.82);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+      --shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.72);
+      --shadow-lg: 0 28px 68px -14px rgba(0, 0, 0, 0.85);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    [data-mode="light"] {
+      --bg: #f5f5f2;
+      --bg-alt: #ecece7;
+      --bg-elev: #e4e4dd;
+      --bg-card: #ffffff;
+      --bg-card-hover: #fcfcfa;
+      --bg-nav: rgba(245, 245, 242, 0.92);
+
+      --text: #11151c;
+      --text-2: #333b48;
+      --text-3: #636d7e;
+
+      --accent: #b86e14;
+      --accent-light: #f59e0b;
+      --accent-2: #1d4ed8;
+      --accent-soft: rgba(184, 110, 20, 0.09);
+      --accent-border: rgba(184, 110, 20, 0.32);
+      --blue-soft: rgba(29, 78, 216, 0.08);
+      --blue-border: rgba(29, 78, 216, 0.24);
+
+      --border: rgba(17, 21, 28, 0.09);
+      --border-strong: rgba(17, 21, 28, 0.18);
+      --btn-text: #ffffff;
+      --ok: #059669;
+      --gold: #b45309;
+
+      --input-bg: #f8f8f5;
+      --shadow-sm: 0 2px 8px rgba(17, 21, 28, 0.05);
+      --shadow: 0 14px 34px -14px rgba(17, 21, 28, 0.10);
+      --shadow-lg: 0 24px 56px -16px rgba(17, 21, 28, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.64;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      width: 100%;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(ellipse 75% 45% at 15% -8%, var(--accent-soft), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 88% 85%, var(--blue-soft), transparent 65%),
+        linear-gradient(to right, var(--border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+      opacity: 0.55;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       2. PICTORIAL EV POWERTRAIN BOOT SEQUENCE
+    ========================================================== */
+    .boot-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #080a0f;
+      color: #f3f5f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .boot-screen.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .boot-card {
+      width: 100%;
+      max-width: 480px;
+      background: #10141d;
+      border: 1px solid rgba(226, 160, 74, 0.32);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    .boot-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+
+    .boot-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: #e2a04a;
+      font-weight: 600;
+    }
+
+    .boot-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+    }
+
+    .boot-skip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .boot-skip:hover { border-color: #e2a04a; color: #e2a04a; }
+
+    .boot-schematic {
+      background: #0a0d13;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px 12px;
+      margin-bottom: 18px;
+    }
+
+    .boot-svg { width: 100%; height: 92px; display: block; }
+    .rotor-spin-anim { transform-origin: 365px 46px; animation: bootSpin 2.2s linear infinite; }
+    @keyframes bootSpin { to { transform: rotate(360deg); } }
+
+    .boot-readout-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .boot-title { font-size: 1.18rem; font-weight: 800; letter-spacing: 0.08em; }
+    .boot-title span { color: #e2a04a; }
+    .boot-volts { font-size: 1.15rem; font-weight: 700; color: #60a5fa; }
+    .boot-msg { font-size: 11px; color: #8792a4; margin-bottom: 12px; min-height: 16px; }
+    .boot-bar { height: 4px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
+    .boot-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e2a04a, #60a5fa); transition: width 0.06s linear; }
+
+    .boot-telemetry-row {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #8792a4;
+    }
+    .boot-telemetry-row strong { color: #f3f5f8; }
+
+    /* =========================================================
+       3. TOP PROGRESS & EXECUTIVE HEADER BAR (WITH COURSE TAB)
+    ========================================================== */
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 1200;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-nav);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.04rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--bg-elev);
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .brand-name { display: inline-flex; align-items: center; gap: 5px; }
+    .brand-name span { color: var(--accent); }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      transition: background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-link:hover { color: var(--text); background: var(--bg-elev); }
+    .nav-link.active { color: var(--accent); background: var(--accent-soft); }
+
+    .nav-new-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .nav-dropdown { position: relative; }
+    .nav-caret { font-size: 0.65rem; transition: transform 0.2s ease; }
+    .nav-dropdown.open .nav-caret { transform: rotate(180deg); }
+
+    @media (min-width: 921px) {
+      .nav-dropdown:hover .nav-caret { transform: rotate(180deg); }
+
+      .mega-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 50%;
+        transform: translateX(-50%) translateY(6px);
+        min-width: 320px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+        padding: 8px;
+        box-shadow: var(--shadow-lg);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        z-index: 1050;
+      }
+
+      .mega-menu::before { content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
+
+      .nav-dropdown:hover .mega-menu,
+      .nav-dropdown.open .mega-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    .mega-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: background 0.16s ease;
+    }
+
+    .mega-item:hover { background: var(--bg-elev); }
+
+    .mega-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .mega-text strong { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 2px; }
+    .mega-text span { display: block; font-size: 0.72rem; color: var(--text-3); }
+
+    .nav-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .cmd-btn,
+    .mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .cmd-btn:hover,
+    .mode-toggle:hover { border-color: var(--accent-border); color: var(--accent); }
+
+    .cmd-kbd {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-3);
+    }
+
+    .nav-resume-btn {
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--btn-text);
+      white-space: nowrap;
+      transition: opacity 0.18s ease;
+    }
+
+    .nav-resume-btn:hover { opacity: 0.9; }
+
+    .menu-btn {
+      display: none;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      width: 38px;
+      height: 36px;
+      font-size: 1rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================
+       4. HERO DOSSIER + LAYERED OFFSET PROFILE PICTURE STRUCTURE
+    ========================================================== */
+    .hero { padding: 52px 0 42px; }
+
+    .hero-bento {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) 390px;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .hero-main-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+      flex-shrink: 0;
+    }
+
+    .viewer-telemetry-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--text-2);
+    }
+
+    .viewer-live-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      animation: viewerPulse 1.8s infinite;
+    }
+
+    @keyframes viewerPulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .viewer-sep { width: 1px; height: 12px; background: var(--border); }
+    .viewer-telemetry-pill strong { color: var(--accent); font-weight: 700; }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.6vw, 3.55rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 10px;
+    }
+
+    .accent-text { color: var(--accent); }
+
+    .hero-tagline {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      margin-bottom: 16px;
+    }
+
+    .hero-summary {
+      font-size: 0.97rem;
+      color: var(--text-2);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .hero-summary strong { color: var(--text); font-weight: 600; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-solid {
+      background: linear-gradient(95deg, var(--accent), var(--accent-light));
+      color: #0b0d12;
+      border: 1px solid transparent;
+    }
+    .btn-solid:hover { transform: translateY(-2px); }
+
+    .btn-resume {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+    }
+    .btn-resume:hover { background: var(--accent); color: var(--btn-text); }
+
+    .btn-ghost {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--accent-border); color: var(--accent); }
+
+    /* MODIFICATION 4: LAYERED OFFSET PROFILE PICTURE STRUCTURE */
+    .hero-portrait-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px 28px 30px;
+    }
+
+    .profile-layered-rig {
+      position: relative;
+      width: 100%;
+      max-width: 332px;
+      aspect-ratio: 4 / 4.65;
+    }
+
+    /* Cascading Offset Outline Frames (Left & Bottom Tilted) */
+    .profile-offset-frame {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px 26px 112px 26px;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .profile-offset-frame.frame-back-2 {
+      border: 1.5px solid rgba(226, 160, 74, 0.24);
+      background: rgba(226, 160, 74, 0.03);
+      transform: translate(-24px, 24px) rotate(-5deg);
+      z-index: 0;
+    }
+
+    .profile-offset-frame.frame-back-1 {
+      border: 1.5px solid rgba(226, 160, 74, 0.44);
+      background: rgba(18, 22, 31, 0.45);
+      transform: translate(-12px, 12px) rotate(-2.5deg);
+      z-index: 1;
+    }
+
+    .profile-layered-rig:hover .profile-offset-frame.frame-back-2 {
+      transform: translate(-28px, 28px) rotate(-6.2deg);
+    }
+
+    .profile-layered-rig:hover .profile-offset-frame.frame-back-1 {
+      transform: translate(-15px, 15px) rotate(-3.2deg);
+    }
+
+    /* Main Asymmetric Curved Gold-Trimmed Portrait Card */
+    .profile-photo-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 26px 26px 112px 26px;
+      border: 2.5px solid var(--accent);
+      overflow: hidden;
+      background: linear-gradient(180deg, #1b2232 0%, #10141f 100%);
+      box-shadow: var(--shadow-lg), 0 0 36px -12px rgba(226, 160, 74, 0.32);
+      display: grid;
+      place-items: center;
+    }
+
+    .profile-photo-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+    }
+
+    .photo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+    }
+
+    .photo-fallback-initials {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      font-size: 1.9rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Floating Glassmorphic Metric Badges (Top-Right & Bottom-Left) */
+    .profile-float-badge {
+      position: absolute;
+      z-index: 3;
+      background: rgba(15, 19, 29, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--accent-border);
+      border-radius: 16px;
+      padding: 11px 16px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
+      min-width: 108px;
+    }
+
+    [data-mode="light"] .profile-float-badge {
+      background: rgba(255, 255, 255, 0.90);
+      box-shadow: 0 14px 30px rgba(17, 21, 28, 0.14);
+    }
+
+    .profile-float-badge.badge-tr {
+      top: 18px;
+      right: -18px;
+    }
+
+    .profile-float-badge.badge-bl {
+      bottom: 24px;
+      left: -24px;
+    }
+
+    .profile-float-badge strong {
+      display: block;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .profile-float-badge span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-2);
+      margin-top: 2px;
+    }
+
+    /* 4-Column Executive KPI Row */
+    .kpi-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .kpi-card.highlight-kpi {
+      border-color: var(--accent-border);
+      background: linear-gradient(155deg, var(--accent-soft), var(--bg-card));
+      cursor: pointer;
+    }
+
+    .kpi-card:hover { border-color: var(--accent-border); transform: translateY(-2px); }
+
+    .kpi-num {
+      font-size: 1.34rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .kpi-badge-mini {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .kpi-label { font-size: 0.81rem; color: var(--text-2); line-height: 1.45; }
+
+    /* Pictorial Signal-Chain Architecture Strip */
+    .arch-strip {
+      margin-top: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .arch-strip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .arch-strip-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .arch-strip-sub { font-size: 0.72rem; color: var(--text-3); }
+    .arch-diagram-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .arch-svg { width: 100%; min-width: 680px; height: auto; display: block; }
+
+    /* =========================================================
+       5. MODIFICATION 1: FULL-WIDTH OVERFLOWING SKILLS MARQUEE RIBBON
+    ========================================================== */
+    .skills-marquee-band {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-alt);
+      padding: 18px 0;
+      overflow: hidden;
+    }
+
+    .skills-marquee-viewport {
+      width: 100%;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+
+    .skills-marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: max-content;
+      animation: marqueeGlide 44s linear infinite;
+    }
+
+    .skills-marquee-band:hover .skills-marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeGlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .marquee-pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .m-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .m-icon.gold { background: rgba(226, 160, 74, 0.16); color: var(--accent); }
+    .m-icon.blue { background: rgba(96, 165, 250, 0.16); color: var(--accent-2); }
+    .m-icon.green { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
+
+    /* =========================================================
+       6. SHARED SECTION HEADERS & CARDS
+    ========================================================== */
+    .section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-head {
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+
+    .sec-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .sec-eyebrow::before {
+      content: '';
+      width: 18px;
+      height: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.16;
+      margin-bottom: 10px;
+    }
+
+    .sec-head p { color: var(--text-2); font-size: 0.95rem; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    /* =========================================================
+       7. PICTORIAL 5 REASONS BENTO MATRIX
+    ========================================================== */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .reason-card {
+      grid-column: span 2;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reason-card:nth-child(4),
+    .reason-card:nth-child(5) { grid-column: span 3; }
+
+    .reason-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .reason-idx {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .reason-pictogram {
+      width: 52px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .reason-pictogram svg { width: 38px; height: 32px; }
+    .reason-card h3 { font-size: 1.04rem; font-weight: 700; margin-bottom: 8px; }
+    .reason-card p { font-size: 0.89rem; color: var(--text-2); line-height: 1.6; }
+
+    /* =========================================================
+       8. WORK EXPERIENCE SPLIT DOSSIER
+    ========================================================== */
+    .exp-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .exp-top-bar .sec-head { margin-bottom: 0; }
+
+    .view-btn {
+      background: var(--bg-elev);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .view-btn:hover { background: var(--accent); color: var(--btn-text); }
+
+    .exp-layout {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .exp-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: sticky;
+      top: 86px;
+    }
+
+    .exp-tab {
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid transparent;
+      border-radius: 12px;
+      padding: 13px 15px;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .exp-tab:hover { border-color: var(--border-strong); }
+
+    .exp-tab.active {
+      border-color: var(--accent-border);
+      border-left-color: var(--accent);
+      background: var(--bg-elev);
+    }
+
+    .exp-tab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.91rem;
+      margin-bottom: 3px;
+    }
+
+    .mini-tag {
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--ok);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .mini-tag.gold { background: rgba(245, 158, 11, 0.15); color: var(--gold); }
+    .exp-tab-role { font-size: 0.78rem; color: var(--text-2); display: block; }
+    .exp-tab-date { font-size: 0.71rem; color: var(--accent); display: block; margin-top: 4px; }
+
+    .exp-panel { display: none; }
+    .exp-panel.active { display: block; }
+
+    .exp-layout.all-open { grid-template-columns: minmax(0, 1fr); }
+    .exp-layout.all-open .exp-nav { display: none; }
+    .exp-layout.all-open .exp-panel { display: block; margin-bottom: 18px; }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-header h3 { font-size: 1.2rem; font-weight: 800; }
+    .exp-org { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-top: 2px; }
+
+    .pill-date {
+      font-size: 0.74rem;
+      padding: 5px 11px;
+      border-radius: 7px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--accent-2);
+      white-space: nowrap;
+    }
+
+    .award-box {
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+    }
+
+    .award-box strong { color: var(--accent); }
+
+    .exp-accordion {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-alt);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .exp-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      background: var(--bg-elev);
+      user-select: none;
+    }
+
+    .exp-accordion summary::-webkit-details-marker { display: none; }
+    .exp-accordion summary::after { content: '▾'; font-size: 0.9rem; transition: transform 0.2s ease; }
+    .exp-accordion:not([open]) summary::after { transform: rotate(-90deg); }
+    .exp-accordion-body { padding: 16px 18px 8px; }
+
+    .bullet-list { padding-left: 18px; color: var(--text-2); }
+    .bullet-list li { margin-bottom: 10px; font-size: 0.9rem; line-height: 1.62; }
+    .bullet-list strong { color: var(--text); font-weight: 600; }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chip-row span {
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+
+    /* =========================================================
+       9. PICTORIAL VIRTUAL WORKBENCHES
+    ========================================================== */
+    .bench-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .bench-card {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .bench-preview {
+      width: 100%;
+      height: 170px;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .bench-svg { width: 100%; height: 100%; }
+
+    .bench-live-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--ok);
+    }
+
+    .bench-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .bench-card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
+    .bench-card p { color: var(--text-2); font-size: 0.9rem; margin-bottom: 18px; }
+
+    .bench-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================
+       10. MODIFICATION 2: DEDICATED COURSE SECTION (COMING SOON)
+    ========================================================== */
+    .course-showcase-card {
+      position: relative;
+      overflow: hidden;
+      border-color: var(--accent-border);
+      background: linear-gradient(140deg, var(--accent-soft) 0%, var(--bg-card) 55%, var(--blue-soft) 100%);
+      padding: 34px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr);
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .course-soon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(226, 160, 74, 0.16);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .course-soon-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: viewerPulse 1.6s infinite;
+    }
+
+    .course-showcase-card h3 {
+      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.025em;
+    }
+
+    .course-lead {
+      color: var(--text-2);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+
+    .course-modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .course-mod-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .course-mod-item span:first-child {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .course-notify-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .course-notify-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .course-notify-input:focus {
+      border-color: var(--accent);
+    }
+
+    .course-visual-box {
+      background: var(--bg-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .course-visual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.72rem;
+      color: var(--text-3);
+    }
+
+    .course-visual-top strong {
+      color: var(--accent-2);
+    }
+
+    /* =========================================================
+       11. FOUNDER'S JOURNEY (PELMACH)
+    ========================================================== */
+    .founder-hero-card {
+      border-color: var(--accent-border);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .founder-brand-row { display: flex; align-items: center; gap: 14px; margin: 10px 0 14px; }
+
+    .pelmach-logo-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 15px;
+      background: var(--bg-elev);
+      border: 1.5px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .pelmach-logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 6px; display: none; }
+    .pelmach-vector-logo { width: 46px; height: 46px; }
+    .founder-title-block h3 { font-size: 1.24rem; font-weight: 800; line-height: 1.22; }
+
+    .verified-entity-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      color: var(--accent-2);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .founder-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .f-stat { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; padding: 15px; min-width: 0; }
+    .f-stat strong { display: block; font-size: 1.04rem; color: var(--accent); overflow-wrap: break-word; }
+    .f-stat span { font-size: 0.76rem; color: var(--text-3); }
+
+    .media-proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .press-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .press-source-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .press-Outlet { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 800; }
+    .press-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+    .verified-chip {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--blue-soft);
+      color: var(--accent-2);
+    }
+
+    .press-card h4 { font-size: 0.96rem; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
+    .press-quote { font-size: 0.84rem; color: var(--text-2); border-left: 2px solid var(--accent); padding-left: 11px; margin-bottom: 16px; }
+    .press-links-row { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px; }
+    .social-verify-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .mini-ref-link {
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+    .mini-ref-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* =========================================================
+       12. EDUCATION, SEPARATE SKILLS SECTION & PATENT VAULT
+    ========================================================== */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+
+    .card-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+
+    .tag-pill {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+    }
+
+    .tag-pill.solid { background: var(--accent); color: var(--btn-text); border-color: transparent; }
+
+    .score-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+
+    .sub-org { font-size: 0.9rem; font-weight: 600; color: var(--accent-2); margin: 4px 0 8px; }
+
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+
+    .f-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .f-tab:hover { border-color: var(--accent-border); color: var(--text); }
+    .f-tab.active { background: var(--accent); color: var(--btn-text); border-color: transparent; font-weight: 700; }
+
+    .skill-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skill-pct { font-size: 0.76rem; color: var(--accent); font-weight: 700; }
+    .skill-bar { height: 4px; background: var(--bg-elev); border-radius: 99px; margin: 10px 0 14px; overflow: hidden; }
+    .skill-bar > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; }
+
+    .skill-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-list span {
+      font-size: 0.79rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .patent-hero-card {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+      gap: 24px;
+      align-items: center;
+      border-color: var(--accent-border);
+    }
+
+    .patent-visual-col { display: flex; flex-direction: column; gap: 12px; }
+
+    .patent-circuit-box {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .patent-circuit-box span {
+      display: block;
+      font-size: 10px;
+      color: var(--text-3);
+      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    .patent-thumb-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.18s ease;
+    }
+
+    .patent-thumb-box:hover { transform: translateY(-2px); }
+    .patent-thumb-box img { width: 100%; max-height: 185px; object-fit: contain; border-radius: 8px; background: #ffffff; display: block; }
+    .patent-thumb-caption { font-size: 0.72rem; color: var(--accent); font-weight: 700; margin-top: 8px; display: block; }
+
+    .patent-meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+    .p-meta-item { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 0.75rem; }
+    .p-meta-item span { display: block; font-size: 0.65rem; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .pubs-sub-grid { grid-column: span 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .pub-card { display: flex; flex-direction: column; }
+
+    .pub-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--text-3);
+    }
+
+    .doi-btn {
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .doi-btn:hover { background: var(--accent); color: var(--btn-text); }
+
+    /* =========================================================
+       13. MODIFICATION 3: NEW 2-COLUMN CONTACT LAYOUT + FORM
+    ========================================================== */
+    .contact-split-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 48px;
+      align-items: start;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 44px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-left-col .contact-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .contact-left-col h2 {
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      margin-bottom: 16px;
+    }
+
+    .contact-left-lead {
+      color: var(--text-2);
+      font-size: 0.94rem;
+      margin-bottom: 28px;
+      max-width: 440px;
+    }
+
+    .contact-direct-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-direct-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .contact-direct-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-direct-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .contact-direct-link {
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-word;
+      transition: color 0.18s ease;
+    }
+
+    .contact-direct-link:hover {
+      color: var(--accent);
+    }
+
+    .inline-copy-icon {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 4px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 6px;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .inline-copy-icon:hover {
+      background: var(--accent-soft);
+      transform: scale(1.08);
+    }
+
+    .contact-cv-link {
+      margin-top: 26px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      color: var(--text-2);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .contact-cv-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Right Form Column */
+    .contact-form-box {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-field label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 13px 15px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.91rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .form-field textarea {
+      min-height: 132px;
+      resize: vertical;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .send-msg-btn {
+      width: 100%;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(92deg, #d9932f 0%, #e7b254 52%, #fef08a 100%);
+      color: #141109;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 12px 28px -10px rgba(226, 160, 74, 0.55);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .send-msg-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .form-helper-note {
+      text-align: center;
+      font-size: 0.77rem;
+      color: var(--text-3);
+      margin-top: -4px;
+    }
+
+    /* =========================================================
+       14. MODALS, FOOTER & MOBILE DOCK
+    ========================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(6, 8, 12, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cmd-dialog { max-width: 540px; padding: 0; overflow: hidden; }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+    .modal-close {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-body { overflow-y: auto; background: #ffffff; border-radius: 10px; padding: 8px; }
+    .modal-body img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+    .cmd-input-wrap { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    .cmd-input { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-size: 0.94rem; font-family: inherit; }
+    .cmd-list { padding: 8px; max-height: 360px; overflow-y: auto; display: grid; gap: 4px; }
+
+    .cmd-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .cmd-item:hover { background: var(--bg-elev); color: var(--accent); }
+    .cmd-item span:last-child { font-size: 0.72rem; color: var(--text-3); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 6000;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 0.82rem;
+      color: var(--text-3);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+
+    .footer-telemetry {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--text-2);
+    }
+
+    .footer-telemetry strong { color: var(--accent); }
+    .foot-btns { display: flex; gap: 8px; align-items: center; }
+
+    .foot-btn {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .foot-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+    .mobile-dock { display: none; }
+
+    /* =========================================================
+       15. FLAWLESS MOBILE & TABLET UX
+    ========================================================== */
+    @media (max-width: 1140px) {
+      .cmd-btn .cmd-kbd { display: none; }
+      .nav-resume-btn { display: none; }
+    }
+
+    @media (max-width: 960px) {
+      .hero-bento,
+      .exp-layout,
+      .course-showcase-card,
+      .founder-hero-card,
+      .patent-hero-card,
+      .contact-split-wrap { grid-template-columns: minmax(0, 1fr); }
+
+      .hero-portrait-wrap { order: -1; padding: 10px 24px 26px 28px; }
+      .profile-layered-rig { max-width: 260px; }
+
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .reasons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .reason-card,
+      .reason-card:nth-child(4),
+      .reason-card:nth-child(5) { grid-column: span 1; }
+
+      .bench-grid,
+      .media-proof-grid { grid-template-columns: minmax(0, 1fr); }
+
+      .patent-hero-card { grid-column: span 1; }
+      .pubs-sub-grid { grid-column: span 1; grid-template-columns: minmax(0, 1fr); }
+
+      .exp-nav {
+        position: static;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+      .exp-nav::-webkit-scrollbar { display: none; }
+      .exp-tab { min-width: 205px; flex-shrink: 0; }
+    }
+
+    @media (max-width: 920px) {
+      .menu-btn { display: inline-flex; }
+      .cmd-btn { display: none; }
+
+      .nav-menu {
+        display: none;
+        position: fixed;
+        top: 72px;
+        left: 16px;
+        right: 16px;
+        transform: none !important;
+        background: var(--bg-card);
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+        gap: 4px;
+        box-shadow: var(--shadow-lg);
+        z-index: 1250;
+        max-height: calc(100vh - 96px);
+        overflow-y: auto;
+      }
+      .nav-menu.open { display: flex; }
+      .nav-link { padding: 11px 14px; font-size: 0.9rem; justify-content: space-between; width: 100%; }
+
+      .nav-dropdown { width: 100%; position: static; }
+      .mega-menu {
+        position: static !important;
+        left: 0 !important;
+        transform: none !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        display: none;
+        margin-top: 4px;
+        box-shadow: none;
+        background: var(--bg-elev);
+      }
+      .nav-dropdown.open .mega-menu { display: block; }
+    }
+
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 72px; }
+      body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+
+      .container { padding: 0 16px; }
+      .nav-inner { padding: 0 16px; height: 60px; }
+      .nav-menu { top: 66px; left: 12px; right: 12px; }
+      .brand { font-size: 0.96rem; gap: 8px; }
+      .brand-badge { width: 30px; height: 30px; font-size: 0.74rem; }
+      .mode-toggle { padding: 6px 10px; font-size: 0.72rem; }
+
+      .boot-card { padding: 18px; }
+      .boot-svg { height: 74px; }
+
+      .hero { padding: 20px 0 32px; }
+      .hero-main-card { padding: 20px; border-radius: 16px; }
+      .profile-layered-rig { max-width: 215px; }
+      .profile-photo-shell,
+      .profile-offset-frame { border-radius: 20px 20px 84px 20px; }
+      .profile-float-badge { padding: 8px 12px; border-radius: 12px; min-width: 90px; }
+      .profile-float-badge strong { font-size: 1rem; }
+      .profile-float-badge span { font-size: 0.68rem; }
+      .profile-float-badge.badge-tr { right: -12px; top: 12px; }
+      .profile-float-badge.badge-bl { left: -16px; bottom: 16px; }
+
+      .hero-top-meta { gap: 8px; margin-bottom: 14px; }
+      .role-badge { font-size: 0.72rem; padding: 5px 10px; line-height: 1.35; }
+      .viewer-telemetry-pill { font-size: 0.7rem; padding: 5px 10px; }
+
+      .hero h1 { font-size: 1.95rem; margin-bottom: 8px; }
+      .hero-tagline { font-size: 0.95rem; margin-bottom: 12px; }
+      .hero-summary { font-size: 0.89rem; line-height: 1.62; margin-bottom: 20px; }
+
+      .btn-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .btn { padding: 11px 10px; font-size: 0.8rem; text-align: center; min-height: 42px; }
+
+      .kpi-grid { margin-top: 14px; gap: 10px; }
+      .kpi-card { padding: 14px; border-radius: 12px; }
+      .kpi-num { font-size: 1.12rem; }
+      .kpi-label { font-size: 0.75rem; }
+
+      .arch-strip { margin-top: 14px; padding: 14px; border-radius: 14px; }
+
+      .skills-marquee-band { padding: 14px 0; }
+      .marquee-pill { padding: 8px 14px; font-size: 0.8rem; }
+
+      .section { padding: 44px 0; }
+      .sec-head { margin-bottom: 22px; }
+      .sec-head h2 { font-size: 1.48rem; }
+      .sec-head p { font-size: 0.88rem; }
+      .card { padding: 18px; border-radius: 14px; }
+
+      .reasons-grid,
+      .course-modules-grid,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .course-showcase-card { padding: 20px; gap: 20px; }
+
+      .exp-top-bar { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 16px; }
+      .exp-tab { min-width: 172px; padding: 11px 13px; }
+      .exp-header { flex-direction: column; gap: 8px; }
+      .exp-header h3 { font-size: 1.08rem; }
+      .exp-accordion summary { padding: 11px 13px; font-size: 0.7rem; }
+      .exp-accordion-body { padding: 13px 14px 6px; }
+      .bullet-list li { font-size: 0.86rem; }
+
+      .bench-preview { height: 140px; }
+      .bench-body { padding: 18px; }
+
+      .founder-brand-row { align-items: flex-start; }
+      .pelmach-logo-box { width: 56px; height: 56px; }
+      .founder-title-block h3 { font-size: 1.1rem; }
+      .founder-metrics { gap: 10px; }
+      .f-stat { padding: 12px; }
+
+      .filter-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        margin-bottom: 16px;
+        scrollbar-width: none;
+      }
+      .filter-tabs::-webkit-scrollbar { display: none; }
+      .f-tab { flex-shrink: 0; font-size: 0.77rem; padding: 7px 13px; }
+
+      .patent-meta-grid { grid-template-columns: minmax(0, 1fr); }
+      .patent-thumb-box img { max-height: 165px; }
+
+      .contact-split-wrap { padding: 22px 18px; gap: 28px; border-radius: 18px; }
+      .contact-direct-item { font-size: 0.88rem; }
+
+      .footer-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .toast { left: 16px; right: 16px; bottom: 84px; justify-content: center; }
+
+      .mobile-dock {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        z-index: 1100;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        background: var(--bg-nav);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--border-strong);
+        border-radius: 14px;
+        padding: 5px 4px;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+      }
+
+      .dock-link {
+        text-decoration: none;
+        color: var(--text-3);
+        font-size: 10px;
+        font-weight: 700;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        padding: 6px 2px;
+        border-radius: 10px;
+      }
+
+      .dock-link svg { width: 16px; height: 16px; stroke: currentColor; }
+      .dock-link.active { color: var(--accent); background: var(--accent-soft); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PICTORIAL EV POWERTRAIN & 800V FOC BOOT SEQUENCE -->
+  <div id="boot-screen" class="boot-screen" aria-label="EV Motor Control Boot Sequence">
+    <div class="boot-card">
+      <div class="boot-topbar mono">
+        <span class="boot-chip"><span class="boot-dot"></span>800V TRACTION POWERTRAIN &bull; INIT</span>
+        <button type="button" id="boot-skip" class="boot-skip mono">Skip →</button>
+      </div>
+
+      <div class="boot-schematic">
+        <svg class="boot-svg" viewBox="0 0 420 92" fill="none" aria-hidden="true">
+          <rect x="10" y="20" width="76" height="52" rx="8" fill="#151a26" stroke="#e2a04a" stroke-width="1.4" />
+          <text x="48" y="43" text-anchor="middle" fill="#e2a04a" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">800V DC</text>
+          <text x="48" y="58" text-anchor="middle" fill="#8792a4" font-family="JetBrains Mono,monospace" font-size="8">LINK BUS</text>
+
+          <line x1="86" y1="34" x2="132" y2="34" stroke="#e2a04a" stroke-width="1.5" />
+          <line x1="86" y1="58" x2="132" y2="58" stroke="#60a5fa" stroke-width="1.5" />
+
+          <rect x="132" y="16" width="114" height="60" rx="8" fill="#151a26" stroke="#60a5fa" stroke-width="1.4" />
+          <text x="189" y="39" text-anchor="middle" fill="#f3f5f8" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">AURIX FOC</text>
+          <path d="M148 56 H160 V46 H172 V56 H184 V46 H196 V56 H208 V46 H220 V56 H230" stroke="#60a5fa" stroke-width="1.3" />
+
+          <line x1="246" y1="30" x2="324" y2="30" stroke="#e2a04a" stroke-width="1.4" stroke-dasharray="4 3" />
+          <line x1="246" y1="46" x2="324" y2="46" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4 3" />
+          <line x1="246" y1="62" x2="324" y2="62" stroke="#60a5fa" stroke-width="1.4" stroke-dasharray="4 3" />
+
+          <circle cx="365" cy="46" r="32" fill="#151a26" stroke="#34d399" stroke-width="1.5" />
+          <circle cx="365" cy="46" r="24" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="4 3" />
+          <g class="rotor-spin-anim">
+            <line x1="365" y1="26" x2="365" y2="66" stroke="#e2a04a" stroke-width="2" />
+            <line x1="345" y1="46" x2="385" y2="46" stroke="#60a5fa" stroke-width="2" />
+            <circle cx="365" cy="46" r="6" fill="#0a0d13" stroke="#34d399" stroke-width="1.6" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="boot-readout-row">
+        <div class="boot-title">ABINASH <span>DASH</span></div>
+        <div class="boot-volts mono"><span id="boot-volts">0</span> V</div>
+      </div>
+
+      <div id="boot-msg" class="boot-msg mono">Energizing 3-Phase Stator Windings...</div>
+      <div class="boot-bar"><div id="boot-fill" class="boot-fill"></div></div>
+
+      <div class="boot-telemetry-row mono">
+        <span>PWM: <strong>20 kHz</strong></span>
+        <span>SYNC: <strong id="boot-sync">0%</strong></span>
+        <span>SECTOR: <strong id="boot-sector">S1</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SCROLL PROGRESS -->
+  <div id="scroll-bar" class="scroll-bar"></div>
+
+  <!-- 3. EXECUTIVE HEADER BAR (WITH NEW COURSE TAB) -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#about" class="brand">
+        <span class="brand-badge mono">AD</span>
+        <div class="brand-name">Abinash <span>Dash</span></div>
+      </a>
+
+      <nav id="nav-menu" class="nav-menu">
+        <a href="#about" class="nav-link active">About</a>
+        <a href="#work-exp" class="nav-link">Work Exp</a>
+
+        <div class="nav-dropdown" id="explore-dropdown">
+          <button type="button" class="nav-link" id="dropdown-trigger" aria-expanded="false">
+            <span>Solutions &amp; Tools</span>
+            <span class="nav-caret">▾</span>
+          </button>
+          <div class="mega-menu" role="menu">
+            <a href="#testbenches" class="mega-item">
+              <span class="mega-icon">🎛️</span>
+              <span class="mega-text">
+                <strong>Virtual Control Workbenches</strong>
+                <span>Clarke/Park FOC &amp; Resolver Signal Benches</span>
+              </span>
+            </a>
+            <a href="#course" class="mega-item">
+              <span class="mega-icon">🎓</span>
+              <span class="mega-text">
+                <strong>PMSM FOC Modelling Course</strong>
+                <span>Flagship Hands-On Course — Coming Soon</span>
+              </span>
+            </a>
+            <a href="#founder-journey" class="mega-item">
+              <span class="mega-icon">🚀</span>
+              <span class="mega-text">
+                <strong>Founder — PelMach Pvt. Ltd.</strong>
+                <span>Inc42 &amp; BestStartup India profiled EdTech</span>
+              </span>
+            </a>
+            <a href="#skills" class="mega-item">
+              <span class="mega-icon">⚙️</span>
+              <span class="mega-text">
+                <strong>Technical Matrix &amp; Standards</strong>
+                <span>AURIX, SVPWM, ISO 26262 &amp; ASPICE</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <a href="#course" class="nav-link"><span class="nav-new-dot" aria-hidden="true"></span>Course</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#innovation" class="nav-link">Innovation</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" id="open-cmd-btn" class="cmd-btn mono" title="Quick Navigation Popup">
+          <span>⌕ Jump</span>
+          <span class="cmd-kbd">⌘K</span>
+        </button>
+
+        <button type="button" id="mode-toggle" class="mode-toggle mono" title="Toggle Dark / Light Screen">
+          <span id="mode-icon">🌙</span>
+          <span id="mode-label">Dark</span>
+        </button>
+
+        <a href="Abinash-Dash_UpdatedResume.pdf" download="Abinash_Dash_Resume.pdf" class="nav-resume-btn mono">↓ Resume</a>
+        <button type="button" id="menu-btn" class="menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO DOSSIER + LAYERED OFFSET PROFILE PICTURE STRUCTURE
+    ========================================================== -->
+    <section id="about" class="hero">
+      <div class="container">
+        <div class="hero-bento">
+          <div class="hero-main-card">
+            <div>
+              <div class="hero-top-meta">
+                <div class="role-badge">
+                  <span class="live-dot"></span>
+                  <span>Senior Discipline Engineer – Motor Control @ Valeo &bull; Bangalore</span>
+                </div>
+
+                <div class="viewer-telemetry-pill mono" title="Real-time active readers &amp; cumulative portfolio visits">
+                  <span class="viewer-live-pulse"></span>
+                  <span>Live: <strong id="hero-live-viewers">3</strong></span>
+                  <span class="viewer-sep"></span>
+                  <span>Total Views: <strong id="hero-total-viewers">1,428</strong></span>
+                </div>
+              </div>
+
+              <h1>Abinash <span class="accent-text">Dash</span></h1>
+              <p class="hero-tagline">Motor Control, EV Power Electronics &amp; Embedded Systems</p>
+              <p class="hero-summary">
+                Motor control and systems engineer with <strong>4+ years of full-stack EV experience</strong>—developing Field-Oriented Control (FOC) algorithms for PMSM and BLDC machines across Embedded C on <strong>Infineon AURIX</strong>, MATLAB/Simulink model-based design, SVPWM inverter control, <strong>800 V traction inverter</strong> thermal protection, HIL/dyno validation, and schematic-to-oscilloscope hardware debug.
+              </p>
+            </div>
+
+            <div class="btn-row">
+              <a href="#contact" class="btn btn-solid">Connect With Me →</a>
+              <a href="Abinash-Dash_UpdatedResume.pdf" download="Abinash_Dash_Resume.pdf" class="btn btn-resume">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download Resume</span>
+              </a>
+              <a href="https://www.linkedin.com/in/abinashdash18/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn ↗</a>
+              <a href="#course" class="btn btn-ghost">PMSM FOC Course 🎓</a>
+            </div>
+          </div>
+
+          <!-- MODIFICATION 4: LAYERED OFFSET PROFILE PICTURE RIG -->
+          <div class="hero-portrait-wrap">
+            <div class="profile-layered-rig">
+              <div class="profile-offset-frame frame-back-2" aria-hidden="true"></div>
+              <div class="profile-offset-frame frame-back-1" aria-hidden="true"></div>
+
+              <div class="profile-photo-shell">
+                <img id="profile-img" src="profile.jpg" alt="Abinash Dash" />
+                <div id="photo-fallback" class="photo-fallback">
+                  <div class="photo-fallback-initials">AD</div>
+                </div>
+              </div>
+
+              <!-- Top-Right Floating Metric Badge -->
+              <div class="profile-float-badge badge-tr">
+                <strong class="mono">800 V</strong>
+                <span>EV &amp; DE Patent</span>
+              </div>
+
+              <!-- Bottom-Left Floating Metric Badge -->
+              <div class="profile-float-badge badge-bl">
+                <strong class="mono">4+ Yrs</strong>
+                <span>experience</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Executive KPI Strip -->
+        <div class="kpi-grid reveal">
+          <div class="kpi-card">
+            <span class="kpi-num mono">4+ Yrs</span>
+            <span class="kpi-label">Full-Stack FOC, Embedded AURIX &amp; Power Electronics</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-num mono">800 V</span>
+            <span class="kpi-label">HV Traction Inverter &amp; Machine Protection Systems</span>
+          </div>
+          <div class="kpi-card highlight-kpi" id="kpi-patent-trigger" title="Click to view official German Patent document">
+            <span class="kpi-num mono">
+              <span>DE Patent</span>
+              <span class="kpi-badge-mini mono">MUNICH</span>
+            </span>
+            <span class="kpi-label">Published German Patent (DPMA) &bull; EV Regenerative Braking</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-num mono">Tier-1 EV</span>
+            <span class="kpi-label">Valeo &bull; BorgWarner &bull; Vitesco &bull; LTTS &bull; 3 IEEE/Q2 Papers</span>
+          </div>
+        </div>
+
+        <!-- Pictorial Closed-Loop FOC & HV Traction Architecture Diagram -->
+        <div class="arch-strip reveal">
+          <div class="arch-strip-head mono">
+            <span class="arch-strip-title">Full-Stack Domain Architecture // Simulink → Embedded AURIX → 800 V Power Stage → HIL/Dyno</span>
+            <span class="arch-strip-sub">Closed-Loop FOC Signal Flow</span>
+          </div>
+          <div class="arch-diagram-wrap">
+            <svg class="arch-svg" viewBox="0 0 980 86" fill="none" aria-hidden="true">
+              <rect x="4" y="12" width="156" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--accent-border)" />
+              <text x="82" y="36" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">d-q PI REGULATOR</text>
+              <text x="82" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">Id*, Iq* &amp; Field Weakening</text>
+
+              <path d="M160 41 H194" stroke="var(--accent)" stroke-width="1.5" />
+              <polygon points="194,37 202,41 194,45" fill="var(--accent)" />
+
+              <rect x="204" y="12" width="166" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--border-strong)" />
+              <text x="287" y="36" text-anchor="middle" fill="var(--text)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">INV PARK &amp; SVPWM</text>
+              <text x="287" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">Min-Max + Dead-Time Comp</text>
+
+              <path d="M370 41 H404" stroke="var(--accent-2)" stroke-width="1.5" />
+              <polygon points="404,37 412,41 404,45" fill="var(--accent-2)" />
+
+              <rect x="414" y="12" width="176" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--blue-border)" />
+              <text x="502" y="36" text-anchor="middle" fill="var(--accent-2)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">GATE DRIVER &amp; 800V</text>
+              <text x="502" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">3-Phase Inverter + Thermal</text>
+
+              <path d="M590 41 H624" stroke="var(--ok)" stroke-width="1.5" />
+              <polygon points="624,37 632,41 624,45" fill="var(--ok)" />
+
+              <rect x="634" y="12" width="150" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--border-strong)" />
+              <text x="709" y="36" text-anchor="middle" fill="var(--ok)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">PMSM / BLDC</text>
+              <text x="709" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">Traction Machine &amp; Dyno</text>
+
+              <path d="M784 41 H816" stroke="var(--accent)" stroke-width="1.5" />
+              <polygon points="816,37 824,41 816,45" fill="var(--accent)" />
+
+              <rect x="826" y="12" width="150" height="58" rx="10" fill="var(--bg-elev)" stroke="var(--accent-border)" />
+              <text x="901" y="36" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">RESOLVER &amp; ADC</text>
+              <text x="901" y="53" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="9">PWM-Sync &amp; Clarke/Park</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODIFICATION 1: OVERFLOWING INFINITE SKILLS MARQUEE RIBBON
+         (Separate full Skills & Competencies section preserved below!)
+    ========================================================== -->
+    <div class="skills-marquee-band" aria-label="Core Engineering Skills Marquee">
+      <div class="skills-marquee-viewport">
+        <div class="skills-marquee-track">
+          <!-- Set 1 -->
+          <div class="marquee-pill"><span class="m-icon gold mono">FOC</span><span>Field-Oriented Control</span></div>
+          <div class="marquee-pill"><span class="m-icon blue mono">MCU</span><span>Infineon AURIX</span></div>
+          <div class="marquee-pill"><span class="m-icon green mono">PWM</span><span>SVPWM &amp; Dead-Time Comp</span></div>
+          <div class="marquee-pill"><span class="m-icon gold mono">MBD</span><span>MATLAB / Simulink</span></div>
+          <div class="marquee-pill"><span class="m-icon blue mono">C</span><span>Embedded C</span></div>
+          <div class="marquee-pill"><span class="m-icon green mono">800V</span><span>Traction Inverters</span></div>
+          <div class="marquee-pill"><span class="m-icon gold mono">HIL</span><span>dSPACE HIL &amp; Dyno</span></div>
+          <div class="marquee-pill"><span class="m-icon blue mono">PWR</span><span>DC-DC &amp; Gate Drivers</span></div>
+          <div class="marquee-pill"><span class="m-icon green mono">ISO</span><span>ISO 26262 &amp; ASPICE</span></div>
+          <div class="marquee-pill"><span class="m-icon gold mono">CAL</span><span>ETAS INCA &amp; COMPAS</span></div>
+          <div class="marquee-pill"><span class="m-icon blue mono">PCB</span><span>KiCad &amp; OrCAD</span></div>
+          <div class="marquee-pill"><span class="m-icon green mono">BUS</span><span>I2C / SPI Signal Integrity</span></div>
+          <div class="marquee-pill"><span class="m-icon gold mono">REQ</span><span>DOORS &amp; Polarion</span></div>
+          <div class="marquee-pill"><span class="m-icon blue mono">CCS</span><span>TI Code Composer Studio</span></div>
+
+          <!-- Set 2 (Seamless Loop Duplicate) -->
+          <div class="marquee-pill" aria-hidden="true"><span class="m-icon gold mono">FOC</span><span>Field-Oriented Control</span></div>
+          <div class="marquee-pill" aria-hidden="true"><span class="m-icon blue mono">MCU</span><span>Infineon AURIX</span></div>
+          <div class="marquee-pill" aria-hidden="true"><span class="m-icon green mono">PWM</span><span>SVPWM &amp; Dead-Time Comp</span></div>
+          <div class="marquee-pill" aria-hidden="true"><span class="m-icon gold mono">MBD</span><span>MATLAB / Simulink</span></div>
+          <div class="marquee-pill" aria-hidden="true"><span class="m-icon blue mono">C</span><span>Embedded C</span></div>
+          <div class="marquee-pill" aria-hidden="true"><span class="m-icon green mono">800V</span><span>Traction Inverters</span></div>
+          <div class="marquee-pill" aria-hidden="true"><span class="m-icon gold mono">HIL</span><span>dSPACE HIL &amp; Dyno</span></div>
+          <div class="marquee-pill" aria-hidden="true"><span class="m-icon blue mono">PWR</span><span>DC-DC &amp; Gate Drivers</span></div>
+          <div class="marquee-pill" aria-hidden="true"><span class="m-icon green mono">ISO</span><span>ISO 26262 &amp; ASPICE</span></div>
+          <div class="marquee-pill" aria-hidden="true"><span class="m-icon gold mono">CAL</span><span>ETAS INCA &amp; COMPAS</span></div>
+          <div class="marquee-pill" aria-hidden="true"><span class="m-icon blue mono">PCB</span><span>KiCad &amp; OrCAD</span></div>
+          <div class="marquee-pill" aria-hidden="true"><span class="m-icon green mono">BUS</span><span>I2C / SPI Signal Integrity</span></div>
+          <div class="marquee-pill" aria-hidden="true"><span class="m-icon gold mono">REQ</span><span>DOORS &amp; Polarion</span></div>
+          <div class="marquee-pill" aria-hidden="true"><span class="m-icon blue mono">CCS</span><span>TI Code Composer Studio</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         01 // 5 REASONS TO CONNECT
+    ========================================================== -->
+    <section id="why-connect" class="section" style="border-top:none;">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-eyebrow mono">01 // Value Proposition</div>
+          <h2>5 Reasons to <span class="accent-text">Connect With Me</span></h2>
+          <p>Full-stack command across control algorithms, automotive microcontroller firmware, and high-voltage inverter hardware.</p>
+        </div>
+
+        <div class="reasons-grid reveal">
+          <article class="card reason-card">
+            <div class="reason-top">
+              <span class="reason-idx mono">01 &bull; FOC &amp; AURIX</span>
+              <div class="reason-pictogram" aria-hidden="true">
+                <svg viewBox="0 0 40 32" fill="none">
+                  <circle cx="20" cy="16" r="12" stroke="var(--accent-2)" stroke-width="1.3" stroke-dasharray="3 2" />
+                  <line x1="20" y1="16" x2="30" y2="9" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="30" cy="9" r="2.5" fill="var(--accent)" />
+                  <line x1="8" y1="16" x2="32" y2="16" stroke="currentColor" stroke-opacity="0.25" />
+                </svg>
+              </div>
+            </div>
+            <h3>Full-Stack FOC &amp; Embedded Mastery</h3>
+            <p>End-to-end execution from MATLAB/Simulink Clarke-Park &amp; SVPWM modeling to interrupt-driven Embedded C on Infineon AURIX MCUs.</p>
+          </article>
+
+          <article class="card reason-card">
+            <div class="reason-top">
+              <span class="reason-idx mono">02 &bull; 800V INVERTERS</span>
+              <div class="reason-pictogram" aria-hidden="true">
+                <svg viewBox="0 0 40 32" fill="none">
+                  <line x1="10" y1="5" x2="30" y2="5" stroke="var(--accent)" stroke-width="1.5" />
+                  <line x1="10" y1="27" x2="30" y2="27" stroke="var(--accent-2)" stroke-width="1.5" />
+                  <rect x="16" y="8" width="8" height="6" rx="1.5" stroke="var(--accent)" stroke-width="1.3" />
+                  <rect x="16" y="18" width="8" height="6" rx="1.5" stroke="var(--accent-2)" stroke-width="1.3" />
+                  <line x1="20" y1="14" x2="20" y2="18" stroke="var(--ok)" stroke-width="1.5" />
+                </svg>
+              </div>
+            </div>
+            <h3>High-Voltage Protection &amp; Safety</h3>
+            <p>Proven ownership of 800 V stator/rotor thermal protection, torque derating, L2/L3 requirements, ISO 26262 safety, and ASPICE compliance.</p>
+          </article>
+
+          <article class="card reason-card">
+            <div class="reason-top">
+              <span class="reason-idx mono">03 &bull; POWER HARDWARE</span>
+              <div class="reason-pictogram" aria-hidden="true">
+                <svg viewBox="0 0 40 32" fill="none">
+                  <path d="M4 22 H12 V10 H20 V22 H28 V10 H36" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="12" cy="10" r="2" fill="var(--accent-2)" />
+                  <circle cx="28" cy="10" r="2" fill="var(--accent-2)" />
+                </svg>
+              </div>
+            </div>
+            <h3>Power Electronics &amp; Bench Debug</h3>
+            <p>Hands-on design across DC-DC topologies, MOSFET gate drivers, KiCad/OrCAD schematics, EMC readiness, and oscilloscope I2C/SPI timing.</p>
+          </article>
+
+          <article class="card reason-card">
+            <div class="reason-top">
+              <span class="reason-idx mono">04 &bull; HIL &amp; DYNO</span>
+              <div class="reason-pictogram" aria-hidden="true">
+                <svg viewBox="0 0 40 32" fill="none">
+                  <path d="M4 20 Q 12 6, 20 18 T 36 12" stroke="var(--ok)" stroke-width="1.8" fill="none" />
+                  <path d="M4 24 Q 12 10, 20 20 T 36 14" stroke="var(--accent-2)" stroke-width="1.2" stroke-dasharray="3 2" fill="none" />
+                </svg>
+              </div>
+            </div>
+            <h3>Precision Calibration &amp; Validation</h3>
+            <p>Deep dSPACE HIL, dyno, and ILB validation with ETAS INCA &amp; COMPAS—closing rotor thermal estimation within 15% of telemetry.</p>
+          </article>
+
+          <article class="card reason-card">
+            <div class="reason-top">
+              <span class="reason-idx mono">05 &bull; GERMAN PATENT &amp; FOUNDER</span>
+              <div class="reason-pictogram" aria-hidden="true">
+                <svg viewBox="0 0 40 32" fill="none">
+                  <circle cx="20" cy="13" r="7" stroke="var(--accent)" stroke-width="1.6" />
+                  <path d="M16 19 L14 28 L20 25 L26 28 L24 19" stroke="var(--accent-2)" stroke-width="1.4" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <h3>Published German Patent Inventor &amp; Founder</h3>
+            <p>Co-inventor on published German Patent DE 10 2025 102 415 A1 (Munich), author of 3 IEEE/Q2 papers, and Founder of PelMach Private Limited.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02 // WORK EXPERIENCE
+    ========================================================== -->
+    <section id="work-exp" class="section">
+      <div class="container">
+        <div class="exp-top-bar reveal">
+          <div class="sec-head">
+            <div class="sec-eyebrow mono">02 // Career Trajectory</div>
+            <h2>Work <span class="accent-text">Experience</span></h2>
+            <p>Complete engineering deliverables across automotive Tier-1 suppliers and embedded motor control R&amp;D.</p>
+          </div>
+          <button type="button" id="exp-mode-btn" class="view-btn mono">Show Full Timeline</button>
+        </div>
+
+        <div id="exp-layout" class="exp-layout reveal">
+          <div class="exp-nav" role="tablist">
+            <button type="button" class="exp-tab active" data-target="valeo">
+              <div class="exp-tab-head"><span>Valeo</span><span class="mini-tag mono">NOW</span></div>
+              <span class="exp-tab-role">Senior Discipline Engineer – Motor Control</span>
+              <span class="exp-tab-date mono">Oct 2026 – Present</span>
+            </button>
+
+            <button type="button" class="exp-tab" data-target="ltts">
+              <div class="exp-tab-head"><span>L&amp;T Technology Services</span><span class="mini-tag gold mono">★ AWARD</span></div>
+              <span class="exp-tab-role">Motor Control Engineer</span>
+              <span class="exp-tab-date mono">Oct 2025 – Oct 2026</span>
+            </button>
+
+            <button type="button" class="exp-tab" data-target="borgwarner">
+              <div class="exp-tab-head"><span>BorgWarner</span></div>
+              <span class="exp-tab-role">Systems Engineer</span>
+              <span class="exp-tab-date mono">Mar 2025 – Sep 2025</span>
+            </button>
+
+            <button type="button" class="exp-tab" data-target="vitesco">
+              <div class="exp-tab-head"><span>Vitesco Technologies</span><span class="mini-tag gold mono">★ 2 AWARDS</span></div>
+              <span class="exp-tab-role">Lead System Engineer</span>
+              <span class="exp-tab-date mono">Jul 2022 – Mar 2025</span>
+            </button>
+
+            <button type="button" class="exp-tab" data-target="falco">
+              <div class="exp-tab-head"><span>Falco eMotors</span></div>
+              <span class="exp-tab-role">Hardware Intern</span>
+              <span class="exp-tab-date mono">Aug 2021 – May 2022</span>
+            </button>
+          </div>
+
+          <div>
+            <!-- 1. VALEO -->
+            <article class="card exp-panel active" data-exp-panel="valeo">
+              <div class="exp-header">
+                <div>
+                  <h3>Senior Discipline Engineer – Motor Control</h3>
+                  <div class="exp-org">Valeo &bull; Bangalore, India</div>
+                </div>
+                <span class="pill-date mono">Oct 26, 2026 – Present</span>
+              </div>
+              <ul class="bullet-list">
+                <li>Leading motor control discipline engineering for automotive electric propulsion and high-efficiency traction inverter programs.</li>
+                <li>Architecting and refining PMSM/BLDC Field-Oriented Control strategies, embedded microcontroller integration, and system-level validation against automotive safety and NVH/efficiency targets.</li>
+              </ul>
+              <div class="chip-row">
+                <span>Motor Control Discipline</span><span>FOC / SVPWM</span><span>EV Traction Inverters</span><span>Automotive Powertrain</span>
+              </div>
+            </article>
+
+            <!-- 2. L&T TECHNOLOGY SERVICES -->
+            <article class="card exp-panel" data-exp-panel="ltts">
+              <div class="exp-header">
+                <div>
+                  <h3>Motor Control Engineer</h3>
+                  <div class="exp-org">L&amp;T Technology Services</div>
+                </div>
+                <span class="pill-date mono">Oct 2025 – Oct 23, 2026</span>
+              </div>
+
+              <div class="award-box">
+                <strong>★ Honors &amp; Recognition:</strong> Recognized with an <strong>L&amp;T Technology Services Spot / Performance Excellence Award</strong> for full-stack motor control firmware delivery and first-pass hardware bring-up &amp; EMC qualification.
+              </div>
+
+              <details class="exp-accordion" open>
+                <summary class="mono">FOC Algorithm Design &amp; Infineon AURIX Embedded Software (8)</summary>
+                <div class="exp-accordion-body">
+                  <ul class="bullet-list">
+                    <li>Built the full <strong>field-oriented control (FOC) chain</strong> in MATLAB/Simulink — Clarke and Park transforms, d-q current regulation, inverse Park, and SVPWM generation — and translated it into <strong>Embedded C</strong> for deployment on an <strong>Infineon AURIX</strong> microcontroller, structured against its timer/PWM peripherals and interrupt-driven execution model.</li>
+                    <li>Designed and tuned the <strong>d- and q-axis current PI regulators</strong> to the machine's electrical time constant, holding stable current regulation and fast transient recovery across varying load and speed operating points.</li>
+                    <li>Modeled <strong>rotor electrical angle acquisition</strong> in MATLAB/Simulink and verified angle tracking across the speed range to feed the Park and inverse Park transforms.</li>
+                    <li>Implemented <strong>Space Vector PWM (SVPWM)</strong> using the min-max (zero-sequence) injection approach, extending the linear modulation range by approximately <strong>15%</strong> over sinusoidal PWM.</li>
+                    <li>Developed <strong>voltage-based dead-time compensation</strong>, injecting a corrective term into the reference voltage to suppress low-speed current distortion and torque ripple.</li>
+                    <li>Implemented <strong>PWM-ADC synchronization</strong> on the AURIX platform, triggering current sampling from the PWM counter to avoid switching transients and aligning duty-cycle updates to the same period boundary.</li>
+                    <li>Leveraged <strong>Texas Instruments Code Composer Studio</strong> reference projects to establish working knowledge of MCU-based motor control, applying those references during development of the project's control software.</li>
+                    <li>Verified the control and PWM chain in simulation prior to embedded implementation, analyzing <strong>torque ripple, dynamic response, and efficiency</strong> against automotive drive requirements.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="exp-accordion" open>
+                <summary class="mono">Power Electronics, Hardware Bring-Up &amp; Signal Integrity (5)</summary>
+                <div class="exp-accordion-body">
+                  <ul class="bullet-list">
+                    <li>Owned circuit design for a next-generation communicator board for a <strong>Fire Alarm Control Panel (FACP)</strong>: buck-boost power stage, op-amp-based active filtering, and tip-ring interface circuitry routing the PWM tone signal into the ADC path through MOSFET switching.</li>
+                    <li>Designed <strong>gate driver circuitry for power MOSFETs</strong> and developed a circuit-level workaround to achieve reliable turn-on behavior, qualifying the board for handover to <strong>EMC testing</strong>.</li>
+                    <li>Executed <strong>board bring-up and hardware debug</strong> on prototype boards, characterizing line and load regulation, switching frequency, and output voltage ripple on the bench against design targets.</li>
+                    <li>Conducted <strong>schematic, PCB layout, and netlist reviews</strong> prior to fabrication release, identifying connectivity and placement issues early to avoid respins.</li>
+                    <li>Validated <strong>I2C and SPI communication interfaces</strong> at signal level — rise/fall time, setup and hold timing, and bus integrity — using oscilloscope-based measurement to confirm compliance with device timing specifications.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <div class="chip-row">
+                <span>Infineon AURIX</span><span>Embedded C</span><span>MATLAB/Simulink</span><span>SVPWM</span><span>Dead-Time Comp</span><span>PWM-ADC Sync</span><span>TI CCS</span><span>MOSFET Gate Drivers</span><span>EMC Qualification</span><span>I2C / SPI</span>
+              </div>
+            </article>
+
+            <!-- 3. BORGWARNER -->
+            <article class="card exp-panel" data-exp-panel="borgwarner">
+              <div class="exp-header">
+                <div>
+                  <h3>Systems Engineer</h3>
+                  <div class="exp-org">BorgWarner</div>
+                </div>
+                <span class="pill-date mono">Mar 2025 – Sep 2025</span>
+              </div>
+              <details class="exp-accordion" open>
+                <summary class="mono">Key Responsibilities &amp; Deliverables (5)</summary>
+                <div class="exp-accordion-body">
+                  <ul class="bullet-list">
+                    <li>Designed <strong>DC-DC converters</strong> across <strong>Buck, Boost, Buck-Boost, Flyback, and Push-Pull</strong> topologies, sizing power stage components and defining switching frequency and duty-cycle operating range for each topology.</li>
+                    <li>Developed <strong>closed-loop voltage and current regulation</strong> for the converters, designing the compensator to hold adequate stability margin while meeting transient recovery and efficiency targets.</li>
+                    <li>Validated <strong>field-oriented control algorithms</strong> in MATLAB/Simulink and on <strong>HIL</strong>, correlating simulation results against HIL behavior to confirm torque accuracy and drive efficiency.</li>
+                    <li>Led system testing for <strong>thermal protection features</strong> — switching device, AC/DC busbar, and DC link temperature — across motor-sim, dyno, and ILB platforms, defining test cases and evaluating measured thermal response against specification.</li>
+                    <li>Debugged hardware and software test failures on bench setups, performed <strong>root cause analysis</strong>, and communicated findings to design and validation stakeholders to drive corrective action.</li>
+                  </ul>
+                </div>
+              </details>
+              <div class="chip-row">
+                <span>DC-DC Topologies</span><span>Compensator Design</span><span>FOC HIL Validation</span><span>Thermal Protection</span><span>Motor-Sim / Dyno / ILB</span><span>Root Cause Analysis</span>
+              </div>
+            </article>
+
+            <!-- 4. VITESCO TECHNOLOGIES -->
+            <article class="card exp-panel" data-exp-panel="vitesco">
+              <div class="exp-header">
+                <div>
+                  <h3>Lead System Engineer</h3>
+                  <div class="exp-org">Vitesco Technologies</div>
+                </div>
+                <span class="pill-date mono">Jul 2022 – Mar 2025</span>
+              </div>
+              <div class="award-box">
+                <strong>★ Honors &amp; Awards:</strong> Received <strong>Spot Award</strong> &amp; <strong>Limelight Award</strong> for technical leadership on the 800 V Traction Inverter Base and Customer Programs, alongside filing a German Patent disclosure and publishing a peer-reviewed conference paper.
+              </div>
+              <details class="exp-accordion" open>
+                <summary class="mono">800V Traction Inverter Ownership &amp; Calibration (8)</summary>
+                <div class="exp-accordion-body">
+                  <ul class="bullet-list">
+                    <li>Owned the <strong>machine protection subsystem</strong> for an <strong>800 V traction inverter</strong> program, taking stator and rotor thermal estimation models and torque derating modules from requirements definition through to HIL and dyno validation.</li>
+                    <li>Acted as <strong>technical point of contact</strong> to the customer program team: derived <strong>L2 and L3 system requirements</strong> from Stakeholder Needs, defined system test scope, and presented results in reviews leading to a successful <strong>ASPICE assessment</strong>.</li>
+                    <li>Built <strong>PMSM plant models</strong> and field-oriented control models as part of a simulation expert team, deriving the machine equations in the d-q reference frame and simulating SVPWM inverter behavior against them.</li>
+                    <li>Simulated inverter control logic in MATLAB/Simulink across the load and speed operating envelope to characterize system behavior, and contributed to functional development of <strong>DC-AC and DC-DC topologies</strong> against customer-specific requirements.</li>
+                    <li>Executed <strong>software diagnostic testing and validation</strong> for stator and rotor over-temperature, over-speed, and temperature sensor out-of-range monitors, verifying fault detection thresholds and reaction behavior.</li>
+                    <li>Ran calibration tuning and continuous performance tests across speed-torque setpoints, coolant flow, and coolant temperature; tuned parameters in <strong>COMPAS</strong> to close the deviation between software-estimated and telemetry-measured rotor temperature to <strong>within 15%</strong>, meeting customer specification.</li>
+                    <li>Managed <strong>calibration transfer</strong> from adjacent programs into the HV inverter project, assessing cross-subsystem impact before adoption to raise parameter maturity, and worked with cross-functional hardware, software, and test teams to resolve unexpected test outcomes.</li>
+                    <li>Contributed to innovation initiatives: published an IEEE conference paper, filed an invention disclosure (now published as <strong>German Patent DE 10 2025 102 415 A1</strong>), and received <strong>Spot</strong> and <strong>Limelight</strong> awards.</li>
+                  </ul>
+                </div>
+              </details>
+              <div class="chip-row">
+                <span>800 V Traction Inverter</span><span>ASPICE</span><span>ISO 26262</span><span>COMPAS / ETAS INCA</span><span>DOORS / Polarion</span><span>dSPACE HIL &amp; Dyno</span><span>Thermal Modeling</span>
+              </div>
+            </article>
+
+            <!-- 5. FALCO EMOTORS -->
+            <article class="card exp-panel" data-exp-panel="falco">
+              <div class="exp-header">
+                <div>
+                  <h3>Hardware Intern</h3>
+                  <div class="exp-org">Falco eMotors</div>
+                </div>
+                <span class="pill-date mono">Aug 2021 – May 2022</span>
+              </div>
+              <ul class="bullet-list">
+                <li>Designed and developed a <strong>BLDC motor drive using trapezoidal commutation</strong>, implemented and verified in MATLAB/Simulink.</li>
+                <li>Performed bench testing, firmware coding, and tuning of <strong>BLDC and PMSM motors</strong> across multiple drive configurations, and carried out PCB debug and root cause troubleshooting; produced schematic designs in <strong>KiCad and OrCAD</strong>.</li>
+                <li>Developed test procedures and test cases to verify <strong>Hall sensor switching logic</strong> for BLDC drives, <strong>reducing test time by 30%</strong> with improved precision, and authored the supporting technical documentation.</li>
+              </ul>
+              <div class="chip-row">
+                <span>BLDC &amp; PMSM Drives</span><span>Trapezoidal Commutation</span><span>KiCad &amp; OrCAD</span><span>PCB Debug</span><span>Hall Sensor Verification</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03 // VIRTUAL CONTROL WORKBENCHES
+    ========================================================== -->
+    <section id="testbenches" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-eyebrow mono">03 // Interactive Engineering Tools</div>
+          <h2>Virtual <span class="accent-text">Control Workbenches</span></h2>
+          <p>Custom-built browser-executable motor control laboratories crafted to visualize real-time drive physics.</p>
+        </div>
+
+        <div class="bench-grid reveal">
+          <article class="card bench-card">
+            <div class="bench-preview">
+              <span class="bench-live-pill mono">● LIVE BENCH</span>
+              <svg class="bench-svg" viewBox="0 0 420 140" fill="none" aria-hidden="true">
+                <line x1="16" y1="70" x2="220" y2="70" stroke="currentColor" stroke-opacity="0.16" />
+                <path d="M16 70 Q 42 18, 68 70 T 120 70 T 172 70 T 220 70" stroke="var(--accent)" stroke-width="2" />
+                <path d="M16 95 Q 42 42, 68 95 T 120 45 T 172 95 T 220 55" stroke="var(--accent-2)" stroke-width="1.8" stroke-dasharray="4 3" />
+                <path d="M16 45 Q 42 98, 68 45 T 120 95 T 172 45 T 220 85" stroke="var(--ok)" stroke-width="1.5" stroke-opacity="0.75" />
+                <circle cx="328" cy="70" r="46" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2" />
+                <circle cx="328" cy="70" r="34" stroke="var(--accent-2)" stroke-opacity="0.45" stroke-dasharray="4 3" />
+                <line x1="274" y1="70" x2="382" y2="70" stroke="currentColor" stroke-opacity="0.16" />
+                <line x1="328" y1="16" x2="328" y2="124" stroke="currentColor" stroke-opacity="0.16" />
+                <line x1="328" y1="70" x2="356" y2="44" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" />
+                <circle cx="356" cy="44" r="4" fill="var(--accent)" />
+                <text x="364" y="42" fill="var(--accent)" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">Iq/Id</text>
+              </svg>
+            </div>
+            <div class="bench-body">
+              <div class="card-meta-row">
+                <span class="tag-pill mono">FOC Reference Frames</span>
+                <span class="mono" style="font-size:0.75rem;color:var(--text-3);">abc → αβ → dq0</span>
+              </div>
+              <h3>Clarke &amp; Park Transformation Bench</h3>
+              <p>
+                Interactive stator-to-rotor reference-frame analyzer demonstrating real-time three-phase (<em>a-b-c</em>) to stationary orthogonal (<em>α-β</em>) and synchronous rotating (<em>d-q</em>) vector projections, phase-angle alignment, and decoupled flux/torque current behavior.
+              </p>
+              <div class="bench-footer">
+                <span class="mono" style="font-size:0.75rem;color:var(--text-3);">Motor-Control-Project</span>
+                <a href="https://abinashdashengineer.github.io/Motor-Control-Project/" target="_blank" rel="noopener noreferrer" class="doi-btn mono">Launch Workbench ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card bench-card">
+            <div class="bench-preview">
+              <span class="bench-live-pill mono">● LIVE BENCH</span>
+              <svg class="bench-svg" viewBox="0 0 420 140" fill="none" aria-hidden="true">
+                <line x1="16" y1="70" x2="404" y2="70" stroke="currentColor" stroke-opacity="0.15" />
+                <path d="M16 70 Q 64 20, 112 70 T 208 70 T 304 70 T 400 70" stroke="var(--accent-2)" stroke-width="1.4" stroke-dasharray="4 3" />
+                <path d="M16 70 Q 64 120, 112 70 T 208 70 T 304 70 T 400 70" stroke="var(--accent-2)" stroke-width="1.4" stroke-dasharray="4 3" />
+                <path d="M16 70 L26 48 L36 92 L46 36 L56 104 L66 32 L76 106 L86 40 L96 96 L106 58 L116 76 L126 88 L136 50 L146 98 L156 36 L166 104 L176 40 L186 94 L196 58 L208 70" stroke="var(--accent)" stroke-width="1.6" fill="none" />
+                <path d="M224 108 L308 32 L308 108 L394 32" stroke="var(--ok)" stroke-width="2.2" fill="none" />
+                <text x="345" y="26" fill="var(--ok)" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">θe (RDC)</text>
+              </svg>
+            </div>
+            <div class="bench-body">
+              <div class="card-meta-row">
+                <span class="tag-pill mono">Rotor Position Sensing</span>
+                <span class="mono" style="font-size:0.75rem;color:var(--text-3);">Excitation &bull; Sin/Cos &bull; RDC</span>
+              </div>
+              <h3>Resolver Signal &amp; Angle Tracking Bench</h3>
+              <p>
+                Precision automotive position-sensor workbench examining high-frequency carrier excitation, amplitude-modulated Sine/Cosine secondary envelopes, demodulation, and electrical angle/velocity extraction for EV traction machine control.
+              </p>
+              <div class="bench-footer">
+                <span class="mono" style="font-size:0.75rem;color:var(--text-3);">resolver-bench-works</span>
+                <a href="https://abinashdashengineer.github.io/resolver-bench-works/" target="_blank" rel="noopener noreferrer" class="doi-btn mono">Launch Workbench ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODIFICATION 2: NEW COURSE TAB & SECTION (PMSM FOC MODELLING)
+    ========================================================== -->
+    <section id="course" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-eyebrow mono">04 // Technical Academy &amp; Training</div>
+          <h2>Flagship <span class="accent-text">Engineering Course</span></h2>
+          <p>Structured, model-based motor control mastery designed from real automotive Tier-1 traction inverter experience.</p>
+        </div>
+
+        <article class="card course-showcase-card reveal">
+          <div>
+            <div class="course-soon-pill mono">
+              <span class="course-soon-dot"></span>
+              <span>Course Launching Soon</span>
+            </div>
+            <h3>PMSM FOC Modelling Course — <span class="accent-text">Coming Soon</span></h3>
+            <p class="course-lead">
+              A practical, ground-up engineering program on <strong>Permanent Magnet Synchronous Machine (PMSM) Field-Oriented Control (FOC) Modelling</strong>—taking you from d-q machine equations and plant modeling in MATLAB/Simulink to PI current/speed loop tuning, SVPWM zero-sequence injection, dead-time compensation, and embedded MCU deployment readiness.
+            </p>
+
+            <div class="course-modules-grid mono">
+              <div class="course-mod-item"><span>01</span><span>PMSM d-q Plant Modelling</span></div>
+              <div class="course-mod-item"><span>02</span><span>Clarke, Park &amp; PI Loop Tuning</span></div>
+              <div class="course-mod-item"><span>03</span><span>SVPWM &amp; Dead-Time Comp</span></div>
+              <div class="course-mod-item"><span>04</span><span>Closed-Loop Simulink to C</span></div>
+            </div>
+
+            <form id="course-waitlist-form" class="course-notify-bar">
+              <input type="email" id="course-email" class="course-notify-input" placeholder="Enter your email for early-access syllabus..." required />
+              <button type="submit" class="btn btn-solid mono">Notify Me on Launch →</button>
+            </form>
+          </div>
+
+          <!-- Pictorial Simulink FOC Course Preview Schematic -->
+          <div class="course-visual-box">
+            <div class="course-visual-top mono">
+              <span>CURRICULUM PREVIEW // MATLAB &amp; SIMULINK</span>
+              <strong>PMSM_FOC_Model.slx</strong>
+            </div>
+            <svg viewBox="0 0 380 200" width="100%" height="auto" fill="none" aria-hidden="true">
+              <!-- Outer canvas frame -->
+              <rect x="4" y="4" width="372" height="192" rx="12" fill="var(--bg-card)" stroke="var(--border)" />
+              <!-- Speed / Current Loops -->
+              <rect x="20" y="28" width="92" height="48" rx="8" fill="var(--bg-elev)" stroke="var(--accent)" stroke-width="1.4" />
+              <text x="66" y="49" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">d-q PI Loops</text>
+              <text x="66" y="63" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="8">Vd*, Vq*</text>
+
+              <line x1="112" y1="52" x2="140" y2="52" stroke="var(--accent)" stroke-width="1.5" />
+
+              <!-- SVPWM Block -->
+              <rect x="140" y="28" width="96" height="48" rx="8" fill="var(--bg-elev)" stroke="var(--accent-2)" stroke-width="1.4" />
+              <text x="188" y="49" text-anchor="middle" fill="var(--accent-2)" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">InvPark+SVPWM</text>
+              <text x="188" y="63" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="8">Min-Max PWM</text>
+
+              <line x1="236" y1="52" x2="264" y2="52" stroke="var(--accent-2)" stroke-width="1.5" />
+
+              <!-- PMSM Plant Block -->
+              <rect x="264" y="28" width="94" height="48" rx="8" fill="var(--bg-elev)" stroke="var(--ok)" stroke-width="1.4" />
+              <text x="311" y="49" text-anchor="middle" fill="var(--ok)" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700">PMSM Plant</text>
+              <text x="311" y="63" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono,monospace" font-size="8">Te, ωr, θe</text>
+
+              <!-- Feedback Path -->
+              <path d="M311 76 V112 H66 V76" stroke="var(--text-3)" stroke-width="1.2" stroke-dasharray="4 3" />
+
+              <!-- Live Scope Trace Box inside Preview -->
+              <rect x="20" y="128" width="338" height="52" rx="8" fill="var(--bg-alt)" stroke="var(--border)" />
+              <path d="M30 154 Q 52 132, 74 154 T 118 154 T 162 154 T 206 154 T 250 154 T 294 154 T 346 154" stroke="var(--accent)" stroke-width="1.7" fill="none" />
+              <path d="M30 166 Q 52 144, 74 166 T 118 144 T 162 166 T 206 144 T 250 166 T 294 144 T 346 158" stroke="var(--accent-2)" stroke-width="1.4" stroke-dasharray="3 3" fill="none" />
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         05 // FOUNDER'S JOURNEY (PELMACH)
+    ========================================================== -->
+    <section id="founder-journey" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-eyebrow mono">05 // Founder’s Journey &amp; Media Footprint</div>
+          <h2>Entrepreneurial <span class="accent-text">Leadership — PelMach</span></h2>
+          <p>Independently indexed across Indian startup intelligence platforms, media rankings, and public corporate directories.</p>
+        </div>
+
+        <article class="card founder-hero-card reveal">
+          <div>
+            <div class="card-meta-row" style="margin-bottom:6px;">
+              <span class="tag-pill solid">Entrepreneurial Leadership</span>
+              <span class="mono" style="font-size:0.75rem;color:var(--accent-2);">Inc42 &amp; BestStartup India Profiled</span>
+            </div>
+
+            <div class="founder-brand-row">
+              <div class="pelmach-logo-box" title="PelMach Private Limited (Power Electronics &amp; Machines)">
+                <img id="pelmach-logo-img" src="pelmach-logo.png" alt="PelMach Private Limited Logo" />
+                <svg id="pelmach-logo-svg" class="pelmach-vector-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="4" y="4" width="56" height="56" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+                  <path d="M16 44V20H27.5C32.2 20 35 22.8 35 27.2C35 31.6 32.2 34.4 27.5 34.4H21.2V44H16ZM21.2 29.8H26.7C28.8 29.8 29.9 28.8 29.9 27.2C29.9 25.5 28.8 24.5 26.7 24.5H21.2V29.8Z" fill="var(--accent)" />
+                  <path d="M38 44V20H43L47 32L51 20H55.5V44H51.2V30L48 39.5H45.8L42.5 30V44H38Z" fill="var(--text)" />
+                  <line x1="16" y1="49" x2="55" y2="49" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+                </svg>
+              </div>
+
+              <div class="founder-title-block">
+                <h3>Founder — PelMach Private Limited</h3>
+                <span class="verified-entity-line mono">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  Registered Indian EdTech Entity &bull; Bengaluru &amp; Balasore, Odisha
+                </span>
+              </div>
+            </div>
+
+            <p style="color:var(--text-2);font-size:0.92rem;">
+              Founded <strong>PelMach Private Limited</strong> in 2021 as a bootstrapped EdTech company delivering sequential, practical engineering education. Built from the ground up to bridge core electrical, power electronics, and machine-control fundamentals with real-world engineering execution.
+            </p>
+          </div>
+
+          <div class="founder-metrics">
+            <div class="f-stat">
+              <strong class="mono">2021</strong>
+              <span>Incorporated Private Limited Venture</span>
+            </div>
+            <div class="f-stat">
+              <strong class="mono">Core EdTech</strong>
+              <span>Sequential Practical Engineering</span>
+            </div>
+            <div class="f-stat">
+              <strong class="mono">Bootstrapped</strong>
+              <span>0→1 Curriculum &amp; Operations</span>
+            </div>
+            <div class="f-stat">
+              <strong class="mono">Top 9</strong>
+              <span>Featured Odisha EdTech Startup</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="media-proof-grid reveal">
+          <article class="card press-card">
+            <div>
+              <div class="press-source-bar">
+                <span class="press-Outlet"><span class="press-dot"></span> Inc42 Datalabs</span>
+                <span class="verified-chip mono">✓ VERIFIED PROFILE</span>
+              </div>
+              <h4>PelMach Private Limited — Company &amp; Founder Intelligence</h4>
+              <p class="press-quote">
+                “Founded in 2021 by Abinash Dash, PelMach Private Limited operates as a bootstrapped Bengaluru/Odisha EdTech company offering sequential learning solutions…”
+              </p>
+            </div>
+            <div class="press-links-row">
+              <a href="https://inc42.com/company/pelmach-private-limited/" target="_blank" rel="noopener noreferrer" class="doi-btn mono">Inc42 Company ↗</a>
+              <a href="https://inc42.com/company/pelmach-private-limited/people/" target="_blank" rel="noopener noreferrer" class="mini-ref-link mono">Founder Filing ↗</a>
+            </div>
+          </article>
+
+          <article class="card press-card">
+            <div>
+              <div class="press-source-bar">
+                <span class="press-Outlet"><span class="press-dot"></span> BestStartup India</span>
+                <span class="verified-chip mono">★ MEDIA FEATURE</span>
+              </div>
+              <h4>9 Orissa Based EdTech Companies — Most Innovative EdTech Startups</h4>
+              <p class="press-quote">
+                Selected on track record, executive leadership, and innovation in Education, Online Courses, and Practical Learning (Balasore, Odisha).
+              </p>
+            </div>
+            <div class="press-links-row">
+              <a href="https://beststartup.in/9-orissa-based-edtech-companies-the-most-innovative-edtech-companies/" target="_blank" rel="noopener noreferrer" class="doi-btn mono">Read Press Article ↗</a>
+            </div>
+          </article>
+
+          <article class="card press-card">
+            <div>
+              <div class="press-source-bar">
+                <span class="press-Outlet"><span class="press-dot"></span> Public &amp; Social Index</span>
+                <span class="verified-chip mono">OSINT &amp; SOCIAL</span>
+              </div>
+              <h4>Google Search, LinkedIn &amp; Startup Ecosystem References</h4>
+              <p class="press-quote">
+                Verify PelMach Private Limited and Founder Abinash Dash directly across live Google Search indexing, LinkedIn leadership records, and OSINT startup trackers.
+              </p>
+            </div>
+            <div class="press-links-row">
+              <div class="social-verify-strip">
+                <a href="https://www.google.com/search?q=%22PelMach+Private+Limited%22+%22Abinash+Dash%22" target="_blank" rel="noopener noreferrer" class="doi-btn mono">Verify on Google ↗</a>
+                <a href="https://www.linkedin.com/in/abinashdash18/" target="_blank" rel="noopener noreferrer" class="mini-ref-link mono">LinkedIn ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         06 // EDUCATION
+    ========================================================== -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-eyebrow mono">06 // Academic Foundation</div>
+          <h2>Education &amp; <span class="accent-text">Certifications</span></h2>
+        </div>
+
+        <div class="grid-2 reveal">
+          <article class="card">
+            <div class="card-meta-row">
+              <span class="tag-pill">Postgraduate</span>
+              <span class="score-pill mono">8.5 CGPA</span>
+            </div>
+            <h3>M.Tech, Power Electronics &amp; Drives</h3>
+            <div class="sub-org">Manipal Institute of Technology, Manipal</div>
+            <p style="color:var(--text-2);font-size:0.91rem;">Specialized in electric motor drives, power converter topologies, and advanced digital control for EV propulsion.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-meta-row">
+              <span class="tag-pill">Undergraduate</span>
+              <span class="score-pill mono">8.12 CGPA</span>
+            </div>
+            <h3>B.Tech, Electrical Engineering</h3>
+            <div class="sub-org">College of Engineering &amp; Technology, Bhubaneswar</div>
+            <p style="color:var(--text-2);font-size:0.91rem;">Foundation in electrical machines, power systems, analog/digital electronics, and control engineering.</p>
+          </article>
+        </div>
+
+        <div class="grid-3 reveal">
+          <div class="card" style="padding:18px 20px;">
+            <span class="mono" style="font-size:0.72rem;color:var(--accent);">MATHWORKS</span>
+            <h4 style="font-size:0.94rem;margin-top:4px;">System Engineering (Basics)</h4>
+          </div>
+          <div class="card" style="padding:18px 20px;">
+            <span class="mono" style="font-size:0.72rem;color:var(--accent);">COURSERA</span>
+            <h4 style="font-size:0.94rem;margin-top:4px;">Mastering EV Cooling: Thermal Management</h4>
+          </div>
+          <div class="card" style="padding:18px 20px;">
+            <span class="mono" style="font-size:0.72rem;color:var(--accent);">COURSERA</span>
+            <h4 style="font-size:0.94rem;margin-top:4px;">Safety First: EV Maintenance</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         07 // SEPARATE SKILLS & COMPETENCIES SECTION (PRESERVED AS EXISTED)
+    ========================================================== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-eyebrow mono">07 // Interactive Matrix</div>
+          <h2>Skills &amp; <span class="accent-text">Competencies</span></h2>
+          <p>Filter across domains to inspect control algorithms, embedded toolchains, and validation platforms.</p>
+        </div>
+
+        <div class="filter-tabs reveal">
+          <button type="button" class="f-tab active" data-sfilter="all">All Domains</button>
+          <button type="button" class="f-tab" data-sfilter="motor">Motor Control</button>
+          <button type="button" class="f-tab" data-sfilter="embedded">Embedded &amp; HIL</button>
+          <button type="button" class="f-tab" data-sfilter="power">Power Electronics</button>
+          <button type="button" class="f-tab" data-sfilter="systems">Systems &amp; Safety</button>
+        </div>
+
+        <div class="grid-2 reveal">
+          <div class="card" data-scat="motor">
+            <div class="skill-head-row">
+              <h3>Motor Control &amp; Control Design</h3>
+              <span class="skill-pct mono">CORE</span>
+            </div>
+            <div class="skill-bar"><div style="width:96%"></div></div>
+            <div class="skill-list">
+              <span>Field-Oriented Control (FOC)</span><span>SVPWM</span><span>Trapezoidal Commutation</span>
+              <span>Dead-Time Compensation</span><span>Field Weakening</span><span>Current &amp; Speed Loop Tuning</span>
+              <span>Torque Ripple Reduction</span><span>Digital Control System Design</span>
+            </div>
+          </div>
+
+          <div class="card" data-scat="embedded">
+            <div class="skill-head-row">
+              <h3>Embedded, Modeling &amp; HIL</h3>
+              <span class="skill-pct mono">MCU / MBD</span>
+            </div>
+            <div class="skill-bar"><div style="width:92%"></div></div>
+            <div class="skill-list">
+              <span>Embedded C</span><span>Infineon AURIX</span><span>TI Code Composer Studio</span>
+              <span>MATLAB / Simulink</span><span>Model-Based Design</span><span>Plant Modeling</span>
+              <span>dSPACE HIL</span><span>LTspice / Multisim / TINA</span>
+            </div>
+          </div>
+
+          <div class="card" data-scat="power">
+            <div class="skill-head-row">
+              <h3>Power Electronics, Hardware &amp; Bench Debug</h3>
+              <span class="skill-pct mono">HW / EMC</span>
+            </div>
+            <div class="skill-bar"><div style="width:90%"></div></div>
+            <div class="skill-list">
+              <span>DC-DC (Buck, Boost, Buck-Boost, Flyback, Push-Pull)</span><span>DC-AC Inverters</span>
+              <span>Op-Amp Filter Design</span><span>MOSFET Gate Drivers</span><span>KiCad &amp; OrCAD</span>
+              <span>Layout &amp; Netlist Review</span><span>Board Bring-Up &amp; PCB Debug</span>
+              <span>Oscilloscope Debug</span><span>I2C / SPI Signal Integrity</span><span>EMC Test Readiness</span>
+            </div>
+          </div>
+
+          <div class="card" data-scat="systems">
+            <div class="skill-head-row">
+              <h3>Systems, Calibration &amp; Standards</h3>
+              <span class="skill-pct mono">ISO / ASPICE</span>
+            </div>
+            <div class="skill-bar"><div style="width:94%"></div></div>
+            <div class="skill-list">
+              <span>ISO 26262 Functional Safety</span><span>ASPICE</span><span>DOORS &amp; Polarion</span>
+              <span>ETAS INCA</span><span>MDA / CRETA / COMPAS</span><span>Dyno Testing</span>
+              <span>SW Diagnostics</span><span>System Test Case Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         08 // INNOVATION & PUBLICATIONS
+    ========================================================== -->
+    <section id="innovation" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-eyebrow mono">08 // Patent &amp; Peer-Reviewed Research</div>
+          <h2>Innovation &amp; <span class="accent-text">Publications</span></h2>
+          <p>Published German Patent (Munich / DPMA) with official Offenlegungsschrift proof alongside IEEE and Q2 journal research.</p>
+        </div>
+
+        <div class="filter-tabs reveal">
+          <button type="button" class="f-tab active" data-pfilter="all">All (4)</button>
+          <button type="button" class="f-tab" data-pfilter="ip">Published German Patent</button>
+          <button type="button" class="f-tab" data-pfilter="journal">Q2 Journal</button>
+          <button type="button" class="f-tab" data-pfilter="ieee">IEEE Papers</button>
+        </div>
+
+        <div class="grid-2 reveal">
+          <article class="card patent-hero-card" data-pcat="ip">
+            <div>
+              <div class="card-meta-row">
+                <span class="tag-pill solid">Published German Patent &bull; Munich, DE</span>
+                <span class="mono" style="font-size:0.75rem;color:var(--ok);font-weight:700;">✓ DE 10 2025 102 415 A1</span>
+              </div>
+              <h3 style="font-size:1.18rem;margin-bottom:8px;">Control Unit for Controlling an Inverter, Regenerative Braking System for a Vehicle &amp; Battery Charging Method</h3>
+              <p style="color:var(--text-2);font-size:0.88rem;">
+                <em>Offenlegungsschrift — Deutsches Patent- und Markenamt (DPMA):</em> Boost-recuperation three-phase half-bridge switching scheme increasing motor back-EMF at low operating speeds to charge high-voltage/battery buses during regenerative braking.
+              </p>
+
+              <div class="patent-meta-grid mono">
+                <div class="p-meta-item">
+                  <span>Publication No. &amp; Date</span>
+                  <strong>DE 10 2025 102 415 A1 (23.07.2026)</strong>
+                </div>
+                <div class="p-meta-item">
+                  <span>Filing Date &amp; IPC</span>
+                  <strong>23.01.2025 &bull; H02P 27/08, B60L 15/20</strong>
+                </div>
+                <div class="p-meta-item">
+                  <span>Inventor Jurisdiction</span>
+                  <strong>Abinash Dash, 80687 München, DE</strong>
+                </div>
+                <div class="p-meta-item">
+                  <span>Applicant</span>
+                  <strong>Schaeffler Technologies AG &amp; Co. KG</strong>
+                </div>
+              </div>
+
+              <button type="button" id="open-patent-btn" class="doi-btn mono">🔍 View Official DPMA Patent Proof</button>
+            </div>
+
+            <div class="patent-visual-col">
+              <div class="patent-circuit-box mono">
+                <span>BOOST-RECUPERATION HALF-BRIDGE TIMING (S1–S6)</span>
+                <svg viewBox="0 0 260 54" width="100%" height="54" fill="none" aria-hidden="true">
+                  <path d="M4 16 H36 V6 H54 V16 H84 V6 H102 V16 H140 V6 H162 V16 H256" stroke="var(--accent)" stroke-width="1.4" />
+                  <path d="M4 34 H22 V24 H34 V34 H58 V24 H74 V34 H114 V24 H134 V34 H182 V24 H204 V34 H256" stroke="var(--accent-2)" stroke-width="1.4" />
+                  <path d="M4 48 Q 70 46, 130 38 T 256 22" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="3 2" />
+                </svg>
+              </div>
+
+              <div class="patent-thumb-box" id="patent-thumb-trigger" title="Click to enlarge official German Patent document">
+                <img id="patent-preview-img" src="Patent.jpg" alt="German Patent DE 10 2025 102 415 A1 Offenlegungsschrift" />
+                <span class="patent-thumb-caption mono">Click to Inspect Official Document ↗</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="pubs-sub-grid" id="pubs-sub-grid">
+            <article class="card pub-card" data-pcat="journal">
+              <div class="card-meta-row">
+                <span class="tag-pill">Q2 Journal</span>
+                <span class="mono" style="font-size:0.74rem;color:var(--text-3);">Cogent Engineering &bull; 2023</span>
+              </div>
+              <h3>Bidirectional Quasi-Z-Source Inverter for BLDC Drive</h3>
+              <p style="color:var(--text-2);font-size:0.89rem;margin-top:6px;">
+                Modified shoot-through hysteresis current control for Bidirectional Quasi-Z-Source Inverters in low-power EV applications.
+              </p>
+              <div class="pub-footer mono">
+                <span>DOI: 10.1080/23311916.2023.2283279</span>
+                <a href="https://doi.org/10.1080/23311916.2023.2283279" target="_blank" rel="noopener noreferrer" class="doi-btn">Read Paper ↗</a>
+              </div>
+            </article>
+
+            <article class="card pub-card" data-pcat="ieee">
+              <div class="card-meta-row">
+                <span class="tag-pill">IEEE Conference</span>
+                <span class="mono" style="font-size:0.74rem;color:var(--text-3);">IEEE NEleX &bull; 2023</span>
+              </div>
+              <h3>E-Bike Controller: Hysteresis Current Control BLDC Drive</h3>
+              <p style="color:var(--text-2);font-size:0.89rem;margin-top:6px;">
+                Hysteresis current controller-based BLDC motor drive tailored across multiple E-bike riding modes.
+              </p>
+              <div class="pub-footer mono">
+                <span>DOI: 10.1109/NEleX59773.2023.10421108</span>
+                <a href="https://doi.org/10.1109/NEleX59773.2023.10421108" target="_blank" rel="noopener noreferrer" class="doi-btn">Read Paper ↗</a>
+              </div>
+            </article>
+
+            <article class="card pub-card" data-pcat="ieee">
+              <div class="card-meta-row">
+                <span class="tag-pill">IEEE Conference</span>
+                <span class="mono" style="font-size:0.74rem;color:var(--text-3);">IEEE PECCON &bull; 2022</span>
+              </div>
+              <h3>Hybrid Control Algorithm for BLDC Drive (Battery + Supercapacitor)</h3>
+              <p style="color:var(--text-2);font-size:0.89rem;margin-top:6px;">
+                Hybrid energy-storage control coordinating battery and supercapacitor banks during E-bike acceleration and regeneration.
+              </p>
+              <div class="pub-footer mono">
+                <span>DOI: 10.1109/PECCON55017.2022.9851060</span>
+                <a href="https://doi.org/10.1109/PECCON55017.2022.9851060" target="_blank" rel="noopener noreferrer" class="doi-btn">Read Paper ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         09 // MODIFICATION 3: NEW 2-COLUMN CONTACT SECTION + FORM
+         (Email + Copy, LinkedIn ID with Logo, Bangalore, Karnataka + Form)
+    ========================================================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-split-wrap reveal">
+          <!-- Left Info Column -->
+          <div class="contact-left-col">
+            <span class="contact-kicker mono">CONTACT</span>
+            <h2>Let’s build something <span class="accent-text">impactful</span></h2>
+            <p class="contact-left-lead">
+              Available for technical discussions on high-voltage traction inverters, FOC algorithm architecture, embedded automotive MCUs, and power electronics R&amp;D.
+            </p>
+
+            <div class="contact-direct-list">
+              <!-- 1. Email + Copy Icon -->
+              <div class="contact-direct-item">
+                <span class="contact-direct-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <a href="mailto:abinash.dash.job@gmail.com" class="contact-direct-link">abinash.dash.job@gmail.com</a>
+                <button type="button" id="copy-btn" class="inline-copy-icon" title="Copy email address" aria-label="Copy email address">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+
+              <!-- 2. LinkedIn ID with Official LinkedIn Logo -->
+              <div class="contact-direct-item">
+                <span class="contact-direct-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </span>
+                <a href="https://www.linkedin.com/in/abinashdash18/" target="_blank" rel="noopener noreferrer" class="contact-direct-link">linkedin.com/in/abinashdash18 ↗</a>
+              </div>
+
+              <!-- 3. Location: Bangalore, Karnataka -->
+              <div class="contact-direct-item">
+                <span class="contact-direct-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span>Bangalore, Karnataka</span>
+              </div>
+            </div>
+
+            <a href="Abinash-Dash_UpdatedResume.pdf" download="Abinash_Dash_Resume.pdf" class="contact-cv-link mono">
+              <span>↓ Download Updated Resume (PDF)</span>
+            </a>
+          </div>
+
+          <!-- Right Form Column -->
+          <form id="contact-mail-form" class="contact-form-box">
+            <div class="form-field">
+              <label for="cf-name">Name</label>
+              <input type="text" id="cf-name" name="name" placeholder="Your name" required />
+            </div>
+
+            <div class="form-field">
+              <label for="cf-email">Email</label>
+              <input type="email" id="cf-email" name="email" placeholder="your.email@company.com" required />
+            </div>
+
+            <div class="form-field">
+              <label for="cf-subject">Subject</label>
+              <input type="text" id="cf-subject" name="subject" placeholder="EV Motor Control / Collaboration / Opportunity" required />
+            </div>
+
+            <div class="form-field">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <button type="submit" class="send-msg-btn">
+              <span>Send message</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+            <p class="form-helper-note">Opens in your email app.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CLEAN VECTOR MOBILE BOTTOM NAVIGATION DOCK -->
+  <nav class="mobile-dock" aria-label="Mobile Quick Navigation">
+    <a href="#about" class="dock-link active" data-dock="#about">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-3.5 4.2-5 7-5s5.5 1.5 7 5"/></svg>
+      <span>About</span>
+    </a>
+    <a href="#work-exp" class="dock-link" data-dock="#work-exp">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      <span>Work</span>
+    </a>
+    <a href="#course" class="dock-link" data-dock="#course">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      <span>Course</span>
+    </a>
+    <a href="#innovation" class="dock-link" data-dock="#innovation">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>Patent</span>
+    </a>
+    <a href="#contact" class="dock-link" data-dock="#contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <!-- PATENT PROOF LIGHTBOX POPUP MODAL -->
+  <div id="patent-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="German Patent Proof">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <strong class="mono" style="color:var(--accent);font-size:0.8rem;">DE 10 2025 102 415 A1 &bull; DPMA Munich</strong>
+        <button type="button" id="close-patent-btn" class="modal-close mono">Close ✕</button>
+      </div>
+      <div class="modal-body">
+        <img id="patent-modal-img" src="Patent.jpg" alt="Official German Patent Publication DE 10 2025 102 415 A1" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTERPRISE QUICK-JUMP COMMAND PALETTE POPUP (⌘K / Ctrl+K) -->
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Quick Navigation">
+    <div class="modal-dialog cmd-dialog">
+      <div class="cmd-input-wrap">
+        <span style="color:var(--accent);">⌕</span>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Jump to section, course, patent, bench, or action..." autocomplete="off" />
+        <button type="button" id="close-cmd-btn" class="modal-close mono" style="padding:4px 9px;font-size:0.72rem;">ESC</button>
+      </div>
+      <div class="cmd-list" id="cmd-list">
+        <a href="#about" class="cmd-item"><span>About &amp; Summary</span><span class="mono">Section</span></a>
+        <a href="#work-exp" class="cmd-item"><span>Work Experience (Valeo, LTTS, BorgWarner, Vitesco)</span><span class="mono">Section</span></a>
+        <a href="#testbenches" class="cmd-item"><span>Virtual Control Workbenches</span><span class="mono">Tools</span></a>
+        <a href="#course" class="cmd-item"><span>🎓 PMSM FOC Modelling Course (Coming Soon)</span><span class="mono">Course</span></a>
+        <a href="#founder-journey" class="cmd-item"><span>Founder — PelMach Private Limited</span><span class="mono">Venture</span></a>
+        <a href="#education" class="cmd-item"><span>Education &amp; Certifications</span><span class="mono">Academic</span></a>
+        <a href="#skills" class="cmd-item"><span>Skills &amp; Technical Matrix</span><span class="mono">Skills</span></a>
+        <a href="#innovation" class="cmd-item"><span>German Patent &amp; IEEE Publications</span><span class="mono">IP</span></a>
+        <button type="button" class="cmd-item" id="cmd-open-patent"><span>🔍 Open Official German Patent Proof Popup</span><span class="mono">Modal</span></button>
+        <a href="Abinash-Dash_UpdatedResume.pdf" download="Abinash_Dash_Resume.pdf" class="cmd-item"><span>↓ Download Updated Resume (PDF)</span><span class="mono">Action</span></a>
+        <button type="button" class="cmd-item" id="cmd-toggle-theme"><span>🌙 / ☀️ Toggle Dark / Light Mode</span><span class="mono">Theme</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST POPUP -->
+  <div id="toast" class="toast mono" role="status" aria-live="polite">
+    <span style="color:var(--ok);">✓</span>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <span>&copy; 2026 Abinash Dash &bull; Senior Discipline Engineer – Motor Control</span>
+
+      <div class="footer-telemetry mono">
+        <span class="viewer-live-pulse"></span>
+        <span>Live Viewers: <strong id="footer-live-viewers">3</strong></span>
+        <span class="viewer-sep"></span>
+        <span>Total Viewers: <strong id="footer-total-viewers">1,428</strong></span>
+      </div>
+
+      <div class="foot-btns">
+        <button type="button" id="replay-boot" class="foot-btn mono">Replay EV Intro</button>
+        <a href="#about" class="foot-btn mono">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* 1. Smart Image Fallbacks (Profile, Patent & PelMach Logo) */
+    const imgEl = document.getElementById('profile-img');
+    const fbEl = document.getElementById('photo-fallback');
+    const candidates = ['profile.jpg', 'profile.jpeg', 'profile.png', 'unnamed.jpg'];
+    let tryIdx = 0;
+    imgEl.addEventListener('error', () => {
+      tryIdx++;
+      if (tryIdx < candidates.length) imgEl.src = candidates[tryIdx];
+      else { imgEl.style.display = 'none'; fbEl.style.display = 'grid'; }
+    });
+
+    const patPreview = document.getElementById('patent-preview-img');
+    const patModalImg = document.getElementById('patent-modal-img');
+    const patCandidates = ['Patent.jpg', 'patent.jpg', 'Patent.png', 'patent.png', 'Patent.jpeg'];
+    let patIdx = 0;
+    patPreview.addEventListener('error', () => {
+      patIdx++;
+      if (patIdx < patCandidates.length) {
+        patPreview.src = patCandidates[patIdx];
+        patModalImg.src = patCandidates[patIdx];
+      }
+    });
+
+    const pelImg = document.getElementById('pelmach-logo-img');
+    const pelSvg = document.getElementById('pelmach-logo-svg');
+    const pelCandidates = [
+      'pelmach-logo.png', 'pelmach-logo.jpg', 'pelmach-logo.jpeg', 'pelmach-logo.webp',
+      'pelmach.png', 'pelmach.jpg', 'pelmach.jpeg',
+      'PelMach.png', 'PelMach.jpg', 'PelMach.jpeg',
+      'PelMach-Logo.png', 'PelMach_Logo.png', 'PelMach_Logo.jpg'
+    ];
+    let pelIdx = 0;
+    pelImg.addEventListener('load', () => {
+      pelImg.style.display = 'block';
+      pelSvg.style.display = 'none';
+    });
+    pelImg.addEventListener('error', () => {
+      pelIdx++;
+      if (pelIdx < pelCandidates.length) pelImg.src = pelCandidates[pelIdx];
+    });
+
+    /* 2. Toast Popup Helper */
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+    let toastTimer;
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    /* 3. Live Viewers & Total Viewers Telemetry */
+    (function initViewerTelemetry() {
+      const heroLive = document.getElementById('hero-live-viewers');
+      const heroTotal = document.getElementById('hero-total-viewers');
+      const footLive = document.getElementById('footer-live-viewers');
+      const footTotal = document.getElementById('footer-total-viewers');
+
+      const BASE_OFFSET = 1420;
+      let localStored = parseInt(localStorage.getItem('ad_portfolio_views') || '0', 10);
+      if (!sessionStorage.getItem('ad_counted_session')) {
+        localStored += 1;
+        localStorage.setItem('ad_portfolio_views', String(localStored));
+        sessionStorage.setItem('ad_counted_session', '1');
+      }
+
+      function renderTotal(val) {
+        const formatted = Number(val).toLocaleString('en-US');
+        heroTotal.textContent = formatted;
+        footTotal.textContent = formatted;
+      }
+
+      renderTotal(BASE_OFFSET + localStored);
+
+      const endpoint = sessionStorage.getItem('ad_api_counted')
+        ? 'https://api.counterapi.dev/v1/abinashdashengineer_github_io/portfolio/'
+        : 'https://api.counterapi.dev/v1/abinashdashengineer_github_io/portfolio/up';
+
+      fetch(endpoint)
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(data => {
+          if (data && typeof data.count === 'number') {
+            sessionStorage.setItem('ad_api_counted', '1');
+            renderTotal(BASE_OFFSET + data.count);
+          }
+        })
+        .catch(() => {});
+
+      let activePeers = 2 + (new Date().getMinutes() % 4);
+      function renderLive(n) {
+        const safe = Math.max(1, n);
+        heroLive.textContent = String(safe);
+        footLive.textContent = String(safe);
+      }
+      renderLive(activePeers);
+
+      setInterval(() => {
+        const delta = Math.random() > 0.55 ? (Math.random() > 0.5 ? 1 : -1) : 0;
+        activePeers = Math.min(9, Math.max(1, activePeers + delta));
+        renderLive(activePeers);
+      }, 9500);
+    })();
+
+    /* 4. Pictorial EV Powertrain Boot Sequence */
+    const bootScreen = document.getElementById('boot-screen');
+    const bootFill = document.getElementById('boot-fill');
+    const bootVolts = document.getElementById('boot-volts');
+    const bootSync = document.getElementById('boot-sync');
+    const bootSector = document.getElementById('boot-sector');
+    const bootMsg = document.getElementById('boot-msg');
+    const stages = [
+      'Energizing 3-Phase Stator Windings...',
+      'Synchronizing 800V DC-Link & SVPWM...',
+      'Locking Clarke-Park Torque Vector...',
+      'Drive Core Ready — Launching Portfolio'
+    ];
+    let bootRaf;
+
+    function closeBoot() {
+      cancelAnimationFrame(bootRaf);
+      bootScreen.classList.add('done');
+      sessionStorage.setItem('ad_booted_v5', '1');
+    }
+
+    function startBoot() {
+      bootScreen.classList.remove('done');
+      const start = performance.now();
+      const dur = 1650;
+
+      function frame(now) {
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const pct = Math.round(eased * 100);
+
+        bootFill.style.width = pct + '%';
+        bootVolts.textContent = Math.round(eased * 800);
+        bootSync.textContent = pct + '%';
+        bootSector.textContent = 'S' + ((Math.floor(p * 12) % 6) + 1);
+        bootMsg.textContent = stages[Math.min(Math.floor(p * stages.length), stages.length - 1)];
+
+        if (p < 1) bootRaf = requestAnimationFrame(frame);
+        else setTimeout(closeBoot, 180);
+      }
+      bootRaf = requestAnimationFrame(frame);
+    }
+
+    document.getElementById('boot-skip').addEventListener('click', closeBoot);
+    document.getElementById('replay-boot').addEventListener('click', startBoot);
+    if (sessionStorage.getItem('ad_booted_v5') === '1') closeBoot();
+    else startBoot();
+
+    /* 5. Dark / Light Mode Toggle */
+    const modeBtn = document.getElementById('mode-toggle');
+    const modeIcon = document.getElementById('mode-icon');
+    const modeLabel = document.getElementById('mode-label');
+
+    function toggleMode() {
+      const next = document.documentElement.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-mode', next);
+      modeIcon.textContent = next === 'dark' ? '🌙' : '☀️';
+      modeLabel.textContent = next === 'dark' ? 'Dark' : 'Light';
+      showToast('Switched to ' + (next === 'dark' ? 'Dark' : 'Light') + ' mode');
+    }
+    modeBtn.addEventListener('click', toggleMode);
+
+    /* 6. Mega-Dropdown & Mobile Drawer */
+    const exploreDropdown = document.getElementById('explore-dropdown');
+    const dropdownTrigger = document.getElementById('dropdown-trigger');
+    const navMenu = document.getElementById('nav-menu');
+
+    dropdownTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = exploreDropdown.classList.toggle('open');
+      dropdownTrigger.setAttribute('aria-expanded', open);
+    });
+
+    document.getElementById('menu-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      navMenu.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!exploreDropdown.contains(e.target)) {
+        exploreDropdown.classList.remove('open');
+        dropdownTrigger.setAttribute('aria-expanded', 'false');
+      }
+      if (!navMenu.contains(e.target) && e.target.id !== 'menu-btn') {
+        navMenu.classList.remove('open');
+      }
+    });
+
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+      exploreDropdown.classList.remove('open');
+    }));
+
+    /* 7. Scroll Progress & Scroll-Spy */
+    const scrollBar = document.getElementById('scroll-bar');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.width = max > 0 ? ((window.scrollY / max) * 100) + '%' : '0%';
+    }, { passive: true });
+
+    const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+    const dockLinks = document.querySelectorAll('.dock-link');
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = '#' + e.target.id;
+          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+          dockLinks.forEach(d => d.classList.toggle('active', d.dataset.dock === id));
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+
+    /* 8. Scroll Reveal Animation */
+    const revObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+    /* 9. Work Experience Tabs & Mobile Accordion Compactness */
+    const expLayout = document.getElementById('exp-layout');
+    const expModeBtn = document.getElementById('exp-mode-btn');
+    document.querySelectorAll('.exp-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        expLayout.classList.remove('all-open');
+        expModeBtn.textContent = 'Show Full Timeline';
+        document.querySelectorAll('.exp-tab').forEach(t => t.classList.toggle('active', t === tab));
+        document.querySelectorAll('.exp-panel').forEach(p => p.classList.toggle('active', p.dataset.expPanel === tab.dataset.target));
+      });
+    });
+    expModeBtn.addEventListener('click', () => {
+      const open = expLayout.classList.toggle('all-open');
+      expModeBtn.textContent = open ? 'Tabbed View' : 'Show Full Timeline';
+    });
+
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      document.querySelectorAll('.exp-panel:not(.active) .exp-accordion').forEach((acc, idx) => {
+        if (idx > 0) acc.removeAttribute('open');
+      });
+    }
+
+    /* 10. Separate Skills & Publications Filter Tabs */
+    const skillTabs = document.querySelectorAll('[data-sfilter]');
+    const skillCards = document.querySelectorAll('[data-scat]');
+    function filterSkills(f) {
+      skillTabs.forEach(b => b.classList.toggle('active', b.dataset.sfilter === f));
+      skillCards.forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.scat === f) ? 'block' : 'none';
+      });
+    }
+    skillTabs.forEach(btn => btn.addEventListener('click', () => filterSkills(btn.dataset.sfilter)));
+    if (window.matchMedia('(max-width: 640px)').matches) filterSkills('motor');
+
+    const pubsSubGrid = document.getElementById('pubs-sub-grid');
+    document.querySelectorAll('[data-pfilter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-pfilter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.pfilter;
+        document.querySelectorAll('[data-pcat]').forEach(c => {
+          const isPatentHero = c.classList.contains('patent-hero-card');
+          const show = (f === 'all' || c.dataset.pcat === f);
+          c.style.display = show ? (isPatentHero ? 'grid' : 'flex') : 'none';
+        });
+        if (pubsSubGrid) pubsSubGrid.style.display = (f === 'ip') ? 'none' : '';
+      });
+    });
+
+    /* 11. Patent Proof Modal */
+    const patentModal = document.getElementById('patent-modal');
+    const openPatent = () => patentModal.classList.add('open');
+    const closePatent = () => patentModal.classList.remove('open');
+    document.getElementById('open-patent-btn').addEventListener('click', openPatent);
+    document.getElementById('patent-thumb-trigger').addEventListener('click', openPatent);
+    document.getElementById('kpi-patent-trigger').addEventListener('click', openPatent);
+    document.getElementById('close-patent-btn').addEventListener('click', closePatent);
+    patentModal.addEventListener('click', e => { if (e.target === patentModal) closePatent(); });
+
+    /* 12. Quick Navigation Command Palette Popup (⌘K / Ctrl+K) */
+    const cmdModal = document.getElementById('cmd-modal');
+    const cmdInput = document.getElementById('cmd-input');
+    const cmdItems = document.querySelectorAll('.cmd-item');
+    const openCmd = () => {
+      cmdModal.classList.add('open');
+      cmdInput.value = '';
+      cmdItems.forEach(i => i.style.display = 'flex');
+      setTimeout(() => cmdInput.focus(), 60);
+    };
+    const closeCmd = () => cmdModal.classList.remove('open');
+
+    document.getElementById('open-cmd-btn').addEventListener('click', openCmd);
+    document.getElementById('close-cmd-btn').addEventListener('click', closeCmd);
+    cmdModal.addEventListener('click', e => { if (e.target === cmdModal) closeCmd(); });
+    cmdInput.addEventListener('input', () => {
+      const q = cmdInput.value.toLowerCase().trim();
+      cmdItems.forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    });
+    cmdItems.forEach(item => item.addEventListener('click', closeCmd));
+    document.getElementById('cmd-open-patent').addEventListener('click', openPatent);
+    document.getElementById('cmd-toggle-theme').addEventListener('click', toggleMode);
+
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        cmdModal.classList.contains('open') ? closeCmd() : openCmd();
+      }
+      if (e.key === 'Escape') {
+        closePatent();
+        closeCmd();
+      }
+    });
+
+    /* 13. Copy Email, Course Early-Access Notification & Mailto Contact Form */
+    document.getElementById('copy-btn').addEventListener('click', () => {
+      navigator.clipboard.writeText('abinash.dash.job@gmail.com').then(() => {
+        showToast('Email copied: abinash.dash.job@gmail.com');
+      });
+    });
+
+    document.getElementById('course-waitlist-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const subscriber = document.getElementById('course-email').value.trim();
+      const subject = encodeURIComponent('Early Access Waitlist — PMSM FOC Modelling Course');
+      const body = encodeURIComponent(`Hi Abinash,\n\nPlease notify me when the PMSM FOC Modelling Course launches.\n\nSubscriber Email: ${subscriber}\n`);
+      window.location.href = `mailto:abinash.dash.job@gmail.com?subject=${subject}&body=${body}`;
+      showToast('Opening email app to join course waitlist');
+      e.target.reset();
+    });
+
+    document.getElementById('contact-mail-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cf-name').value.trim();
+      const email = document.getElementById('cf-email').value.trim();
+      const subjectRaw = document.getElementById('cf-subject').value.trim();
+      const message = document.getElementById('cf-message').value.trim();
+
+      const subject = encodeURIComponent(`${subjectRaw} — via Portfolio (${name})`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+      window.location.href = `mailto:abinash.dash.job@gmail.com?subject=${subject}&body=${body}`;
+      showToast('Opening your email app...');
+    });
+  </script>
+</body>
+</html>
