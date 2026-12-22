@@ -1,0 +1,3008 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Abinash Dash Academy — Verified Engineer Login, Email OTP Security, Free EV PMSM Course & Upcoming PMSM FOC Modelling Course." />
+  <title>Abinash Dash Academy — Login & Courses | Abinash Dash</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EAD%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Official Razorpay Payment Gateway SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+
+  <style>
+    :root,
+    [data-mode="light"] {
+      --bg: #f4f6fa;
+      --bg-alt: #eaeff6;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --text: #0f172a;
+      --text-2: #334155;
+      --text-3: #64748b;
+      --accent: #1d4ed8;
+      --accent-light: #1d4ed8;
+      --accent-2: #0891b2;
+      --ok: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --accent-soft: rgba(29, 78, 216, 0.08);
+      --accent-border: rgba(29, 78, 216, 0.25);
+      --cyan-soft: rgba(8, 145, 178, 0.09);
+      --cyan-border: rgba(8, 145, 178, 0.26);
+      --ok-soft: rgba(5, 150, 105, 0.10);
+      --ok-border: rgba(5, 150, 105, 0.28);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.17);
+      --input-bg: #f8fafc;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow: 0 18px 46px -16px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 28px 68px -16px rgba(15, 23, 42, 0.22);
+    }
+
+    [data-mode="dark"] {
+      --bg: #050811;
+      --bg-alt: #090e1c;
+      --surface: #0d1324;
+      --surface-2: #131c33;
+      --nav-bg: rgba(5, 8, 17, 0.90);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --text-3: #8695ad;
+      --accent: #3b82f6;
+      --accent-light: #60a5fa;
+      --accent-2: #06b6d4;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --accent-soft: rgba(59, 130, 246, 0.13);
+      --accent-border: rgba(59, 130, 246, 0.34);
+      --cyan-soft: rgba(6, 182, 212, 0.13);
+      --cyan-border: rgba(6, 182, 212, 0.32);
+      --ok-soft: rgba(16, 185, 129, 0.13);
+      --ok-border: rgba(16, 185, 129, 0.32);
+      --border: rgba(148, 163, 184, 0.12);
+      --border-strong: rgba(148, 163, 184, 0.22);
+      --input-bg: rgba(5, 8, 17, 0.9);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
+      --shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.82);
+      --shadow-lg: 0 32px 80px -14px rgba(0, 0, 0, 0.92);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .hidden { display: none !important; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-light);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-2);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent-light); }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =========================================================
+       1. AUTHENTICATION VIEW (LOGIN, SIGN UP, EMAIL OTP & FORGOT PASS)
+    ========================================================== */
+    .auth-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+
+    .auth-layout {
+      width: 100%;
+      max-width: 1020px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .auth-showcase {
+      background: linear-gradient(155deg, var(--accent-soft), var(--surface-2));
+      padding: 36px 32px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .academy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-light);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    .auth-showcase h1 {
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 14px 0 10px;
+    }
+
+    .grad-txt {
+      background: linear-gradient(100deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .auth-showcase p { font-size: 0.89rem; color: var(--text-2); }
+
+    #auth-wave {
+      width: 100%;
+      height: 92px;
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .tier-preview-list { display: grid; gap: 10px; }
+
+    .tier-mini {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-free {
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: var(--accent-2);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Right Form Column */
+    .auth-form-panel {
+      padding: 32px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 9px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--accent-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .phone-group {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent-light);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      width: fit-content;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    .primary-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(95deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+    .primary-btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .demo-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      font-size: 0.7rem;
+      color: var(--text-3);
+    }
+    .demo-divider::before,
+    .demo-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .ghost-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ghost-btn:hover { border-color: var(--accent); color: var(--accent-light); }
+
+    .auth-error {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--danger);
+      min-height: 16px;
+    }
+
+    .auth-info-box {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 0.78rem;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    /* =========================================================
+       2. STUDENT DASHBOARD (FREE COURSE + COMING SOON)
+    ========================================================== */
+    .dashboard-stage {
+      flex: 1;
+      padding: 32px 0 56px;
+    }
+
+    .dash-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dash-banner h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .dash-banner p { font-size: 0.88rem; color: var(--text-2); margin-top: 3px; }
+
+    .dash-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .d-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      text-align: center;
+    }
+    .d-stat strong { display: block; font-size: 1.02rem; color: var(--accent-light); }
+    .d-stat span { font-size: 0.7rem; color: var(--text-3); }
+
+    .filter-bar { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+
+    .f-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .f-pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .course-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .course-card.coming-soon-card {
+      border-color: var(--cyan-border);
+      background: linear-gradient(170deg, var(--cyan-soft) 0%, var(--surface) 42%);
+    }
+
+    .c-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .c-price { font-size: 1.28rem; font-weight: 800; color: var(--text); }
+    .course-card h3 { font-size: 1.24rem; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+    .c-desc { font-size: 0.89rem; color: var(--text-2); margin-bottom: 16px; }
+
+    .module-list { display: grid; gap: 8px; }
+
+    .mod-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .mod-status { font-size: 0.7rem; font-weight: 700; color: var(--ok); white-space: nowrap; }
+
+    #foc-wave {
+      width: 100%;
+      height: 104px;
+      display: block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 16px;
+    }
+
+    .topic-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 6px; }
+    .topic-pills span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+
+    .c-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-free { background: var(--ok); color: #ffffff; }
+
+    .waitlist-row { display: flex; gap: 8px; }
+    .waitlist-input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+    .waitlist-input:focus { border-color: var(--accent); }
+
+    .waitlist-btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(95deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .gateway-caption {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.71rem;
+      color: var(--text-3);
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================
+       3. MODALS: WELCOME CELEBRATION, CHECKOUT, OFFICIAL RECEIPT & CLASSROOM
+    ========================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      max-height: 92dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-box.wide-box { max-width: 680px; }
+
+    .pay-header {
+      background: linear-gradient(110deg, #1e3a8a, #0891b2);
+      color: #ffffff;
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .pay-header h4 { font-size: 1.08rem; font-weight: 800; }
+    .pay-header p { font-size: 0.76rem; opacity: 0.9; margin-top: 2px; }
+
+    .close-x {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .pay-body {
+      padding: 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .order-summary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .order-summary strong { font-size: 1.15rem; color: var(--ok); }
+
+    .gateway-methods-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .gm-chip {
+      padding: 8px 6px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+
+    /* Official Tax / Enrollment Receipt Document Styling */
+    .receipt-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 22px;
+      font-size: 0.82rem;
+    }
+
+    .rcp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #1d4ed8;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .rcp-brand { font-size: 1.05rem; font-weight: 800; color: #0f172a; }
+    .rcp-sub { font-size: 0.72rem; color: #475569; }
+
+    .rcp-paid-stamp {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #dcfce7;
+      border: 1px solid #16a34a;
+      color: #15803d;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .rcp-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.76rem;
+    }
+
+    .rcp-meta-grid strong { display: block; color: #64748b; font-size: 0.67rem; text-transform: uppercase; }
+
+    .rcp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+    }
+
+    .rcp-table th {
+      background: #f1f5f9;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      color: #475569;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .rcp-table td {
+      padding: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .rcp-total-row td {
+      font-weight: 800;
+      background: #f8fafc;
+      border-top: 1.5px solid #94a3b8;
+    }
+
+    .congrats-letter {
+      background: var(--surface-2);
+      border-left: 3px solid var(--ok);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.84rem;
+      color: var(--text-2);
+      line-height: 1.62;
+    }
+
+    .congrats-letter strong { color: var(--text); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 6000;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      body:not([data-print-target="cert"]) #receipt-printable,
+      body:not([data-print-target="cert"]) #receipt-printable * { visibility: visible; }
+      body:not([data-print-target="cert"]) #receipt-printable { position: fixed; inset: 0; border: none; padding: 24px; }
+      body[data-print-target="cert"] #cert-printable,
+      body[data-print-target="cert"] #cert-printable * { visibility: visible; }
+      body[data-print-target="cert"] #cert-printable { position: fixed; inset: 16px; border: 3px solid #1d4ed8; padding: 32px; display: flex; flex-direction: column; justify-content: center; }
+    }
+
+    @media (max-width: 880px) {
+      .auth-layout,
+      .courses-grid { grid-template-columns: 1fr; }
+      .auth-showcase { border-right: none; border-bottom: 1px solid var(--border); padding: 24px 20px; }
+      .auth-form-panel { padding: 24px 20px; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner { padding: 0 14px; height: 58px; }
+      .brand span:last-child { font-size: 0.88rem; }
+      .row-2, .rcp-meta-grid { grid-template-columns: 1fr; }
+      .phone-group { grid-template-columns: 118px minmax(0, 1fr); }
+      .dash-banner, .course-card { padding: 18px; }
+      .waitlist-row { flex-direction: column; }
+      .waitlist-btn { width: 100%; min-height: 44px; }
+      .toast { left: 14px; right: 14px; bottom: 16px; text-align: center; }
+    }
+
+    /* Mobile-First Classroom & LMS Embed Polish */
+    .lms-iframe-frame {
+      width: 100%;
+      height: min(76vh, 740px);
+      min-height: 520px;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      background: #070d19;
+    }
+    .classroom-sessions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .modal-backdrop {
+        padding: 8px;
+      }
+      #player-modal .modal-box.wide-box {
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: 96dvh;
+        border-radius: 16px;
+      }
+      #player-modal .pay-header {
+        padding: 14px 16px;
+      }
+      #player-modal .pay-body {
+        padding: 12px;
+        gap: 10px;
+      }
+      .classroom-sessions-grid {
+        grid-template-columns: 1fr;
+      }
+      .classroom-sessions-grid .mod-row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .lms-iframe-frame {
+        height: 78dvh;
+        min-height: 500px;
+        border-radius: 12px;
+      }
+      #embedded-lms-section {
+        padding: 12px !important;
+        margin-top: 16px !important;
+        border-radius: 16px !important;
+      }
+      .filter-bar {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .f-pill {
+        flex-shrink: 0;
+      }
+    }
+
+
+    /* Mobile Navbar & Layout Hardening (No Sidelining, No Misalignment) */
+    .mobile-lms-notice {
+      display: none;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--accent-border);
+      text-align: center;
+      gap: 10px;
+      flex-direction: column;
+      align-items: center;
+    }
+    .mobile-lms-notice strong {
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+    .mobile-lms-notice p {
+      font-size: 0.84rem;
+      color: var(--text-2);
+      max-width: 440px;
+    }
+    .cert-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border: 3px solid #1d4ed8;
+      border-radius: 16px;
+      padding: 26px 24px;
+      position: relative;
+      text-align: center;
+    }
+    .cert-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .cert-recipient {
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      font-weight: 800;
+      color: #0f172a;
+      margin: 8px 0;
+      border-bottom: 2px solid #cbd5e1;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+    .cert-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.74rem;
+      color: #475569;
+      text-align: left;
+    }
+    @media (max-width: 768px) {
+      .topbar-inner {
+        height: auto;
+        min-height: 58px;
+        padding: 10px 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      .brand {
+        width: 100%;
+        justify-content: center;
+        font-size: 0.92rem;
+      }
+      .top-actions {
+        width: 100%;
+        justify-content: center;
+        gap: 6px;
+      }
+      .pill-btn, .user-chip {
+        padding: 6px 9px;
+        font-size: 0.69rem;
+      }
+      .container {
+        padding: 0 12px;
+      }
+      .dash-banner {
+        padding: 16px;
+        text-align: center;
+        justify-content: center;
+      }
+      .dash-banner h2, .dash-banner p, .dash-role-kicker {
+        text-align: center;
+      }
+      .dash-stats {
+        width: 100%;
+        justify-content: center;
+      }
+      .filter-bar {
+        justify-content: flex-start;
+        gap: 6px;
+      }
+      .course-card h3 {
+        font-size: 1.08rem;
+      }
+      .c-desc {
+        font-size: 0.84rem;
+      }
+      .mod-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      .mobile-lms-notice {
+        display: flex;
+      }
+      .lms-iframe-frame,
+      #embedded-lms-section .lms-iframe-frame,
+      #player-modal .lms-iframe-frame {
+        display: none !important;
+      }
+      .cert-sheet {
+        padding: 18px 14px;
+      }
+      .cert-meta-row {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+
+    @media (max-width: 768px) {
+      .mobile-hide-lms-link {
+        display: none !important;
+      }
+    }
+
+
+    @media (max-width: 768px) {
+      #auth-wave { height: 84px !important; min-height: 84px; width: 100%; display: block; }
+      #foc-wave { height: 96px !important; min-height: 96px; width: 100%; display: block; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge mono">AD</span>
+        <span>Abinash <span style="color:var(--accent);">Dash</span> &bull; Academy</span>
+      </a>
+
+      <div class="top-actions">
+        <div id="nav-user-chip" class="user-chip mono hidden">
+          <span>●</span>
+          <span id="nav-user-name">Learner</span>
+        </div>
+        <button type="button" id="view-receipt-nav-btn" class="pill-btn mono hidden">🧾 Receipt</button>
+        <button type="button" id="view-cert-nav-btn" class="pill-btn mono hidden">🎓 Certificate</button>
+        <button type="button" id="logout-btn" class="pill-btn mono hidden">Logout</button>
+        <button type="button" id="theme-btn" class="pill-btn mono">☀️ Light</button>
+        <a href="index.html" class="pill-btn mono">← Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       VIEW 1: AUTHENTICATION PORTAL (LOGIN / SIGN UP / EMAIL OTP / FORGOT PASSWORD)
+  ========================================================== -->
+  <main id="auth-view" class="auth-stage">
+    <div class="auth-layout">
+      <!-- Left Academy Overview -->
+      <div class="auth-showcase">
+        <div>
+          <div class="academy-pill mono">
+            <span class="pulse-dot"></span>
+            <span>Abinash Dash Academy</span>
+          </div>
+          <h1>Master <span class="grad-txt">EV Motor Control</span> &amp; FOC Engineering</h1>
+          <p>
+            Verified engineering portal with Email OTP security, instant official enrollment receipts, and Tier-1 automotive PMSM control training.
+          </p>
+        </div>
+
+        <canvas id="auth-wave" aria-hidden="true"></canvas>
+
+        <div class="tier-preview-list">
+          <div class="tier-mini">
+            <span>Foundations of EV PMSM &amp; Clarke-Park</span>
+            <span class="badge-free mono">FREE COURSE</span>
+          </div>
+          <div class="tier-mini">
+            <span>PMSM FOC Modelling Course</span>
+            <span class="badge-soon mono">COMING SOON</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Dynamic Auth Forms -->
+      <div class="auth-form-panel">
+        <div id="auth-tabs-bar" class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tab-login">Sign In</button>
+          <button type="button" class="auth-tab" id="tab-signup">Sign Up</button>
+        </div>
+
+        <!-- 1A. SIGN IN FORM (USER ID = EMAIL ID) -->
+        <form id="login-form" class="form-stack">
+          <div class="field">
+            <label for="login-email">User ID (Email Address)</label>
+            <input type="email" id="login-email" placeholder="engineer@company.com" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label for="login-pass">Password</label>
+              <button type="button" id="open-forgot-btn" class="link-btn">Forgot Password?</button>
+            </div>
+            <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password" required />
+          </div>
+          <div id="login-err" class="auth-error"></div>
+          <button type="submit" id="login-submit-btn" class="primary-btn">Sign In to Academy →</button>
+        </form>
+
+        <!-- 1B. SIGN UP FORM (CONFIRM EMAIL, CONFIRM PASSWORD & COUNTRY CODE MOBILE) -->
+        <form id="signup-form" class="form-stack hidden">
+          <div class="field">
+            <label for="su-name">Full Name</label>
+            <input type="text" id="su-name" placeholder="e.g., Abinash Dash" autocomplete="name" required />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="su-email">Email Address (User ID)</label>
+              <input type="email" id="su-email" placeholder="you@domain.com" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="su-email-confirm">Confirm Email Address</label>
+              <input type="email" id="su-email-confirm" placeholder="Re-enter email" autocomplete="off" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="su-phone">Mobile Number</label>
+            <div class="phone-group">
+              <select id="su-country" aria-label="Country Code">
+                <option value="+91" selected>🇮🇳 +91 (IN)</option>
+                <option value="+49">🇩🇪 +49 (DE)</option>
+                <option value="+1">🇺🇸 +1 (US/CA)</option>
+                <option value="+44">🇬🇧 +44 (UK)</option>
+                <option value="+33">🇫🇷 +33 (FR)</option>
+                <option value="+81">🇯🇵 +81 (JP)</option>
+                <option value="+82">🇰🇷 +82 (KR)</option>
+                <option value="+65">🇸🇬 +65 (SG)</option>
+                <option value="+971">🇦🇪 +971 (UAE)</option>
+                <option value="+61">🇦🇺 +61 (AU)</option>
+                <option value="+46">🇸🇪 +46 (SE)</option>
+                <option value="+39">🇮🇹 +39 (IT)</option>
+                <option value="+31">🇳🇱 +31 (NL)</option>
+                <option value="+41">🇨🇭 +41 (CH)</option>
+              </select>
+              <input type="tel" id="su-phone" placeholder="9876543210" pattern="[0-9]{6,15}" title="Enter 6 to 15 digits without spaces" required />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="su-pass">Create Password</label>
+              <input type="password" id="su-pass" placeholder="Min. 6 characters" minlength="6" autocomplete="new-password" required />
+            </div>
+            <div class="field">
+              <label for="su-pass-confirm">Confirm Password</label>
+              <input type="password" id="su-pass-confirm" placeholder="Re-enter password" minlength="6" autocomplete="new-password" required />
+            </div>
+          </div>
+
+          <div id="signup-err" class="auth-error"></div>
+          <button type="submit" id="signup-submit-btn" class="primary-btn">Send Email OTP →</button>
+        </form>
+
+        <!-- 1C. MANDATORY EMAIL OTP VERIFICATION STEP -->
+        <form id="otp-verify-form" class="form-stack hidden">
+          <div class="auth-info-box">
+            <strong>Mandatory Email Verification</strong><br />
+            Enter the 6-digit verification code dispatched to <strong id="otp-target-email"></strong>.
+          </div>
+
+          <div class="field">
+            <label for="input-email-otp">Email OTP (6 Digits)</label>
+            <input type="text" id="input-email-otp" class="mono" placeholder="Enter 6-digit Email OTP" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" required />
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <button type="button" id="resend-otp-btn" class="link-btn">Resend Email OTP</button>
+            <button type="button" id="back-to-signup-btn" class="link-btn" style="color:var(--text-3);">← Edit Details</button>
+          </div>
+
+          <div id="otp-err" class="auth-error"></div>
+          <button type="submit" id="verify-otp-btn" class="primary-btn">Verify Email OTP &amp; Activate Account →</button>
+        </form>
+
+        <!-- 1D. FORGOT PASSWORD RECOVERY FLOW (VIA REGISTERED EMAIL USER ID) -->
+        <div id="forgot-flow-wrap" class="form-stack hidden">
+          <div class="auth-info-box">
+            <strong>Password Recovery</strong><br />
+            Enter your registered <strong>Email ID (User ID)</strong> to receive a 6-digit password reset OTP.
+          </div>
+
+          <form id="forgot-req-form" class="form-stack">
+            <div class="field">
+              <label for="fp-email">Registered User ID (Email Address)</label>
+              <input type="email" id="fp-email" placeholder="engineer@company.com" required />
+            </div>
+            <div id="fp-req-err" class="auth-error"></div>
+            <button type="submit" id="fp-send-btn" class="primary-btn">Send Password Reset OTP →</button>
+          </form>
+
+          <form id="forgot-reset-form" class="form-stack hidden">
+            <div class="field">
+              <label for="fp-otp">6-Digit Email Reset OTP</label>
+              <input type="text" id="fp-otp" class="mono" placeholder="Enter 6-digit OTP" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" required />
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="fp-new-pass">New Password</label>
+                <input type="password" id="fp-new-pass" placeholder="Min. 6 characters" minlength="6" required />
+              </div>
+              <div class="field">
+                <label for="fp-new-pass-confirm">Confirm New Password</label>
+                <input type="password" id="fp-new-pass-confirm" placeholder="Re-enter password" minlength="6" required />
+              </div>
+            </div>
+            <div id="fp-reset-err" class="auth-error"></div>
+            <button type="submit" class="primary-btn">Reset Password &amp; Sign In →</button>
+          </form>
+
+          <button type="button" id="cancel-forgot-btn" class="link-btn" style="color:var(--text-3);">← Back to Sign In</button>
+        </div>
+
+        <div id="guest-divider-wrap">
+          <div class="demo-divider mono">OR EXPLORE AS GUEST</div>
+          <button type="button" id="guest-login-btn" class="ghost-btn mono">Continue as Guest User (No Email / Receipt)</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: AUTHENTICATED ACADEMY DASHBOARD
+  ========================================================== -->
+  <section id="dashboard-view" class="dashboard-stage hidden">
+    <div class="container">
+      <div class="dash-banner">
+        <div>
+          <span id="dash-role-kicker" class="mono" style="font-size:0.72rem;color:var(--accent);font-weight:800;">VERIFIED LEARNER DASHBOARD</span>
+          <h2>Welcome, <span id="dash-welcome-name" class="grad-txt">Engineer</span></h2>
+          <p id="dash-sub-line">Enroll in the Free EV PMSM starter course or register for early access to the upcoming flagship PMSM FOC Modelling Course.</p>
+        </div>
+
+        <div class="dash-stats mono">
+          <div class="d-stat">
+            <strong id="stat-enrolled-count">0 / 1</strong>
+            <span>Active Course</span>
+          </div>
+          <div class="d-stat">
+            <strong id="stat-plan-badge">VERIFIED</strong>
+            <span>Account Tier</span>
+          </div>
+          <div class="d-stat">
+            <strong id="stat-completion-pct">0%</strong>
+            <span>Completion</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="f-pill active" data-cfilter="all">All Tracks (2)</button>
+        <button type="button" class="f-pill" data-cfilter="free">Free Course (1)</button>
+        <button type="button" class="f-pill" data-cfilter="upcoming">Coming Soon (1)</button>
+        <button type="button" class="f-pill" data-cfilter="lms">LMS Player Tab</button>
+      </div>
+
+      <div class="courses-grid">
+        <!-- 1. ACTIVE FREE COURSE -->
+        <article class="course-card" data-ctype="free">
+          <div>
+            <div class="c-top-meta">
+              <span class="badge-free mono">FREE COURSE &bull; INSTANT ACCESS</span>
+              <span class="c-price mono">₹0.00</span>
+            </div>
+
+            <h3>Foundations of EV PMSM Control &amp; Reference Frames</h3>
+            <p class="c-desc">
+              Starter engineering track covering 3-phase stator magnetic fields, Clarke (abc → αβ) and Park (αβ → dq0) math, and interactive vector visualization.
+            </p>
+
+            <div class="module-list">
+              <div class="mod-row">
+                <span>01. 3-Phase PMSM Rotating MMF Fundamentals</span>
+                <span class="mod-status mono">● Free</span>
+              </div>
+              <div class="mod-row">
+                <span>02. Amplitude-Invariant Clarke &amp; Park Transforms</span>
+                <span class="mod-status mono">● Free</span>
+              </div>
+              <div class="mod-row">
+                <span>03. Hands-On Rotor Electrical Angle (θe) Lab</span>
+                <span class="mod-status mono">● Free</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="c-footer">
+            <button type="button" id="free-action-btn" class="primary-btn btn-free">
+              Enroll Free via Checkout (₹0) →
+            </button>
+            <div class="gateway-caption mono" id="free-card-caption">
+              <span>✓ Official Email Receipt &amp; Instant Classroom Unlock</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. PRESERVED "PMSM FOC MODELLING COURSE — COMING SOON" -->
+        <article class="course-card coming-soon-card" data-ctype="upcoming">
+          <div>
+            <div class="c-top-meta">
+              <span class="badge-soon mono">
+                <span class="pulse-dot"></span>
+                <span>Course Coming Soon</span>
+              </span>
+              <span class="mono" style="font-size:0.74rem;color:var(--text-3);font-weight:700;">FLAGSHIP TRACK</span>
+            </div>
+
+            <canvas id="foc-wave" aria-hidden="true"></canvas>
+
+            <h3>PMSM <span class="grad-txt">FOC Modelling</span> Course</h3>
+            <p class="c-desc">
+              Practical, model-based motor control from d-q machine equations &amp; MATLAB/Simulink simulation to SVPWM and Embedded C readiness.
+            </p>
+
+            <div class="topic-pills mono">
+              <span>d-q Plant Model</span>
+              <span>Clarke &amp; Park</span>
+              <span>PI Tuning &amp; SVPWM</span>
+              <span>Simulink → Embedded C</span>
+            </div>
+          </div>
+
+          <div class="c-footer">
+            <form id="waitlist-form" class="waitlist-row">
+              <input type="email" id="wl-email" class="waitlist-input" placeholder="Enter your email for launch update..." required />
+              <button type="submit" class="waitlist-btn">Notify Me →</button>
+            </form>
+            <div class="gateway-caption mono">
+              <span>🔔 Priority Cohort Launch Notification</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- DEDICATED EMBEDDED LMS TAB SECTION (MOBILE-SAFE IFRAME + NEW TAB) -->
+      <div id="embedded-lms-section" class="course-card hidden" style="margin-top:24px;padding:20px;">
+        <div class="c-top-meta" style="margin-bottom:4px;">
+          <div>
+            <span class="badge-free mono">SESSIONS 01 &amp; 02 COMBINED • LMS MASTERCLASS</span>
+            <h3 style="margin-top:8px;">3-Phase PMSM Rotating MMF Fundamentals (15:00)</h3>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="pmsm_mmf_lecture_player.html" target="_blank" rel="noopener noreferrer" class="pill-btn mono mobile-hide-lms-link">↗ Open in New Tab</a>
+          </div>
+        </div>
+        <div class="mobile-lms-notice">
+          <strong>📱 LMS Player Disabled on Mobile</strong>
+          <p>For the best interactive vector visuals, equations, and narration sync, please watch the LMS lecture on a <strong>Desktop</strong> browser. You can still track your unique Certificate ID below once 100% completed.</p>
+          <button type="button" id="mobile-open-cert-btn" class="pill-btn mono hidden">🎓 Open Certificate Portal</button>
+        </div>
+        <iframe id="embedded-lms-iframe" src="pmsm_mmf_lecture_player.html" title="Abinash Dash Academy Embedded LMS Lecture" class="lms-iframe-frame" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODAL 1: GRAND WELCOME CONFIRMATION ON SIGN IN
+  ========================================================== -->
+  <div id="welcome-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Welcome to Abinash Dash Academy">
+    <div class="modal-box wide-box">
+      <div class="pay-header">
+        <div>
+          <span class="mono" style="font-size:0.7rem;opacity:0.92;">⚡ EXECUTIVE ENGINEERING PORTAL</span>
+          <h4>Welcome to Abinash Dash Academy!</h4>
+          <p id="welcome-user-sub">Authenticated Session Active</p>
+        </div>
+        <button type="button" id="close-welcome-btn" class="close-x" aria-label="Close">✕</button>
+      </div>
+
+      <div class="pay-body">
+        <div class="congrats-letter" style="border-left-color:var(--accent);">
+          <p style="margin-bottom:10px;">
+            <strong id="welcome-salutation">Dear Engineer,</strong>
+          </p>
+          <p style="margin-bottom:10px;">
+            Welcome to <strong>Abinash Dash Academy</strong> — an uncompromising, industry-grade learning ecosystem where textbook electrical equations transform into real-world <strong>800 V automotive traction inverter mastery</strong>! You have stepped into a high-precision engineering hub built directly from Tier-1 EV powertrain R&amp;D, published German Patent innovation, and hands-on Infineon AURIX motor-control execution.
+          </p>
+          <p>
+            <strong>🚀 Spotlight — Upcoming Flagship Release:</strong> Get ready for our landmark <strong>PMSM FOC Modelling Course</strong> launching soon! You will build complete closed-loop Permanent Magnet Synchronous Machine (PMSM) Field-Oriented Control architectures from scratch — mastering d-q plant physics, analytical PI current/speed loop tuning, Min-Max Space Vector PWM (+15% bus utilization), dead-time compensation, and production-ready Embedded C deployment.
+          </p>
+        </div>
+
+        <button type="button" id="enter-dash-from-welcome" class="primary-btn">
+          Explore My Academy Dashboard →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: INTEGRATED CHECKOUT GATEWAY (₹0 FREE ENROLLMENT)
+  ========================================================== -->
+  <div id="payment-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Enrollment Checkout">
+    <div class="modal-box">
+      <div class="pay-header">
+        <div>
+          <span class="mono" style="font-size:0.68rem;opacity:0.9;">ABINASH DASH ACADEMY &bull; CHECKOUT</span>
+          <h4>Foundations of EV PMSM Control</h4>
+          <p id="pay-user-email">Learner Checkout</p>
+        </div>
+        <button type="button" id="close-pay-btn" class="close-x" aria-label="Close">✕</button>
+      </div>
+
+      <form id="gateway-checkout-form" class="pay-body">
+        <div class="order-summary">
+          <div>
+            <span class="mono" style="font-size:0.68rem;color:var(--text-3);display:block;">NET PAYABLE AMOUNT</span>
+            <span style="font-size:0.84rem;font-weight:700;">Free Course Fee Waiver (100% Scholarship)</span>
+          </div>
+          <strong class="mono">₹0.00</strong>
+        </div>
+
+        <div>
+          <span class="mono" style="font-size:0.68rem;color:var(--text-3);display:block;margin-bottom:8px;">GATEWAY VERIFICATION &amp; RECEIPT DISPATCH</span>
+          <div class="gateway-methods-preview mono">
+            <div class="gm-chip">✓ ₹0 Fee Waiver</div>
+            <div class="gm-chip">Tax/Fee Receipt</div>
+            <div class="gm-chip">Email Dispatch</div>
+          </div>
+        </div>
+
+        <button type="submit" id="confirm-pay-btn" class="primary-btn btn-free">
+          Complete Enrollment →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: OFFICIAL ENROLLMENT RECEIPT & CONGRATULATIONS LETTER
+       (Shown & Emailed ONLY for Registered Users — Skipped for Guests!)
+  ========================================================== -->
+  <div id="receipt-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Official Enrollment Receipt">
+    <div class="modal-box wide-box">
+      <div class="pay-header">
+        <div>
+          <span class="mono" style="font-size:0.68rem;opacity:0.92;">✓ ENROLLMENT CONFIRMED &bull; RECEIPT ISSUED</span>
+          <h4>Congratulations on Your Enrollment!</h4>
+          <p id="rcp-dispatch-status">Official receipt dispatched to your registered email address.</p>
+        </div>
+        <button type="button" id="close-rcp-btn" class="close-x" aria-label="Close">✕</button>
+      </div>
+
+      <div class="pay-body">
+        <!-- Professional Congratulatory Message -->
+        <div class="congrats-letter">
+          <p style="margin-bottom:8px;"><strong id="congrats-dear-name">Dear Abinash,</strong></p>
+          <p style="margin-bottom:8px;">
+            Congratulations on officially enrolling in <strong>Foundations of EV PMSM Control &amp; Reference Frames</strong> at <strong>Abinash Dash Academy</strong>! Your seat is now active with lifetime access.
+          </p>
+          <p>
+            Please find your official enrollment receipt below (a copy has also been transmitted to your registered email ID). Wishing you an insightful journey mastering three-phase electromagnetic control and synchronous reference-frame transformations.
+          </p>
+        </div>
+
+        <!-- Authentic Printable Online Course Tax/Fee Receipt -->
+        <div id="receipt-printable" class="receipt-sheet">
+          <div class="rcp-top">
+            <div>
+              <div class="rcp-brand">ABINASH DASH ACADEMY</div>
+              <div class="rcp-sub">Powered by PelMach Private Limited &bull; Bengaluru, Karnataka, India</div>
+              <div class="rcp-sub mono">Portal: abinashdashengineer.github.io/course.html</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="rcp-paid-stamp mono">PAID / FEE WAIVED (₹0.00)</span>
+              <div class="rcp-sub mono" style="margin-top:6px;" id="rcp-no-txt">Receipt #: INV-ADA-2026-0001</div>
+              <div class="rcp-sub mono" id="rcp-date-txt">Date: —</div>
+            </div>
+          </div>
+
+          <div class="rcp-meta-grid">
+            <div>
+              <strong>Billed To (Learner)</strong>
+              <div id="rcp-bill-name" style="font-weight:700;">—</div>
+              <div id="rcp-bill-email" class="mono" style="font-size:0.72rem;color:#334155;">—</div>
+              <div id="rcp-bill-phone" class="mono" style="font-size:0.72rem;color:#334155;">—</div>
+            </div>
+            <div>
+              <strong>Payment &amp; Transaction Details</strong>
+              <div>Payment Mode: <span class="mono">Academy Scholarship / ₹0 Gateway</span></div>
+              <div>Transaction Ref: <span class="mono" id="rcp-txn-id">—</span></div>
+              <div>SAC / Service Code: <span class="mono">999293 (Technical e-Learning)</span></div>
+            </div>
+          </div>
+
+          <table class="rcp-table">
+            <thead>
+              <tr>
+                <th>Course Description</th>
+                <th>Access Validity</th>
+                <th style="text-align:right;">Fee (INR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Foundations of EV PMSM Control &amp; Reference Frames</strong><br />
+                  <span style="font-size:0.71rem;color:#64748b;">Modules 01–03 • Rotating MMF, Clarke-Park Matrices &amp; Rotor Angle Lab</span>
+                </td>
+                <td>Lifetime</td>
+                <td class="mono" style="text-align:right;">₹999.00</td>
+              </tr>
+              <tr>
+                <td>Academy 100% Foundational Scholarship Waiver</td>
+                <td>Applied</td>
+                <td class="mono" style="text-align:right;color:#15803d;">- ₹999.00</td>
+              </tr>
+              <tr>
+                <td>Applicable Taxes (GST @ 18% on Net Payable)</td>
+                <td>—</td>
+                <td class="mono" style="text-align:right;">₹0.00</td>
+              </tr>
+              <tr class="rcp-total-row">
+                <td colspan="2">Total Amount Paid</td>
+                <td class="mono" style="text-align:right;">₹0.00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;color:#64748b;flex-wrap:wrap;gap:8px;">
+            <span>Computer-generated official enrollment receipt — no physical signature required.</span>
+            <span class="mono">Authorized Signatory • Abinash Dash Academy</span>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <button type="button" id="print-rcp-btn" class="ghost-btn mono">🖨️ Download / Print PDF Receipt</button>
+          <button type="button" id="launch-from-rcp-btn" class="primary-btn btn-free">▶ Enter Classroom →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: COURSE CLASSROOM MODAL (SESSIONS 1-2 -> LMS, SESSION 3 -> AVAILABLE SOON)
+  ========================================================== -->
+  <div id="player-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Course Classroom">
+    <div class="modal-box wide-box" style="max-width:min(1260px,96vw);width:100%;">
+      <div class="pay-header">
+        <div>
+          <span class="mono" style="font-size:0.68rem;opacity:0.9;">FREE TRACK CLASSROOM</span>
+          <h4>Foundations of EV PMSM Control &amp; Reference Frames</h4>
+          <p id="player-receipt">Active Session</p>
+        </div>
+        <button type="button" id="close-player-btn" class="close-x" aria-label="Close">✕</button>
+      </div>
+
+      <div class="pay-body" style="gap:14px;">
+        <div id="classroom-sessions-bar" class="classroom-sessions-grid"></div>
+        <div id="classroom-soon-banner" class="auth-info-box hidden" style="text-align:center;padding:18px;">
+          <strong>Session 03 — Available Soon</strong><br />
+          Hands-On Rotor Electrical Angle (θe) Lab is currently being finalized for the free classroom track. Sessions 01 &amp; 02 remain active in the LMS player below.
+        </div>
+        <div class="mobile-lms-notice">
+          <strong>📱 LMS Player Disabled on Mobile</strong>
+          <p>Please watch this interactive LMS classroom in the <strong>Desktop version</strong> for the best experience. Your unique Certificate ID link works on both desktop and mobile after 100% completion.</p>
+        </div>
+        <iframe id="lms-player-iframe" src="pmsm_mmf_lecture_player.html" title="3-Phase PMSM Rotating MMF LMS Lecture" class="lms-iframe-frame" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 5: UNIQUE-ID VERIFIED COURSE COMPLETION CERTIFICATE
+  ========================================================== -->
+  <div id="certificate-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Course Completion Certificate">
+    <div class="modal-box wide-box">
+      <div class="pay-header">
+        <div>
+          <span class="mono" style="font-size:0.68rem;opacity:0.92;">🎓 VERIFIED 100% COMPLETION CREDENTIAL</span>
+          <h4>Abinash Dash Academy Certificate</h4>
+          <p id="cert-owner-sub">Unique Certificate ID Required</p>
+        </div>
+        <button type="button" id="close-cert-btn" class="close-x" aria-label="Close">✕</button>
+      </div>
+
+      <div class="pay-body">
+        <div id="cert-locked-box" class="auth-info-box">
+          <strong>Certificate Locked (Incomplete Course)</strong><br />
+          Complete <strong>100%</strong> of the course on Desktop to unlock and generate your unique Certificate ID.
+        </div>
+
+        <div id="cert-unlocked-wrap" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="auth-info-box" style="word-break:break-all;">
+            <strong>Private Certificate Link (Unique ID Protected):</strong><br />
+            <span id="cert-share-link" class="mono" style="font-size:0.74rem;"></span>
+          </div>
+
+          <div id="cert-printable" class="cert-sheet">
+            <div class="cert-badge mono">Certificate of Completion</div>
+            <div style="font-size:0.78rem;color:#475569;font-weight:700;">ABINASH DASH ACADEMY &bull; PELMACH PRIVATE LIMITED</div>
+            <div style="font-size:0.84rem;color:#334155;margin-top:10px;">This certifies that</div>
+            <div id="cert-student-name" class="cert-recipient">Engineer</div>
+            <div style="font-size:0.86rem;color:#334155;margin-top:6px;">
+              has successfully completed <strong>100%</strong> of<br />
+              <strong>Foundations of EV PMSM Control &amp; Reference Frames</strong>
+            </div>
+
+            <div class="cert-meta-row mono">
+              <div><strong>Certificate ID</strong><span id="cert-unique-id">—</span></div>
+              <div><strong>Learner Email</strong><span id="cert-student-email">—</span></div>
+              <div><strong>Completion</strong><span>100% Verified</span></div>
+              <div><strong>Issued Date</strong><span id="cert-issued-date">—</span></div>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <button type="button" id="copy-cert-link-btn" class="ghost-btn mono">🔗 Copy Unique Link</button>
+            <button type="button" id="download-cert-btn" class="primary-btn btn-free">⬇ Download Certificate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    &copy; 2026 Abinash Dash Academy &bull; Powered by PelMach Private Limited &bull; <a href="index.html" style="color:var(--accent);text-decoration:none;font-weight:700;">← Main Portfolio</a>
+  </footer>
+  <!-- 1. SUPABASE AUTHENTICATION & CLOUD SYNC MODULE -->
+  <script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const SUPABASE_URL = 'https://fndedsbmzerjgifehnlt.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_gY9YjPMFRZlJnPqyQjzSSA_UZ6gYpOM';
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  async function syncProfile(user) {
+    const full_name = user.user_metadata?.full_name || user.email;
+    const phone = user.user_metadata?.phone || '';
+    const { data: existing } = await supabase
+      .from('profiles')
+      .select('id, progress_pct, cert_id, cert_issued_at, welcome_sent_at')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    if (!existing) {
+      await supabase.from('profiles').upsert({ id: user.id, full_name, phone, progress_pct: 0 }, { onConflict: 'id' });
+    } else {
+      await supabase.from('profiles').update({ full_name, phone }).eq('id', user.id);
+    }
+  }
+
+  async function loadUserDashboard(user) {
+    await syncProfile(user);
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('full_name, phone, progress_pct, cert_id, cert_issued_at, welcome_sent_at')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    const { data: enrollments } = await supabase
+      .from('enrollments')
+      .select('course_id, receipt_no, txn_id, issued_at')
+      .eq('user_id', user.id);
+
+    const name = profile?.full_name || user.user_metadata?.full_name || user.email;
+    const freeEnrollment = enrollments?.find((r) => r.course_id === 'free') || null;
+    window.__ADA_CLOUD_STATE__ = { user, profile: { ...profile, full_name: name }, freeEnrollment };
+    return window.__ADA_CLOUD_STATE__;
+  }
+
+  window.adaCloudAuth = {
+    async signUp({ name, email, password, phone }) {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: name, phone },
+          emailRedirectTo: `${window.location.origin}/course.html`
+        }
+      });
+      if (error) throw error;
+      if (data.session?.user) await loadUserDashboard(data.session.user);
+      return data;
+    },
+    async signIn({ email, password }) {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      return loadUserDashboard(data.user);
+    },
+    async signOut() {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      window.__ADA_CLOUD_STATE__ = null;
+    },
+    async recordFreeEnrollment({ receiptNo, txnId }) {
+      const user = window.__ADA_CLOUD_STATE__?.user;
+      if (!user) throw new Error('Sign in required');
+      const { data, error } = await supabase
+        .from('enrollments')
+        .upsert(
+          { user_id: user.id, course_id: 'free', receipt_no: receiptNo, txn_id: txnId },
+          { onConflict: 'user_id,course_id' }
+        )
+        .select()
+        .single();
+      if (error) throw error;
+      window.__ADA_CLOUD_STATE__.freeEnrollment = data;
+      return data;
+    },
+    async resetPassword(email) {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/course.html`
+      });
+      if (error) throw error;
+    },
+    async updatePassword(newPassword) {
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) throw error;
+    },
+    async markWelcomeSent() {
+      const user = window.__ADA_CLOUD_STATE__?.user;
+      if (!user) return;
+      const nowIso = new Date().toISOString();
+      const { error } = await supabase
+        .from('profiles')
+        .update({ welcome_sent_at: nowIso })
+        .eq('id', user.id);
+      if (!error && window.__ADA_CLOUD_STATE__?.profile) {
+        window.__ADA_CLOUD_STATE__.profile.welcome_sent_at = nowIso;
+      }
+    },
+    async saveCourseProgress(progressPct, certRecord = null) {
+      const user = window.__ADA_CLOUD_STATE__?.user;
+      if (!user) return;
+      const clampedPct = Math.max(0, Math.min(100, Math.round(progressPct)));
+      const updateFields = {
+        full_name: window.__ADA_CLOUD_STATE__?.profile?.full_name || user.user_metadata?.full_name || user.email,
+        phone: window.__ADA_CLOUD_STATE__?.profile?.phone || user.user_metadata?.phone || '',
+        progress_pct: clampedPct
+      };
+      if (certRecord?.certId) {
+        updateFields.cert_id = certRecord.certId;
+        updateFields.cert_issued_at = new Date().toISOString();
+      }
+      let { data, error } = await supabase
+        .from('profiles')
+        .update(updateFields)
+        .eq('id', user.id)
+        .select('full_name, phone, progress_pct, cert_id, cert_issued_at, welcome_sent_at')
+        .maybeSingle();
+
+      if (!error && !data) {
+        const res = await supabase
+          .from('profiles')
+          .upsert({ id: user.id, ...updateFields }, { onConflict: 'id' })
+          .select('full_name, phone, progress_pct, cert_id, cert_issued_at, welcome_sent_at')
+          .single();
+        data = res.data;
+        error = res.error;
+      }
+
+      if (error) {
+        console.warn('Failed to persist course progress to Supabase:', error.message);
+      } else if (data && window.__ADA_CLOUD_STATE__) {
+        window.__ADA_CLOUD_STATE__.profile = { ...window.__ADA_CLOUD_STATE__.profile, ...data };
+      }
+    }
+  };
+
+  supabase.auth.onAuthStateChange(async (event, session) => {
+    if (session?.user) {
+      const state = await loadUserDashboard(session.user);
+      window.onAdaCloudSession?.(state, event);
+    } else {
+      window.__ADA_CLOUD_STATE__ = null;
+      window.onAdaCloudSession?.(null, event);
+    }
+  });
+</script>
+  <script>
+    /* =====================================================================
+       LIVE PRODUCTION DISPATCH CONFIGURATION (EMAILJS)
+       ---------------------------------------------------------------------
+       1. Create a free account at https://www.emailjs.com/
+       2. Add your Gmail service ("abinash.dash.job@gmail.com") -> copy SERVICE_ID
+       3. Create ONE universal email template with variables:
+          To Email: {{to_email}}
+          Subject:  {{subject}}
+          Content:  {{message_body}}
+          -> copy TEMPLATE_ID and your PUBLIC_KEY below.
+    ====================================================================== */
+    const LIVE_CONFIG = {
+      EMAILJS_PUBLIC_KEY: 'Ub-RczOjdOFaKOTeO',    // e.g. 'user_xxxxxxxxxxxxxxxx'
+      EMAILJS_SERVICE_ID: 'service_mz2zymx',    // e.g. 'service_xxxxxxx'
+      EMAILJS_TEMPLATE_ID: 'template_uvlpo1g',   // e.g. 'template_xxxxxxx'
+      RAZORPAY_KEY_ID: ''        // Optional for future paid courses
+    };
+
+    const FREE_COURSE = {
+      id: 'free',
+      title: 'Foundations of EV PMSM Control & Reference Frames',
+      lessons: [
+        'Lesson 01 — 3-Phase Stator Windings & Rotating MMF Vector (18m)',
+        'Lesson 02 — Deriving Clarke (abc → αβ) & Park (αβ → dq0) Matrices (24m)',
+        'Lesson 03 — Interactive Workbench Lab: Decoupling Id & Iq (20m)'
+      ]
+    };
+
+    /* Cryptographically secure 6-digit OTP generator */
+    function generateSixDigitOtp() {
+      const arr = new Uint32Array(1);
+      window.crypto.getRandomValues(arr);
+      return String(100000 + (arr[0] % 900000));
+    }
+
+    /* Real-Time Transactional Email Sender via EmailJS REST API */
+    async function sendRealEmail({ toEmail, toName, subject, bodyText }) {
+      if (!LIVE_CONFIG.EMAILJS_PUBLIC_KEY || !LIVE_CONFIG.EMAILJS_SERVICE_ID || !LIVE_CONFIG.EMAILJS_TEMPLATE_ID) {
+        return { ok: false, reason: 'EMAILJS_KEYS_NOT_SET' };
+      }
+      try {
+        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            service_id: LIVE_CONFIG.EMAILJS_SERVICE_ID,
+            template_id: LIVE_CONFIG.EMAILJS_TEMPLATE_ID,
+            user_id: LIVE_CONFIG.EMAILJS_PUBLIC_KEY,
+            template_params: {
+              to_email: toEmail,
+              to_name: toName,
+              subject: subject,
+              message_body: bodyText
+            }
+          })
+        });
+        return { ok: res.ok };
+      } catch (err) {
+        return { ok: false, reason: err.message };
+      }
+    }
+
+    /* Theme Toggle */
+    const themeBtn = document.getElementById('theme-btn');
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-mode') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-mode', next);
+      themeBtn.textContent = next === 'light' ? '☀️ Light' : '🌙 Dark';
+    });
+
+    /* Toast Helper */
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    /* Persistent User Registry & Active Session */
+  const GUEST_KEY = 'ada_guest_mode_v1';
+const GUEST_ENROLLED_KEY = 'ada_guest_enrolled_v1';
+
+function isGuestMode() {
+  return sessionStorage.getItem(GUEST_KEY) === '1';
+}
+
+function setGuestMode(enabled) {
+  if (enabled) {
+    sessionStorage.setItem(GUEST_KEY, '1');
+  } else {
+    sessionStorage.removeItem(GUEST_KEY);
+    sessionStorage.removeItem(GUEST_ENROLLED_KEY);
+  }
+}
+
+    async function getAdaCloudAuth() {
+      if (window.adaCloudAuth) return window.adaCloudAuth;
+      const start = Date.now();
+      while (!window.adaCloudAuth && Date.now() - start < 5000) {
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      if (!window.adaCloudAuth) {
+        throw new Error('Authentication service is still initializing. Please reload and try again.');
+      }
+      return window.adaCloudAuth;
+    }
+
+    /* =====================================================================
+       SIGN UP + MANDATORY EMAIL OTP VERIFICATION
+    ====================================================================== */
+    const authTabsBar = document.getElementById('auth-tabs-bar');
+    const guestDividerWrap = document.getElementById('guest-divider-wrap');
+    const tabLogin = document.getElementById('tab-login');
+    const tabSignup = document.getElementById('tab-signup');
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+    const otpVerifyForm = document.getElementById('otp-verify-form');
+    const forgotWrap = document.getElementById('forgot-flow-wrap');
+
+    let pendingSignup = null;
+
+    function showAuthPanel(mode) {
+      loginForm.classList.toggle('hidden', mode !== 'login');
+      signupForm.classList.toggle('hidden', mode !== 'signup');
+      otpVerifyForm.classList.toggle('hidden', mode !== 'otp');
+      forgotWrap.classList.toggle('hidden', mode !== 'forgot');
+      authTabsBar.classList.toggle('hidden', mode === 'otp' || mode === 'forgot');
+      guestDividerWrap.classList.toggle('hidden', mode === 'otp' || mode === 'forgot');
+      tabLogin.classList.toggle('active', mode === 'login');
+      tabSignup.classList.toggle('active', mode === 'signup');
+    }
+
+    tabLogin.addEventListener('click', () => showAuthPanel('login'));
+    tabSignup.addEventListener('click', () => showAuthPanel('signup'));
+
+    async function dispatchSignupEmailOtp(record) {
+      const emailSubject = `${record.emailOtp} is your Abinash Dash Academy Email Verification Code`;
+      const emailBody =
+`Dear ${record.name},
+
+Thank you for registering at Abinash Dash Academy.
+
+Your 6-digit Email Verification OTP is: ${record.emailOtp}
+(Valid for 10 minutes)
+
+Please enter this Email OTP on the verification screen to activate your engineering account.
+
+Warm regards,
+Abinash Dash Academy
+Powered by PelMach Private Limited`;
+
+      const emailRes = await sendRealEmail({
+        toEmail: record.email,
+        toName: record.name,
+        subject: emailSubject,
+        bodyText: emailBody
+      });
+
+      if (!emailRes.ok) {
+        showToast('Configure LIVE_CONFIG EmailJS keys in course.html for live email delivery.');
+      } else {
+        showToast('Verification OTP sent to ' + record.email);
+      }
+    }
+
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('signup-err');
+      errEl.textContent = '';
+
+      const name = document.getElementById('su-name').value.trim();
+      const email = document.getElementById('su-email').value.trim().toLowerCase();
+      const emailConfirm = document.getElementById('su-email-confirm').value.trim().toLowerCase();
+      const country = document.getElementById('su-country').value;
+      const phoneDigits = document.getElementById('su-phone').value.replace(/\D/g, '');
+      const pass = document.getElementById('su-pass').value;
+      const passConfirm = document.getElementById('su-pass-confirm').value;
+
+      if (email !== emailConfirm) {
+        errEl.textContent = 'Email Address and Confirm Email Address do not match.';
+        return;
+      }
+      if (pass !== passConfirm) {
+        errEl.textContent = 'Password and Confirm Password do not match.';
+        return;
+      }
+      if (phoneDigits.length < 6 || phoneDigits.length > 15) {
+        errEl.textContent = 'Please enter a valid mobile number (6–15 digits).';
+        return;
+      }
+
+      const btn = document.getElementById('signup-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Creating account & sending OTP...';
+
+      const fullPhone = `${country} ${phoneDigits}`;
+      try {
+        const cloudAuth = await getAdaCloudAuth();
+        const data = await cloudAuth.signUp({ name, email, password: pass, phone: fullPhone });
+
+        pendingSignup = {
+          name,
+          email,
+          fullPhone,
+          emailOtp: generateSixDigitOtp(),
+          expiresAt: Date.now() + 10 * 60 * 1000,
+          needsEmailConfirm: !data.session
+        };
+
+        await dispatchSignupEmailOtp(pendingSignup);
+
+        document.getElementById('otp-target-email').textContent = pendingSignup.email;
+        document.getElementById('input-email-otp').value = '';
+        document.getElementById('otp-err').style.color = 'var(--danger)';
+        document.getElementById('otp-err').textContent = '';
+
+        if (!LIVE_CONFIG.EMAILJS_PUBLIC_KEY || !LIVE_CONFIG.EMAILJS_SERVICE_ID || !LIVE_CONFIG.EMAILJS_TEMPLATE_ID) {
+          document.getElementById('otp-err').style.color = 'var(--warn)';
+          document.getElementById('otp-err').textContent =
+            'EmailJS keys pending in LIVE_CONFIG — connect EmailJS in course.html for live Email OTP delivery.';
+        }
+        showAuthPanel('otp');
+      } catch (err) {
+        errEl.textContent = err.message || 'Sign up failed. Please try again.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Email OTP →';
+      }
+    });
+
+    document.getElementById('resend-otp-btn').addEventListener('click', async () => {
+      if (!pendingSignup) return;
+      pendingSignup.emailOtp = generateSixDigitOtp();
+      pendingSignup.expiresAt = Date.now() + 10 * 60 * 1000;
+      await dispatchSignupEmailOtp(pendingSignup);
+    });
+
+    document.getElementById('back-to-signup-btn').addEventListener('click', () => showAuthPanel('signup'));
+
+    otpVerifyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('otp-err');
+      errEl.style.color = 'var(--danger)';
+
+      if (!pendingSignup || Date.now() > pendingSignup.expiresAt) {
+        errEl.textContent = 'OTP expired. Please click Resend Email OTP.';
+        return;
+      }
+
+      const enteredEmailOtp = document.getElementById('input-email-otp').value.trim();
+
+      if (enteredEmailOtp !== pendingSignup.emailOtp) {
+        errEl.textContent = 'Incorrect Email OTP. Please check your inbox and try again.';
+        return;
+      }
+
+      setGuestMode(false);
+      const createdUser = {
+        name: pendingSignup.name,
+        email: pendingSignup.email,
+        phone: pendingSignup.fullPhone
+      };
+      const needsConfirm = pendingSignup.needsEmailConfirm;
+      pendingSignup = null;
+
+      if (needsConfirm) {
+        showToast('OTP verified. Please also click the confirmation link from Supabase in your email.');
+        showAuthPanel('login');
+        return;
+      }
+
+      renderAppState();
+      triggerSignInWelcome(createdUser, { isNewUser: true, showModal: true });
+    });
+
+    /* =====================================================================
+       SIGN IN + WELCOME TO ABINASH DASH ACADEMY CONFIRMATION
+    ====================================================================== */
+    const welcomeModal = document.getElementById('welcome-modal');
+
+    async function triggerSignInWelcome(user, { isNewUser = false, showModal = true } = {}) {
+      const cloudProfile = window.__ADA_CLOUD_STATE__?.profile;
+      const alreadySent = Boolean(cloudProfile?.welcome_sent_at);
+
+      if (showModal) {
+        document.getElementById('welcome-user-sub').textContent = `User ID: ${user.email} • Verified Engineer`;
+        document.getElementById('welcome-salutation').textContent = `Dear ${user.name},`;
+        welcomeModal.classList.add('open');
+      }
+
+      if (!isNewUser || alreadySent) {
+        return;
+      }
+
+      const emailRes = await sendRealEmail({
+        toEmail: user.email,
+        toName: user.name,
+        subject: 'Welcome to Abinash Dash Academy — EV Motor Control & Upcoming PMSM FOC Course!',
+        bodyText:
+`Dear ${user.name},
+
+Welcome to Abinash Dash Academy!
+
+We are thrilled to confirm your sign-in to our flagship EV Motor Control & Power Electronics engineering portal. Built from real-world 800 V automotive traction inverter engineering, published German Patent innovation, and hands-on Infineon AURIX execution, this academy is designed to elevate your practical control-systems mastery.
+
+UPCOMING FLAGSHIP RELEASE — PMSM FOC MODELLING COURSE:
+Stay tuned for our upcoming comprehensive PMSM FOC Modelling Course, where you will build closed-loop Field-Oriented Control models from d-q machine equations and PI current/speed loop tuning in MATLAB/Simulink all the way to Min-Max SVPWM, dead-time compensation, and Embedded C deployment readiness.
+
+Explore your dashboard anytime at: https://abinashdashengineer.github.io/course.html
+
+Warm regards,
+Abinash Dash
+Founder, PelMach Private Limited | Senior Discipline Engineer – Motor Control`
+      });
+
+      if (emailRes.ok && window.adaCloudAuth?.markWelcomeSent) {
+        await window.adaCloudAuth.markWelcomeSent();
+      }
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('login-err');
+      errEl.textContent = '';
+
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pass = document.getElementById('login-pass').value;
+      const btn = document.getElementById('login-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+
+      try {
+        const cloudAuth = await getAdaCloudAuth();
+        const { user, profile } = await cloudAuth.signIn({ email, password: pass });
+        setGuestMode(false);
+        renderAppState();
+        triggerSignInWelcome(
+          { name: profile?.full_name || user.email, email: user.email },
+          { isNewUser: false, showModal: false }
+        );
+      } catch (err) {
+        errEl.textContent = err.message || 'Invalid User ID (Email) or Password.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In to Academy →';
+      }
+    });
+
+    document.getElementById('close-welcome-btn').addEventListener('click', () => welcomeModal.classList.remove('open'));
+    document.getElementById('enter-dash-from-welcome').addEventListener('click', () => welcomeModal.classList.remove('open'));
+
+    /* Guest User Mode (No Welcome Email, No Receipt & No Congratulation Mail Required) */
+    document.getElementById('guest-login-btn').addEventListener('click', () => {
+  sessionStorage.removeItem(GUEST_ENROLLED_KEY);
+  setGuestMode(true);
+  renderAppState();
+  showToast('Browsing as Guest User');
+});
+
+    /* =====================================================================
+       FORGOT PASSWORD FLOW (USER ID = REGISTERED EMAIL ADDRESS)
+    ====================================================================== */
+    let pendingReset = null;
+    const forgotReqForm = document.getElementById('forgot-req-form');
+    const forgotResetForm = document.getElementById('forgot-reset-form');
+
+    document.getElementById('open-forgot-btn').addEventListener('click', () => {
+      forgotReqForm.classList.remove('hidden');
+      forgotResetForm.classList.add('hidden');
+      document.getElementById('fp-req-err').textContent = '';
+      document.getElementById('fp-reset-err').textContent = '';
+      showAuthPanel('forgot');
+    });
+
+    document.getElementById('cancel-forgot-btn').addEventListener('click', () => showAuthPanel('login'));
+
+    forgotReqForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('fp-req-err');
+      errEl.textContent = '';
+
+      const email = document.getElementById('fp-email').value.trim().toLowerCase();
+      const btn = document.getElementById('fp-send-btn');
+      btn.disabled = true;
+      btn.textContent = 'Sending Reset Link...';
+
+      try {
+        const cloudAuth = await getAdaCloudAuth();
+        await cloudAuth.resetPassword(email);
+        pendingReset = { email };
+        showToast('Password reset link sent to ' + email);
+        errEl.style.color = 'var(--ok)';
+        errEl.textContent = 'Check your inbox for the Supabase password recovery link.';
+      } catch (err) {
+        errEl.style.color = 'var(--danger)';
+        errEl.textContent = err.message || 'Could not send password reset email.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Password Reset OTP →';
+      }
+    });
+
+    forgotResetForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('fp-reset-err');
+      errEl.textContent = '';
+
+      const newPass = document.getElementById('fp-new-pass').value;
+      const newPassConfirm = document.getElementById('fp-new-pass-confirm').value;
+
+      if (newPass !== newPassConfirm) {
+        errEl.textContent = 'New Password and Confirm New Password do not match.';
+        return;
+      }
+
+      try {
+        const cloudAuth = await getAdaCloudAuth();
+        await cloudAuth.updatePassword(newPass);
+        pendingReset = null;
+        showToast('Password updated successfully!');
+        showAuthPanel('login');
+      } catch (err) {
+        errEl.textContent = err.message || 'Open the recovery link from your email first, then set your new password.';
+      }
+    });
+
+    /* =====================================================================
+       DASHBOARD RENDERING & LOGOUT
+    ====================================================================== */
+    const authView = document.getElementById('auth-view');
+    const dashView = document.getElementById('dashboard-view');
+    const navUserChip = document.getElementById('nav-user-chip');
+    const navUserName = document.getElementById('nav-user-name');
+    const viewReceiptNavBtn = document.getElementById('view-receipt-nav-btn');
+    const logoutBtn = document.getElementById('logout-btn');
+    const freeBtn = document.getElementById('free-action-btn');
+
+    function renderAppState() {
+      const guest = isGuestMode();
+      const cloud = window.__ADA_CLOUD_STATE__;
+
+      if (!guest && !cloud?.user) {
+        authView.classList.remove('hidden');
+        dashView.classList.add('hidden');
+        navUserChip.classList.add('hidden');
+        viewReceiptNavBtn.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        showAuthPanel('login');
+        setTimeout(() => sizeWave('auth-wave'), 30);
+        return;
+      }
+
+      const enrolledFreeGuest = sessionStorage.getItem(GUEST_ENROLLED_KEY) === '1';
+      const displayName = guest ? 'Guest User' : (cloud.profile?.full_name || cloud.user.email);
+      const displayEmail = guest ? '' : cloud.user.email;
+      const hasFree = guest ? enrolledFreeGuest : Boolean(cloud.freeEnrollment);
+
+      authView.classList.add('hidden');
+      dashView.classList.remove('hidden');
+      navUserChip.classList.remove('hidden');
+      logoutBtn.classList.remove('hidden');
+
+      navUserName.textContent = displayName;
+      document.getElementById('dash-welcome-name').textContent = displayName;
+      document.getElementById('dash-role-kicker').textContent = guest
+        ? 'GUEST PREVIEW SESSION'
+        : `VERIFIED ENGINEER • ${displayEmail}`;
+      document.getElementById('wl-email').value = displayEmail;
+
+      document.getElementById('stat-enrolled-count').textContent = (hasFree ? '1' : '0') + ' / 1';
+      document.getElementById('stat-plan-badge').textContent = guest ? 'GUEST' : (hasFree ? 'ENROLLED' : 'VERIFIED');
+
+      freeBtn.textContent = hasFree ? '▶ Open Free Classroom →' : 'Enroll Free via Checkout (₹0) →';
+      document.getElementById('free-card-caption').innerHTML = guest
+        ? '<span>Guest Mode: Instant Classroom Preview (Sign Up for Official Email Receipt)</span>'
+        : '<span>✓ Instant Official Receipt &amp; Congratulatory Email to Registered Mail ID</span>';
+
+      viewReceiptNavBtn.classList.toggle('hidden', guest || !hasFree);
+
+      updateCertificateUI();
+      setTimeout(() => sizeWave('foc-wave'), 30);
+    }
+
+ logoutBtn.addEventListener('click', async () => {
+  if (isGuestMode()) {
+    setGuestMode(false);
+    sessionStorage.removeItem(GUEST_ENROLLED_KEY);
+    renderAppState();
+    showToast('Signed out of Guest session');
+    return;
+  }
+
+  try {
+    const cloudAuth = await getAdaCloudAuth();
+    await cloudAuth.signOut();
+    renderAppState();
+    showToast('Signed out successfully');
+  } catch (err) {
+    showToast(err.message || 'Could not sign out');
+  }
+});
+
+    document.querySelectorAll('[data-cfilter]').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const f = pill.dataset.cfilter;
+        document.querySelectorAll('[data-cfilter]').forEach(p => p.classList.toggle('active', p === pill));
+        const gridEl = document.querySelector('.courses-grid');
+        const lmsSec = document.getElementById('embedded-lms-section');
+        if (f === 'lms') {
+          if (gridEl) gridEl.classList.add('hidden');
+          if (lmsSec) lmsSec.classList.remove('hidden');
+          return;
+        }
+        if (gridEl) gridEl.classList.remove('hidden');
+        if (lmsSec) lmsSec.classList.add('hidden');
+        document.querySelectorAll('[data-ctype]').forEach(card => {
+          card.style.display = (f === 'all' || card.dataset.ctype === f) ? 'flex' : 'none';
+        });
+        setTimeout(() => sizeWave('foc-wave'), 30);
+      });
+    });
+
+    /* =====================================================================
+       ENROLLMENT CHECKOUT, OFFICIAL RECEIPT & CONGRATULATION EMAIL
+       (Strictly Skipped for Guest Users!)
+    ====================================================================== */
+    const payModal = document.getElementById('payment-modal');
+    const receiptModal = document.getElementById('receipt-modal');
+    const playerModal = document.getElementById('player-modal');
+
+    function populateReceiptView(user, receiptObj) {
+      document.getElementById('congrats-dear-name').textContent = `Dear ${user.name},`;
+      document.getElementById('rcp-no-txt').textContent = `Receipt #: ${receiptObj.receiptNo}`;
+      document.getElementById('rcp-date-txt').textContent = `Issued: ${receiptObj.issuedAt}`;
+      document.getElementById('rcp-bill-name').textContent = user.name;
+      document.getElementById('rcp-bill-email').textContent = `User ID: ${user.email}`;
+      document.getElementById('rcp-bill-phone').textContent = `Mobile: ${user.phone || '—'}`;
+      document.getElementById('rcp-txn-id').textContent = receiptObj.txnId;
+    }
+
+    freeBtn.addEventListener('click', () => {
+      const guest = isGuestMode();
+      const cloud = window.__ADA_CLOUD_STATE__;
+      if (!guest && !cloud?.user) return;
+
+      if (guest) {
+        if (sessionStorage.getItem(GUEST_ENROLLED_KEY) === '1') {
+          openClassroom('GUEST_SESSION');
+          return;
+        }
+        sessionStorage.setItem(GUEST_ENROLLED_KEY, '1');
+        renderAppState();
+        openClassroom('GUEST_PREVIEW (No Receipt Issued)');
+        return;
+      }
+
+      if (cloud.freeEnrollment) {
+        openClassroom(cloud.freeEnrollment.receipt_no);
+        return;
+      }
+
+      const displayName = cloud.profile?.full_name || cloud.user.email;
+      document.getElementById('pay-user-email').textContent = `${displayName} • ${cloud.user.email}`;
+      payModal.classList.add('open');
+    });
+
+    document.getElementById('close-pay-btn').addEventListener('click', () => payModal.classList.remove('open'));
+
+    document.getElementById('gateway-checkout-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cloud = window.__ADA_CLOUD_STATE__;
+      if (isGuestMode() || !cloud?.user) return;
+
+      const btn = document.getElementById('confirm-pay-btn');
+      btn.disabled = true;
+      btn.textContent = 'Issuing Official Receipt & Dispatching Email...';
+
+      const now = new Date();
+      const dateFormatted = now.toLocaleString('en-IN', {
+        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true
+      });
+      const randSeq = Math.floor(100000 + Math.random() * 900000);
+      const receiptNo = `INV-ADA-${now.getFullYear()}-${randSeq}`;
+      const txnId = `TXN_ADA_${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
+
+      try {
+        const cloudAuth = await getAdaCloudAuth();
+        const saved = await cloudAuth.recordFreeEnrollment({ receiptNo, txnId });
+        const receiptObj = {
+          receiptNo: saved.receipt_no,
+          txnId: saved.txn_id,
+          issuedAt: dateFormatted,
+          courseTitle: FREE_COURSE.title,
+          amountPaid: 'INR 0.00 (100% Foundational Scholarship Waiver)'
+        };
+
+        const user = {
+          name: cloud.profile?.full_name || cloud.user.email,
+          email: cloud.user.email,
+          phone: cloud.profile?.phone || cloud.user.user_metadata?.phone || '—'
+        };
+
+        // Dispatch Authentic Congratulatory Message + Itemized Official Receipt to Registered Email ID
+        const emailResult = await sendRealEmail({
+          toEmail: user.email,
+          toName: user.name,
+          subject: `Enrollment Confirmed & Official Receipt (${receiptObj.receiptNo}) — Abinash Dash Academy`,
+          bodyText:
+`Dear ${user.name},
+
+Congratulations on officially enrolling in "${FREE_COURSE.title}" at Abinash Dash Academy!
+
+Your classroom access is now active with lifetime validity. Below is your official enrollment fee receipt for your records:
+
+------------------------------------------------------------
+OFFICIAL ENROLLMENT RECEIPT — ABINASH DASH ACADEMY
+Powered by PelMach Private Limited, Bengaluru, Karnataka
+------------------------------------------------------------
+Receipt Number   : ${receiptObj.receiptNo}
+Transaction Ref  : ${receiptObj.txnId}
+Date & Time      : ${receiptObj.issuedAt}
+Billed To        : ${user.name}
+Registered Email : ${user.email}
+Registered Phone : ${user.phone}
+SAC Code         : 999293 (Technical e-Learning Services)
+------------------------------------------------------------
+Course Enrolled  : ${FREE_COURSE.title}
+Standard Fee     : INR 999.00
+Scholarship      : - INR 999.00 (100% Waiver)
+GST (18%)        : INR 0.00
+NET AMOUNT PAID  : INR 0.00
+Payment Status   : PAID / CONFIRMED
+------------------------------------------------------------
+
+Access your classroom anytime at:
+https://abinashdashengineer.github.io/course.html
+
+Wishing you an inspiring and rigorous engineering learning journey!
+
+Warm regards,
+Abinash Dash
+Founder, Abinash Dash Academy & PelMach Private Limited`
+        });
+
+        payModal.classList.remove('open');
+        document.getElementById('rcp-dispatch-status').textContent = emailResult.ok
+          ? `Official receipt & congratulatory mail sent to ${user.email}`
+          : `Official receipt generated for ${user.email} (Connect EmailJS keys in LIVE_CONFIG for live SMTP delivery)`;
+
+        populateReceiptView(user, receiptObj);
+        renderAppState();
+        receiptModal.classList.add('open');
+      } catch (err) {
+        showToast(err.message || 'Could not record enrollment.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Complete Enrollment →';
+      }
+    });
+
+    viewReceiptNavBtn.addEventListener('click', () => {
+      const cloud = window.__ADA_CLOUD_STATE__;
+      if (isGuestMode() || !cloud?.user || !cloud.freeEnrollment) return;
+
+      const user = {
+        name: cloud.profile?.full_name || cloud.user.email,
+        email: cloud.user.email,
+        phone: cloud.profile?.phone || cloud.user.user_metadata?.phone || '—'
+      };
+      const receiptObj = {
+        receiptNo: cloud.freeEnrollment.receipt_no,
+        txnId: cloud.freeEnrollment.txn_id,
+        issuedAt: cloud.freeEnrollment.issued_at
+          ? new Date(cloud.freeEnrollment.issued_at).toLocaleString('en-IN')
+          : '—'
+      };
+      populateReceiptView(user, receiptObj);
+      receiptModal.classList.add('open');
+    });
+
+    document.getElementById('close-rcp-btn').addEventListener('click', () => receiptModal.classList.remove('open'));
+    document.getElementById('print-rcp-btn').addEventListener('click', () => window.print());
+    document.getElementById('launch-from-rcp-btn').addEventListener('click', () => {
+      receiptModal.classList.remove('open');
+      const cloud = window.__ADA_CLOUD_STATE__;
+      openClassroom(cloud?.freeEnrollment?.receipt_no || 'ACTIVE');
+    });
+
+    /* Coming Soon Waitlist Notification Form */
+    document.getElementById('waitlist-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('wl-email').value.trim();
+      const subject = encodeURIComponent('Waitlist — PMSM FOC Modelling Course');
+      const body = encodeURIComponent(`Hi Abinash,\n\nPlease notify me when the PMSM FOC Modelling Course launches.\n\nEmail: ${email}`);
+      window.location.href = `mailto:abinash.dash.job@gmail.com?subject=${subject}&body=${body}`;
+      showToast('Opening email app for waitlist confirmation...');
+    });
+
+    /* Classroom Player (Sessions 1-2 -> LMS Portal, Session 3 -> Available Soon) */
+    const CLASSROOM_SESSIONS = [
+      { index: 0, title: 'Sessions 01 & 02 (Combined) • Rotating MMF & Reference Frames', soon: false },
+      { index: 1, title: 'Session 03 • Hands-On Rotor Electrical Angle (θe) Lab', soon: true }
+    ];
+    let activeClassroomSessionIdx = 0;
+
+    function selectClassroomSession(sessionIdx) {
+      activeClassroomSessionIdx = sessionIdx;
+      const sess = CLASSROOM_SESSIONS[sessionIdx] || CLASSROOM_SESSIONS[0];
+      const bar = document.getElementById('classroom-sessions-bar');
+      const soonBanner = document.getElementById('classroom-soon-banner');
+      const frame = document.getElementById('lms-player-iframe');
+
+      bar.innerHTML = CLASSROOM_SESSIONS.map((s) => {
+        const isSelected = s.index === sessionIdx;
+        const badgeStyle = s.soon ? 'color:var(--warn);' : 'color:var(--ok);';
+        const borderStyle = isSelected ? 'border-color:var(--accent);background:var(--accent-soft);' : '';
+        return `
+          <div class="mod-row" style="${borderStyle}">
+            <button type="button" data-csess="${s.index}" style="flex:1;text-align:left;background:none;border:none;color:inherit;font:inherit;cursor:pointer;">
+              ${s.title}
+            </button>
+            <div style="display:flex;align-items:center;gap:8px;">
+              ${!s.soon ? '<a href="pmsm_mmf_lecture_player.html" target="_blank" rel="noopener noreferrer" class="pill-btn mono mobile-hide-lms-link" style="padding:4px 8px;font-size:0.68rem;">↗ New Tab</a>' : ''}
+              <span class="mod-status mono" style="${badgeStyle}">${s.soon ? '⏳ Available Soon' : (isSelected ? '▶ Active' : '▶ Open')}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      bar.querySelectorAll('[data-csess]').forEach((btn) => {
+        btn.addEventListener('click', () => selectClassroomSession(Number(btn.dataset.csess)));
+      });
+
+      if (sess.soon) {
+        soonBanner.classList.remove('hidden');
+        if (frame) frame.classList.add('hidden');
+      } else {
+        soonBanner.classList.add('hidden');
+        if (frame) frame.classList.remove('hidden');
+      }
+    }
+
+    function openClassroom(refLabel) {
+      document.getElementById('player-receipt').textContent = 'Reference: ' + refLabel;
+      playerModal.classList.add('open');
+      setTimeout(() => selectClassroomSession(0), 50);
+    }
+
+    document.getElementById('close-player-btn').addEventListener('click', () => {
+      const f = document.getElementById('lms-player-iframe'); if (f) { f.src = f.src; }
+      playerModal.classList.remove('open');
+    });
+
+    /* Live 3-Phase SVPWM Waveform Canvases */
+    const waveIds = ['auth-wave', 'foc-wave'];
+    function sizeWave(id) {
+      const c = document.getElementById(id);
+      if (!c) return;
+      const r = c.getBoundingClientRect();
+      if (r.width === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = r.width * dpr;
+      c.height = r.height * dpr;
+      c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', () => waveIds.forEach(sizeWave));
+
+    function drawWaves(now) {
+      waveIds.forEach(id => {
+        const c = document.getElementById(id);
+        if (!c) return;
+        const rect = c.getBoundingClientRect();
+        const w = c.clientWidth || rect.width;
+        const h = c.clientHeight || rect.height;
+        if (!w || !h) return;
+        if (c.width === 0 || c.height === 0) sizeWave(id);
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(100,116,139,0.18)';
+        ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+
+        ['#1d4ed8', '#0891b2', '#059669'].forEach((col, idx) => {
+          ctx.beginPath();
+          const off = (idx * 2 * Math.PI) / 3;
+          for (let x = 0; x <= w; x += 3) {
+            const a = (x / w) * Math.PI * 3.5 - now * 0.004 + off;
+            const va = Math.sin(a), vb = Math.sin(a - 2.0944), vc = Math.sin(a + 2.0944);
+            const v0 = -0.5 * (Math.max(va, vb, vc) + Math.min(va, vb, vc));
+            const y = h / 2 - (va + v0) * (h * 0.35);
+            x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+      });
+      requestAnimationFrame(drawWaves);
+    }
+
+
+    /* =====================================================================
+       UNIQUE-ID PROTECTED CERTIFICATE & PERSISTENT PROGRESS ENGINE
+       (Works seamlessly with Supabase profiles + Same-Origin LMS Iframes)
+    ====================================================================== */
+    const certModal = document.getElementById('certificate-modal');
+    const viewCertNavBtn = document.getElementById('view-cert-nav-btn');
+    const mobileOpenCertBtn = document.getElementById('mobile-open-cert-btn');
+    const CERT_PROGRESS_PREFIX = 'ada_course_progress_v1_';
+    const CERT_META_PREFIX = 'ada_cert_meta_v1_';
+
+    let lastSavedCloudPct = -1;
+    let isSavingCloudPct = false;
+
+    function getCurrentLearnerKey() {
+      if (isGuestMode()) return 'guest';
+      const uid = window.__ADA_CLOUD_STATE__?.user?.id;
+      return uid || null;
+    }
+
+    function getLearnerProgress(key) {
+      if (!key) return 0;
+      const localVal = Number(localStorage.getItem(CERT_PROGRESS_PREFIX + key) || '0');
+      const cloudVal = key !== 'guest' ? Number(window.__ADA_CLOUD_STATE__?.profile?.progress_pct || '0') : 0;
+      const hasCertInCloud = key !== 'guest' && Boolean(window.__ADA_CLOUD_STATE__?.profile?.cert_id);
+      const best = Math.max(
+        Number.isFinite(localVal) ? localVal : 0,
+        Number.isFinite(cloudVal) ? cloudVal : 0,
+        hasCertInCloud ? 100 : 0
+      );
+      return Math.max(0, Math.min(100, Math.round(best)));
+    }
+
+    async function computeCertId(userId, email) {
+      const raw = `${userId || 'anon'}::${(email || '').toLowerCase()}::ADA_CERT_2026`;
+      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+      const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      return `CERT-ADA-${hex.slice(0, 12).toUpperCase()}`;
+    }
+
+    async function ensureUniqueCertificateRecord(key) {
+      const storageKey = CERT_META_PREFIX + key;
+      const cloud = window.__ADA_CLOUD_STATE__;
+      const isGuest = key === 'guest';
+      const email = isGuest ? 'guest-preview' : (cloud?.user?.email || '');
+      const name = isGuest ? 'Guest User' : (cloud?.profile?.full_name || email);
+
+      if (!isGuest && cloud?.profile?.cert_id) {
+        const issuedAt = cloud.profile.cert_issued_at
+          ? new Date(cloud.profile.cert_issued_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+          : new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        const cloudRecord = { certId: cloud.profile.cert_id, ownerKey: key, name, email, issuedAt };
+        localStorage.setItem(storageKey, JSON.stringify(cloudRecord));
+        return cloudRecord;
+      }
+
+      const existingRaw = localStorage.getItem(storageKey);
+      if (existingRaw) {
+        try {
+          const parsed = JSON.parse(existingRaw);
+          if (parsed?.certId && parsed?.ownerKey === key) return parsed;
+        } catch {}
+      }
+
+      const certId = await computeCertId(key, email);
+      const issuedAt = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const record = { certId, ownerKey: key, name, email, issuedAt };
+      localStorage.setItem(storageKey, JSON.stringify(record));
+      return record;
+    }
+
+    async function persistProgressToCloudIfNeeded(key, pct) {
+      if (!key || key === 'guest') return;
+      const cloudCurrent = Number(window.__ADA_CLOUD_STATE__?.profile?.progress_pct || '0');
+      const needsCertSave = pct >= 100 && !window.__ADA_CLOUD_STATE__?.profile?.cert_id;
+      if (!needsCertSave && (pct <= cloudCurrent || pct <= lastSavedCloudPct)) return;
+      if (isSavingCloudPct && pct < 100) return;
+
+      isSavingCloudPct = true;
+      try {
+        const cloudAuth = await getAdaCloudAuth();
+        let rec = null;
+        if (pct >= 100) {
+          rec = await ensureUniqueCertificateRecord(key);
+        }
+        await cloudAuth.saveCourseProgress(pct, rec);
+        lastSavedCloudPct = Math.max(lastSavedCloudPct, pct);
+      } catch (err) {
+        console.warn('Cloud progress sync warning:', err?.message || err);
+      } finally {
+        isSavingCloudPct = false;
+      }
+    }
+
+    async function setLearnerProgress(key, pct) {
+      if (!key || !Number.isFinite(pct)) return;
+      const prev = getLearnerProgress(key);
+      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+      const next = Math.max(prev, clamped);
+
+      localStorage.setItem(CERT_PROGRESS_PREFIX + key, String(next));
+      syncProgressIntoLmsIframes(next);
+      await persistProgressToCloudIfNeeded(key, next);
+      await updateCertificateUI();
+    }
+
+    /* Same-Origin LMS Iframe Progress Bridge:
+       1. Reads #courseProgressPct directly from embedded LMS iframes every second (works even if LMS file wasn't updated!)
+       2. Pushes saved learner progress back into the LMS iframe badge on reload so the iframe ALSO shows saved % instead of 0%! */
+    function syncProgressIntoLmsIframes(savedPct) {
+      if (!savedPct || savedPct <= 0) return;
+      ['lms-player-iframe', 'embedded-lms-iframe'].forEach((id) => {
+        const frame = document.getElementById(id);
+        if (!frame) return;
+        try {
+          const doc = frame.contentDocument || frame.contentWindow?.document;
+          const win = frame.contentWindow;
+          if (!doc) return;
+          const badge = doc.getElementById('courseProgressPct');
+          if (badge) {
+            const cur = parseInt((badge.textContent || '0').replace(/[^0-9]/g, ''), 10) || 0;
+            if (savedPct > cur) {
+              badge.textContent = `${savedPct}%`;
+            }
+          }
+          // Keep LMS internal high-water mark aligned via injected helper if not already patched
+          if (win && !win.__adaParentProgressHooked) {
+            win.__adaParentProgressHooked = true;
+            win.__adaMinSavedPct = savedPct;
+          } else if (win) {
+            win.__adaMinSavedPct = Math.max(win.__adaMinSavedPct || 0, savedPct);
+          }
+        } catch {}
+      });
+    }
+
+    function pollLmsIframesProgress() {
+      const key = getCurrentLearnerKey();
+      if (!key) return;
+      const savedPct = getLearnerProgress(key);
+
+      ['lms-player-iframe', 'embedded-lms-iframe'].forEach((id) => {
+        const frame = document.getElementById(id);
+        if (!frame) return;
+        try {
+          const doc = frame.contentDocument || frame.contentWindow?.document;
+          if (!doc) return;
+          const badge = doc.getElementById('courseProgressPct');
+          if (!badge) return;
+          const rawPct = parseInt((badge.textContent || '0').replace(/[^0-9]/g, ''), 10);
+          if (Number.isFinite(rawPct) && rawPct > savedPct) {
+            void setLearnerProgress(key, rawPct);
+          } else if (savedPct > (rawPct || 0)) {
+            badge.textContent = `${savedPct}%`;
+          }
+        } catch {}
+      });
+    }
+
+    ['lms-player-iframe', 'embedded-lms-iframe'].forEach((id) => {
+      const frame = document.getElementById(id);
+      frame?.addEventListener('load', () => {
+        const key = getCurrentLearnerKey();
+        if (key) syncProgressIntoLmsIframes(getLearnerProgress(key));
+      });
+    });
+    setInterval(pollLmsIframesProgress, 1200);
+
+    function findCertificateById(certId) {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(CERT_META_PREFIX)) {
+          try {
+            const rec = JSON.parse(localStorage.getItem(k));
+            if (rec?.certId === certId) return rec;
+          } catch {}
+        }
+      }
+      return null;
+    }
+
+    function getPrivateCertUrl(certId) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}?cert=${encodeURIComponent(certId)}`;
+    }
+
+    function renderCertificateModal(record, isAuthorizedOwner) {
+      const lockedBox = document.getElementById('cert-locked-box');
+      const unlockedWrap = document.getElementById('cert-unlocked-wrap');
+      const ownerSub = document.getElementById('cert-owner-sub');
+
+      if (!record || !isAuthorizedOwner) {
+        lockedBox.innerHTML = record
+          ? '<strong>Access Denied (Unique ID Protected)</strong><br />This certificate belongs to another learner account. Sign in with the matching account to view or download it.'
+          : '<strong>Certificate Locked (Incomplete Course)</strong><br />Complete <strong>100%</strong> of the course on Desktop to unlock and generate your unique Certificate ID.';
+        lockedBox.classList.remove('hidden');
+        unlockedWrap.classList.add('hidden');
+        ownerSub.textContent = 'Authorization Required';
+        certModal.classList.add('open');
+        return;
+      }
+
+      lockedBox.classList.add('hidden');
+      unlockedWrap.classList.remove('hidden');
+      ownerSub.textContent = `Verified Owner • ${record.certId}`;
+      document.getElementById('cert-student-name').textContent = record.name;
+      document.getElementById('cert-student-email').textContent = record.email || 'Guest Preview';
+      document.getElementById('cert-unique-id').textContent = record.certId;
+      document.getElementById('cert-issued-date').textContent = record.issuedAt;
+      document.getElementById('cert-share-link').textContent = getPrivateCertUrl(record.certId);
+      certModal.classList.add('open');
+    }
+
+    async function updateCertificateUI() {
+      const key = getCurrentLearnerKey();
+      if (!key) {
+        const pctEl = document.getElementById('stat-completion-pct');
+        if (pctEl) pctEl.textContent = '0%';
+        if (viewCertNavBtn) viewCertNavBtn.classList.add('hidden');
+        if (mobileOpenCertBtn) mobileOpenCertBtn.classList.add('hidden');
+        return;
+      }
+
+      const pct = getLearnerProgress(key);
+      localStorage.setItem(CERT_PROGRESS_PREFIX + key, String(pct));
+      syncProgressIntoLmsIframes(pct);
+
+      const pctEl = document.getElementById('stat-completion-pct');
+      if (pctEl) pctEl.textContent = `${pct}%`;
+
+      const unlocked = pct >= 100;
+      if (viewCertNavBtn) viewCertNavBtn.classList.toggle('hidden', !unlocked);
+      if (mobileOpenCertBtn) mobileOpenCertBtn.classList.toggle('hidden', !unlocked);
+
+      if (key !== 'guest' && pct > Number(window.__ADA_CLOUD_STATE__?.profile?.progress_pct || '0')) {
+        await persistProgressToCloudIfNeeded(key, pct);
+      } else if (unlocked && key !== 'guest' && !window.__ADA_CLOUD_STATE__?.profile?.cert_id) {
+        await persistProgressToCloudIfNeeded(key, 100);
+      }
+    }
+
+    async function openCertificateForCurrentUser() {
+      const key = getCurrentLearnerKey();
+      if (!key) {
+        showToast('Please sign in to access your certificate.');
+        return;
+      }
+      const pct = getLearnerProgress(key);
+      if (pct < 100) {
+        renderCertificateModal(null, false);
+        return;
+      }
+      const record = await ensureUniqueCertificateRecord(key);
+      renderCertificateModal(record, true);
+    }
+
+    viewCertNavBtn?.addEventListener('click', openCertificateForCurrentUser);
+    mobileOpenCertBtn?.addEventListener('click', openCertificateForCurrentUser);
+    document.getElementById('close-cert-btn')?.addEventListener('click', () => certModal.classList.remove('open'));
+
+    document.getElementById('copy-cert-link-btn')?.addEventListener('click', async () => {
+      const link = document.getElementById('cert-share-link')?.textContent || '';
+      if (!link) return;
+      try {
+        await navigator.clipboard.writeText(link);
+        showToast('Unique certificate link copied!');
+      } catch {
+        showToast('Copy link: ' + link);
+      }
+    });
+
+    document.getElementById('print-rcp-btn')?.addEventListener('click', () => {
+      document.body.setAttribute('data-print-target', 'receipt');
+    });
+
+    document.getElementById('download-cert-btn')?.addEventListener('click', async () => {
+      const key = getCurrentLearnerKey();
+      if (!key || getLearnerProgress(key) < 100) {
+        showToast('Unauthorized certificate download blocked.');
+        return;
+      }
+      const rec = await ensureUniqueCertificateRecord(key);
+      if (!rec || rec.ownerKey !== key) {
+        showToast('Unauthorized certificate download blocked.');
+        return;
+      }
+      document.body.setAttribute('data-print-target', 'cert');
+      window.print();
+      setTimeout(() => document.body.removeAttribute('data-print-target'), 500);
+    });
+
+    // Mobile guard on any LMS New Tab link
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href="pmsm_mmf_lecture_player.html"]');
+      if (link && window.matchMedia('(max-width: 768px)').matches) {
+        e.preventDefault();
+        showToast('LMS Player Disabled on Mobile — please open on Desktop.');
+      }
+    });
+
+    // Listen to postMessage progress updates from LMS iframe (if present)
+    window.addEventListener('message', (event) => {
+      const data = event?.data;
+      if (!data || data.type !== 'ADA_LMS_PROGRESS') return;
+      const pct = Number(data.progressPct || 0);
+      const key = getCurrentLearnerKey();
+      if (!key || !Number.isFinite(pct)) return;
+      void setLearnerProgress(key, pct);
+    });
+
+    // Verify ?cert=<UNIQUE_ID> URL parameter AFTER session hydration so mobile/desktop direct links work for the owner only
+    let certParamCheckedForUser = null;
+    async function verifyCertQueryParamIfNeeded() {
+      const params = new URLSearchParams(window.location.search);
+      const requestedCertId = params.get('cert');
+      if (!requestedCertId) return;
+
+      const key = getCurrentLearnerKey();
+      if (!key) {
+        showToast('Sign in with your account to verify & download this Certificate ID.');
+        return;
+      }
+      if (certParamCheckedForUser === `${key}::${requestedCertId}`) return;
+      certParamCheckedForUser = `${key}::${requestedCertId}`;
+
+      const pct = getLearnerProgress(key);
+      const ownerRec = pct >= 100 ? await ensureUniqueCertificateRecord(key) : null;
+      if (ownerRec && ownerRec.certId === requestedCertId && ownerRec.ownerKey === key) {
+        renderCertificateModal(ownerRec, true);
+      } else {
+        const otherRec = findCertificateById(requestedCertId);
+        renderCertificateModal(otherRec || { certId: requestedCertId }, false);
+      }
+    }
+
+    window.onAdaCloudSession = async () => {
+      renderAppState();
+      await updateCertificateUI();
+      await verifyCertQueryParamIfNeeded();
+    };
+
+    renderAppState();
+    waveIds.forEach(sizeWave);
+    requestAnimationFrame(drawWaves);
+    void verifyCertQueryParamIfNeeded();
+  </script>
+
+</body>
+</html>
