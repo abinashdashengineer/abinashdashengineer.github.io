@@ -1407,90 +1407,102 @@
   <footer class="footer">
     &copy; 2026 Abinash Dash Academy &bull; Powered by PelMach Private Limited &bull; <a href="index.html" style="color:var(--accent);text-decoration:none;font-weight:700;">← Main Portfolio</a>
   </footer>
-  <!-- 1. PASTE THE SUPABASE <script type="module"> BLOCK RIGHT HERE -->
-<script type="module">
-  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-  const SUPABASE_URL = 'https://fndedsbmzerjgifehnlt.supabase.co';
-  const SUPABASE_ANON_KEY = 'sb_publishable_gY9YjPMFRZlJnPqyQjzSSA_UZ6gYpOM';
-  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  <!-- 1. SUPABASE CLIENT & AUTH BRIDGE -->
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-  async function syncProfile(user) {
-    const full_name = user.user_metadata?.full_name || user.email;
-    const phone = user.user_metadata?.phone || '';
-    await supabase.from('profiles').upsert({ id: user.id, full_name, phone });
-  }
+    const SUPABASE_URL = 'https://fndedsbmzerjgifehnlt.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_gY9YjPMFRZlJnPqyQjzSSA_UZ6gYpOM';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  async function loadUserDashboard(user) {
-    await syncProfile(user);
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('full_name, phone')
-      .eq('id', user.id)
-      .maybeSingle();
+    async function syncProfile(user) {
+      const full_name = user.user_metadata?.full_name || user.email;
+      const phone = user.user_metadata?.phone || '';
+      await supabase.from('profiles').upsert({ id: user.id, full_name, phone });
+    }
 
-    const { data: enrollments } = await supabase
-      .from('enrollments')
-      .select('course_id, receipt_no, txn_id, issued_at')
-      .eq('user_id', user.id);
+    async function loadUserDashboard(user) {
+      await syncProfile(user);
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('full_name, phone')
+        .eq('id', user.id)
+        .maybeSingle();
 
-    const name = profile?.full_name || user.user_metadata?.full_name || user.email;
-    const freeEnrollment = enrollments?.find((r) => r.course_id === 'free') || null;
-    window.__ADA_CLOUD_STATE__ = { user, profile: { ...profile, full_name: name }, freeEnrollment };
-    return window.__ADA_CLOUD_STATE__;
-  }
-
-  window.adaCloudAuth = {
-    async signUp({ name, email, password, phone }) {
-      const { data, error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: { full_name: name, phone },
-          emailRedirectTo: `${window.location.origin}/course.html`
-        }
-      });
-      if (error) throw error;
-      if (data.session?.user) await loadUserDashboard(data.session.user);
-      return data;
-    },
-    async signIn({ email, password }) {
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      return loadUserDashboard(data.user);
-    },
-    async signOut() {
-      const { error } = await supabase.auth.signOut();
-      if (error) throw error;
-      window.__ADA_CLOUD_STATE__ = null;
-    },
-    async recordFreeEnrollment({ receiptNo, txnId }) {
-      const user = window.__ADA_CLOUD_STATE__?.user;
-      if (!user) throw new Error('Sign in required');
-      const { data, error } = await supabase
+      const { data: enrollments } = await supabase
         .from('enrollments')
-        .upsert(
-          { user_id: user.id, course_id: 'free', receipt_no: receiptNo, txn_id: txnId },
-          { onConflict: 'user_id,course_id' }
-        )
-        .select()
-        .single();
-      if (error) throw error;
-      window.__ADA_CLOUD_STATE__.freeEnrollment = data;
-      return data;
-    }
-  };
+        .select('course_id, receipt_no, txn_id, issued_at')
+        .eq('user_id', user.id);
 
-  supabase.auth.onAuthStateChange(async (event, session) => {
-    if (session?.user) {
-      const state = await loadUserDashboard(session.user);
-      window.onAdaCloudSession?.(state, event);
-    } else {
-      window.__ADA_CLOUD_STATE__ = null;
-      window.onAdaCloudSession?.(null, event);
+      const name = profile?.full_name || user.user_metadata?.full_name || user.email;
+      const freeEnrollment = enrollments?.find((r) => r.course_id === 'free') || null;
+      window.__ADA_CLOUD_STATE__ = { user, profile: { ...profile, full_name: name }, freeEnrollment };
+      return window.__ADA_CLOUD_STATE__;
     }
-  });
-</script>
+
+    window.adaCloudAuth = {
+      async signUp({ name, email, password, phone }) {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { full_name: name, phone },
+            emailRedirectTo: `${window.location.origin}/course.html`
+          }
+        });
+        if (error) throw error;
+        if (data.session?.user) await loadUserDashboard(data.session.user);
+        return data;
+      },
+      async signIn({ email, password }) {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        return loadUserDashboard(data.user);
+      },
+      async signOut() {
+        const { error } = await supabase.auth.signOut();
+        if (error) throw error;
+        window.__ADA_CLOUD_STATE__ = null;
+      },
+      async recordFreeEnrollment({ receiptNo, txnId }) {
+        const user = window.__ADA_CLOUD_STATE__?.user;
+        if (!user) throw new Error('Sign in required');
+        const { data, error } = await supabase
+          .from('enrollments')
+          .upsert(
+            { user_id: user.id, course_id: 'free', receipt_no: receiptNo, txn_id: txnId },
+            { onConflict: 'user_id,course_id' }
+          )
+          .select()
+          .single();
+        if (error) throw error;
+        window.__ADA_CLOUD_STATE__.freeEnrollment = data;
+        return data;
+      },
+      async resetPassword(email) {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/course.html`
+        });
+        if (error) throw error;
+      },
+      async updatePassword(newPassword) {
+        const { error } = await supabase.auth.updateUser({ password: newPassword });
+        if (error) throw error;
+      }
+    };
+
+    supabase.auth.onAuthStateChange(async (event, session) => {
+      if (session?.user) {
+        const state = await loadUserDashboard(session.user);
+        window.onAdaCloudSession?.(state, event);
+      } else {
+        window.__ADA_CLOUD_STATE__ = null;
+        window.onAdaCloudSession?.(null, event);
+      }
+    });
+  </script>
+
   <script>
     /* =====================================================================
        LIVE PRODUCTION DISPATCH CONFIGURATION (EMAILJS)
@@ -1504,10 +1516,10 @@
           -> copy TEMPLATE_ID and your PUBLIC_KEY below.
     ====================================================================== */
     const LIVE_CONFIG = {
-      EMAILJS_PUBLIC_KEY: 'Ub-RczOjdOFaKOTeO',    // e.g. 'user_xxxxxxxxxxxxxxxx'
-      EMAILJS_SERVICE_ID: 'service_mz2zymx',    // e.g. 'service_xxxxxxx'
-      EMAILJS_TEMPLATE_ID: 'template_uvlpo1g',   // e.g. 'template_xxxxxxx'
-      RAZORPAY_KEY_ID: ''        // Optional for future paid courses
+      EMAILJS_PUBLIC_KEY: 'Ub-RczOjdOFaKOTeO',
+      EMAILJS_SERVICE_ID: 'service_mz2zymx',
+      EMAILJS_TEMPLATE_ID: 'template_uvlpo1g',
+      RAZORPAY_KEY_ID: ''
     };
 
     const FREE_COURSE = {
@@ -1525,13 +1537,6 @@
       const arr = new Uint32Array(1);
       window.crypto.getRandomValues(arr);
       return String(100000 + (arr[0] % 900000));
-    }
-
-    /* SHA-256 Password Hashing so plain-text passwords are never stored */
-    async function hashPassword(plain) {
-      const enc = new TextEncoder().encode(plain + '::ADA_SALT_2026');
-      const buf = await window.crypto.subtle.digest('SHA-256', enc);
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
     /* Real-Time Transactional Email Sender via EmailJS REST API */
@@ -1579,20 +1584,22 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
-    /* Persistent User Registry & Active Session */
-  const GUEST_KEY = 'ada_guest_mode_v1';
+    /* Guest-Only Session Helper (Registered accounts live in Supabase) */
+    const GUEST_KEY = 'ada_guest_mode_v1';
+    const GUEST_ENROLLED_KEY = 'ada_guest_enrolled_v1';
 
-function isGuestMode() {
-  return sessionStorage.getItem(GUEST_KEY) === '1';
-}
+    function isGuestMode() {
+      return sessionStorage.getItem(GUEST_KEY) === '1';
+    }
 
-function setGuestMode(enabled) {
-  if (enabled) {
-    sessionStorage.setItem(GUEST_KEY, '1');
-  } else {
-    sessionStorage.removeItem(GUEST_KEY);
-  }
-}
+    function setGuestMode(enabled) {
+      if (enabled) {
+        sessionStorage.setItem(GUEST_KEY, '1');
+      } else {
+        sessionStorage.removeItem(GUEST_KEY);
+        sessionStorage.removeItem(GUEST_ENROLLED_KEY);
+      }
+    }
 
     /* =====================================================================
        SIGN UP + MANDATORY EMAIL OTP VERIFICATION
@@ -1678,41 +1685,42 @@ Powered by PelMach Private Limited`;
         return;
       }
 
-      const users = getUsers();
-      if (users[email]) {
-        errEl.textContent = 'An account with this Email ID already exists. Please Sign In.';
-        return;
-      }
-
       const btn = document.getElementById('signup-submit-btn');
       btn.disabled = true;
-      btn.textContent = 'Dispatching Email OTP...';
+      btn.textContent = 'Creating account & sending OTP...';
 
-      const passHash = await hashPassword(pass);
-      pendingSignup = {
-        name,
-        email,
-        fullPhone: `${country} ${phoneDigits}`,
-        passHash,
-        emailOtp: generateSixDigitOtp(),
-        expiresAt: Date.now() + 10 * 60 * 1000
-      };
+      const fullPhone = `${country} ${phoneDigits}`;
+      try {
+        const data = await window.adaCloudAuth.signUp({ name, email, password: pass, phone: fullPhone });
 
-      await dispatchSignupEmailOtp(pendingSignup);
+        pendingSignup = {
+          name,
+          email,
+          fullPhone,
+          emailOtp: generateSixDigitOtp(),
+          expiresAt: Date.now() + 10 * 60 * 1000,
+          needsEmailConfirm: !data.session
+        };
 
-      btn.disabled = false;
-      btn.textContent = 'Send Email OTP →';
+        await dispatchSignupEmailOtp(pendingSignup);
 
-      document.getElementById('otp-target-email').textContent = pendingSignup.email;
-      document.getElementById('input-email-otp').value = '';
-      document.getElementById('otp-err').textContent = '';
+        document.getElementById('otp-target-email').textContent = pendingSignup.email;
+        document.getElementById('input-email-otp').value = '';
+        document.getElementById('otp-err').style.color = 'var(--danger)';
+        document.getElementById('otp-err').textContent = '';
 
-      if (!LIVE_CONFIG.EMAILJS_PUBLIC_KEY || !LIVE_CONFIG.EMAILJS_SERVICE_ID || !LIVE_CONFIG.EMAILJS_TEMPLATE_ID) {
-        document.getElementById('otp-err').style.color = 'var(--warn)';
-        document.getElementById('otp-err').textContent =
-          'EmailJS keys pending in LIVE_CONFIG — connect EmailJS in course.html for live Email OTP delivery.';
+        if (!LIVE_CONFIG.EMAILJS_PUBLIC_KEY || !LIVE_CONFIG.EMAILJS_SERVICE_ID || !LIVE_CONFIG.EMAILJS_TEMPLATE_ID) {
+          document.getElementById('otp-err').style.color = 'var(--warn)';
+          document.getElementById('otp-err').textContent =
+            'EmailJS keys pending in LIVE_CONFIG — connect EmailJS in course.html for live Email OTP delivery.';
+        }
+        showAuthPanel('otp');
+      } catch (err) {
+        errEl.textContent = err.message || 'Sign up failed. Please try again.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Email OTP →';
       }
-      showAuthPanel('otp');
     });
 
     document.getElementById('resend-otp-btn').addEventListener('click', async () => {
@@ -1741,22 +1749,20 @@ Powered by PelMach Private Limited`;
         return;
       }
 
-      const users = getUsers();
-      users[pendingSignup.email] = {
+      setGuestMode(false);
+      const createdUser = {
         name: pendingSignup.name,
         email: pendingSignup.email,
-        phone: pendingSignup.fullPhone,
-        passHash: pendingSignup.passHash,
-        emailVerified: true,
-        createdAt: new Date().toISOString(),
-        enrolled: {},
-        receipts: {}
+        phone: pendingSignup.fullPhone
       };
-      saveUsers(users);
-
-      setActiveSession({ type: 'user', email: pendingSignup.email });
-      const createdUser = users[pendingSignup.email];
+      const needsConfirm = pendingSignup.needsEmailConfirm;
       pendingSignup = null;
+
+      if (needsConfirm) {
+        showToast('OTP verified. Please also click the confirmation link from Supabase in your email.');
+        showAuthPanel('login');
+        return;
+      }
 
       renderAppState();
       triggerSignInWelcome(createdUser);
@@ -1772,7 +1778,6 @@ Powered by PelMach Private Limited`;
       document.getElementById('welcome-salutation').textContent = `Dear ${user.name},`;
       welcomeModal.classList.add('open');
 
-      // Also dispatch real-time Welcome Confirmation Email
       await sendRealEmail({
         toEmail: user.email,
         toName: user.name,
@@ -1802,18 +1807,21 @@ Founder, PelMach Private Limited | Senior Discipline Engineer – Motor Control`
 
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const pass = document.getElementById('login-pass').value;
-      const passHash = await hashPassword(pass);
+      const btn = document.getElementById('login-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
 
-      const users = getUsers();
-      const user = users[email];
-      if (!user || user.passHash !== passHash) {
-        errEl.textContent = 'Invalid User ID (Email) or Password.';
-        return;
+      try {
+        const { user, profile } = await window.adaCloudAuth.signIn({ email, password: pass });
+        setGuestMode(false);
+        renderAppState();
+        triggerSignInWelcome({ name: profile?.full_name || user.email, email: user.email });
+      } catch (err) {
+        errEl.textContent = err.message || 'Invalid User ID (Email) or Password.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In to Academy →';
       }
-
-      setActiveSession({ type: 'user', email });
-      renderAppState();
-      triggerSignInWelcome(user);
     });
 
     document.getElementById('close-welcome-btn').addEventListener('click', () => welcomeModal.classList.remove('open'));
@@ -1821,11 +1829,11 @@ Founder, PelMach Private Limited | Senior Discipline Engineer – Motor Control`
 
     /* Guest User Mode (No Welcome Email, No Receipt & No Congratulation Mail Required) */
     document.getElementById('guest-login-btn').addEventListener('click', () => {
-  sessionStorage.removeItem(GUEST_ENROLLED_KEY);
-  setGuestMode(true);
-  renderAppState();
-  showToast('Browsing as Guest User');
-});
+      sessionStorage.removeItem(GUEST_ENROLLED_KEY);
+      setGuestMode(true);
+      renderAppState();
+      showToast('Browsing as Guest User');
+    });
 
     /* =====================================================================
        FORGOT PASSWORD FLOW (USER ID = REGISTERED EMAIL ADDRESS)
@@ -1850,42 +1858,23 @@ Founder, PelMach Private Limited | Senior Discipline Engineer – Motor Control`
       errEl.textContent = '';
 
       const email = document.getElementById('fp-email').value.trim().toLowerCase();
-      const users = getUsers();
-      if (!users[email]) {
-        errEl.textContent = 'No registered account found with this Email User ID.';
-        return;
-      }
-
-      const otp = generateSixDigitOtp();
-      pendingReset = { email, otp, expiresAt: Date.now() + 10 * 60 * 1000 };
-
       const btn = document.getElementById('fp-send-btn');
       btn.disabled = true;
-      btn.textContent = 'Sending Reset OTP...';
+      btn.textContent = 'Sending Reset Link...';
 
-      await sendRealEmail({
-        toEmail: email,
-        toName: users[email].name,
-        subject: `${otp} — Password Reset OTP for Abinash Dash Academy`,
-        bodyText:
-`Dear ${users[email].name},
-
-We received a password reset request for your Abinash Dash Academy account (User ID: ${email}).
-
-Your 6-digit Password Reset OTP is: ${otp}
-(Valid for 10 minutes)
-
-If you did not request this reset, please ignore this email.
-
-Regards,
-Abinash Dash Academy`
-      });
-
-      btn.disabled = false;
-      btn.textContent = 'Send Password Reset OTP →';
-      forgotReqForm.classList.add('hidden');
-      forgotResetForm.classList.remove('hidden');
-      showToast('Password reset OTP sent to ' + email);
+      try {
+        await window.adaCloudAuth.resetPassword(email);
+        pendingReset = { email };
+        showToast('Password reset link sent to ' + email);
+        errEl.style.color = 'var(--ok)';
+        errEl.textContent = 'Check your inbox for the Supabase password recovery link.';
+      } catch (err) {
+        errEl.style.color = 'var(--danger)';
+        errEl.textContent = err.message || 'Could not send password reset email.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Password Reset OTP →';
+      }
     });
 
     forgotResetForm.addEventListener('submit', async (e) => {
@@ -1893,35 +1882,22 @@ Abinash Dash Academy`
       const errEl = document.getElementById('fp-reset-err');
       errEl.textContent = '';
 
-      if (!pendingReset || Date.now() > pendingReset.expiresAt) {
-        errEl.textContent = 'Reset OTP expired. Please request a new code.';
-        return;
-      }
-
-      const otpInput = document.getElementById('fp-otp').value.trim();
       const newPass = document.getElementById('fp-new-pass').value;
       const newPassConfirm = document.getElementById('fp-new-pass-confirm').value;
 
-      if (otpInput !== pendingReset.otp) {
-        errEl.textContent = 'Incorrect 6-digit Reset OTP.';
-        return;
-      }
       if (newPass !== newPassConfirm) {
         errEl.textContent = 'New Password and Confirm New Password do not match.';
         return;
       }
 
-      const users = getUsers();
-      users[pendingReset.email].passHash = await hashPassword(newPass);
-      saveUsers(users);
-
-      setActiveSession({ type: 'user', email: pendingReset.email });
-      const updatedUser = users[pendingReset.email];
-      pendingReset = null;
-
-      renderAppState();
-      showToast('Password updated successfully!');
-      triggerSignInWelcome(updatedUser);
+      try {
+        await window.adaCloudAuth.updatePassword(newPass);
+        pendingReset = null;
+        showToast('Password updated successfully!');
+        showAuthPanel('login');
+      } catch (err) {
+        errEl.textContent = err.message || 'Open the recovery link from your email first, then set your new password.';
+      }
     });
 
     /* =====================================================================
@@ -1936,8 +1912,10 @@ Abinash Dash Academy`
     const freeBtn = document.getElementById('free-action-btn');
 
     function renderAppState() {
-      const sess = getActiveSession();
-      if (!sess) {
+      const guest = isGuestMode();
+      const cloud = window.__ADA_CLOUD_STATE__;
+
+      if (!guest && !cloud?.user) {
         authView.classList.remove('hidden');
         dashView.classList.add('hidden');
         navUserChip.classList.add('hidden');
@@ -1948,56 +1926,53 @@ Abinash Dash Academy`
         return;
       }
 
-      const isGuest = sess.type === 'guest';
-      const user = isGuest ? { name: 'Guest User', email: '', enrolled: sess.enrolled || {}, receipts: {} } : getUsers()[sess.email];
-
-      if (!user) {
-        localStorage.removeItem(SESSION_KEY);
-        renderAppState();
-        return;
-      }
+      const enrolledFreeGuest = sessionStorage.getItem(GUEST_ENROLLED_KEY) === '1';
+      const displayName = guest ? 'Guest User' : (cloud.profile?.full_name || cloud.user.email);
+      const displayEmail = guest ? '' : cloud.user.email;
+      const hasFree = guest ? enrolledFreeGuest : Boolean(cloud.freeEnrollment);
 
       authView.classList.add('hidden');
       dashView.classList.remove('hidden');
       navUserChip.classList.remove('hidden');
       logoutBtn.classList.remove('hidden');
 
-      navUserName.textContent = isGuest ? 'Guest User' : user.name;
-      document.getElementById('dash-welcome-name').textContent = user.name;
-      document.getElementById('dash-role-kicker').textContent = isGuest ? 'GUEST PREVIEW SESSION' : `VERIFIED ENGINEER • ${user.email}`;
-      document.getElementById('wl-email').value = isGuest ? '' : user.email;
+      navUserName.textContent = displayName;
+      document.getElementById('dash-welcome-name').textContent = displayName;
+      document.getElementById('dash-role-kicker').textContent = guest
+        ? 'GUEST PREVIEW SESSION'
+        : `VERIFIED ENGINEER • ${displayEmail}`;
+      document.getElementById('wl-email').value = displayEmail;
 
-      const hasFree = Boolean(user.enrolled && user.enrolled.free);
       document.getElementById('stat-enrolled-count').textContent = (hasFree ? '1' : '0') + ' / 1';
-      document.getElementById('stat-plan-badge').textContent = isGuest ? 'GUEST' : (hasFree ? 'ENROLLED' : 'VERIFIED');
+      document.getElementById('stat-plan-badge').textContent = guest ? 'GUEST' : (hasFree ? 'ENROLLED' : 'VERIFIED');
 
       freeBtn.textContent = hasFree ? '▶ Open Free Classroom →' : 'Enroll Free via Checkout (₹0) →';
-      document.getElementById('free-card-caption').innerHTML = isGuest
+      document.getElementById('free-card-caption').innerHTML = guest
         ? '<span>Guest Mode: Instant Classroom Preview (Sign Up for Official Email Receipt)</span>'
         : '<span>✓ Instant Official Receipt &amp; Congratulatory Email to Registered Mail ID</span>';
 
-      viewReceiptNavBtn.classList.toggle('hidden', isGuest || !hasFree);
+      viewReceiptNavBtn.classList.toggle('hidden', guest || !hasFree);
 
       setTimeout(() => sizeWave('foc-wave'), 30);
     }
 
- logoutBtn.addEventListener('click', async () => {
-  if (isGuestMode()) {
-    setGuestMode(false);
-    sessionStorage.removeItem(GUEST_ENROLLED_KEY);
-    renderAppState();
-    showToast('Signed out of Guest session');
-    return;
-  }
+    logoutBtn.addEventListener('click', async () => {
+      if (isGuestMode()) {
+        setGuestMode(false);
+        sessionStorage.removeItem(GUEST_ENROLLED_KEY);
+        renderAppState();
+        showToast('Signed out of Guest session');
+        return;
+      }
 
-  try {
-    await window.adaCloudAuth.signOut();
-    renderAppState();
-    showToast('Signed out successfully');
-  } catch (err) {
-    showToast(err.message || 'Could not sign out');
-  }
-});
+      try {
+        await window.adaCloudAuth.signOut();
+        renderAppState();
+        showToast('Signed out successfully');
+      } catch (err) {
+        showToast(err.message || 'Could not sign out');
+      }
+    });
 
     document.querySelectorAll('[data-cfilter]').forEach(pill => {
       pill.addEventListener('click', () => {
@@ -2029,28 +2004,28 @@ Abinash Dash Academy`
     }
 
     freeBtn.addEventListener('click', () => {
-      const sess = getActiveSession();
-      if (!sess) return;
+      const guest = isGuestMode();
+      const cloud = window.__ADA_CLOUD_STATE__;
+      if (!guest && !cloud?.user) return;
 
-      if (sess.type === 'guest') {
-        if (sess.enrolled && sess.enrolled.free) {
+      if (guest) {
+        if (sessionStorage.getItem(GUEST_ENROLLED_KEY) === '1') {
           openClassroom('GUEST_SESSION');
           return;
         }
-        sess.enrolled = { free: true };
-        setActiveSession(sess);
+        sessionStorage.setItem(GUEST_ENROLLED_KEY, '1');
         renderAppState();
         openClassroom('GUEST_PREVIEW (No Receipt Issued)');
         return;
       }
 
-      const user = getUsers()[sess.email];
-      if (user.enrolled && user.enrolled.free) {
-        openClassroom(user.receipts.free.receiptNo);
+      if (cloud.freeEnrollment) {
+        openClassroom(cloud.freeEnrollment.receipt_no);
         return;
       }
 
-      document.getElementById('pay-user-email').textContent = `${user.name} • ${user.email}`;
+      const displayName = cloud.profile?.full_name || cloud.user.email;
+      document.getElementById('pay-user-email').textContent = `${displayName} • ${cloud.user.email}`;
       payModal.classList.add('open');
     });
 
@@ -2058,41 +2033,42 @@ Abinash Dash Academy`
 
     document.getElementById('gateway-checkout-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const sess = getActiveSession();
-      if (!sess || sess.type === 'guest') return;
+      const cloud = window.__ADA_CLOUD_STATE__;
+      if (isGuestMode() || !cloud?.user) return;
 
       const btn = document.getElementById('confirm-pay-btn');
       btn.disabled = true;
       btn.textContent = 'Issuing Official Receipt & Dispatching Email...';
-
-      const users = getUsers();
-      const user = users[sess.email];
 
       const now = new Date();
       const dateFormatted = now.toLocaleString('en-IN', {
         day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true
       });
       const randSeq = Math.floor(100000 + Math.random() * 900000);
-      const receiptObj = {
-        receiptNo: `INV-ADA-${now.getFullYear()}-${randSeq}`,
-        txnId: `TXN_ADA_${Math.random().toString(36).substring(2, 10).toUpperCase()}`,
-        issuedAt: dateFormatted,
-        courseTitle: FREE_COURSE.title,
-        amountPaid: 'INR 0.00 (100% Foundational Scholarship Waiver)'
-      };
+      const receiptNo = `INV-ADA-${now.getFullYear()}-${randSeq}`;
+      const txnId = `TXN_ADA_${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
 
-      user.enrolled = user.enrolled || {};
-      user.receipts = user.receipts || {};
-      user.enrolled.free = true;
-      user.receipts.free = receiptObj;
-      saveUsers(users);
+      try {
+        const saved = await window.adaCloudAuth.recordFreeEnrollment({ receiptNo, txnId });
+        const receiptObj = {
+          receiptNo: saved.receipt_no,
+          txnId: saved.txn_id,
+          issuedAt: dateFormatted,
+          courseTitle: FREE_COURSE.title,
+          amountPaid: 'INR 0.00 (100% Foundational Scholarship Waiver)'
+        };
 
-      // Dispatch Authentic Congratulatory Message + Itemized Official Receipt to Registered Email ID
-      const emailResult = await sendRealEmail({
-        toEmail: user.email,
-        toName: user.name,
-        subject: `Enrollment Confirmed & Official Receipt (${receiptObj.receiptNo}) — Abinash Dash Academy`,
-        bodyText:
+        const user = {
+          name: cloud.profile?.full_name || cloud.user.email,
+          email: cloud.user.email,
+          phone: cloud.profile?.phone || cloud.user.user_metadata?.phone || '—'
+        };
+
+        const emailResult = await sendRealEmail({
+          toEmail: user.email,
+          toName: user.name,
+          subject: `Enrollment Confirmed & Official Receipt (${receiptObj.receiptNo}) — Abinash Dash Academy`,
+          bodyText:
 `Dear ${user.name},
 
 Congratulations on officially enrolling in "${FREE_COURSE.title}" at Abinash Dash Academy!
@@ -2127,38 +2103,50 @@ Wishing you an inspiring and rigorous engineering learning journey!
 Warm regards,
 Abinash Dash
 Founder, Abinash Dash Academy & PelMach Private Limited`
-      });
+        });
 
-      btn.disabled = false;
-      btn.textContent = 'Complete Enrollment →';
-      payModal.classList.remove('open');
+        payModal.classList.remove('open');
+        document.getElementById('rcp-dispatch-status').textContent = emailResult.ok
+          ? `Official receipt & congratulatory mail sent to ${user.email}`
+          : `Official receipt generated for ${user.email} (Connect EmailJS keys in LIVE_CONFIG for live SMTP delivery)`;
 
-      document.getElementById('rcp-dispatch-status').textContent = emailResult.ok
-        ? `Official receipt & congratulatory mail sent to ${user.email}`
-        : `Official receipt generated for ${user.email} (Connect EmailJS keys in LIVE_CONFIG for live SMTP delivery)`;
-
-      populateReceiptView(user, receiptObj);
-      renderAppState();
-      receiptModal.classList.add('open');
+        populateReceiptView(user, receiptObj);
+        renderAppState();
+        receiptModal.classList.add('open');
+      } catch (err) {
+        showToast(err.message || 'Could not record enrollment.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Complete Enrollment →';
+      }
     });
 
     viewReceiptNavBtn.addEventListener('click', () => {
-      const sess = getActiveSession();
-      if (!sess || sess.type === 'guest') return;
-      const user = getUsers()[sess.email];
-      if (user && user.receipts && user.receipts.free) {
-        populateReceiptView(user, user.receipts.free);
-        receiptModal.classList.add('open');
-      }
+      const cloud = window.__ADA_CLOUD_STATE__;
+      if (isGuestMode() || !cloud?.user || !cloud.freeEnrollment) return;
+
+      const user = {
+        name: cloud.profile?.full_name || cloud.user.email,
+        email: cloud.user.email,
+        phone: cloud.profile?.phone || cloud.user.user_metadata?.phone || '—'
+      };
+      const receiptObj = {
+        receiptNo: cloud.freeEnrollment.receipt_no,
+        txnId: cloud.freeEnrollment.txn_id,
+        issuedAt: cloud.freeEnrollment.issued_at
+          ? new Date(cloud.freeEnrollment.issued_at).toLocaleString('en-IN')
+          : '—'
+      };
+      populateReceiptView(user, receiptObj);
+      receiptModal.classList.add('open');
     });
 
     document.getElementById('close-rcp-btn').addEventListener('click', () => receiptModal.classList.remove('open'));
     document.getElementById('print-rcp-btn').addEventListener('click', () => window.print());
     document.getElementById('launch-from-rcp-btn').addEventListener('click', () => {
       receiptModal.classList.remove('open');
-      const sess = getActiveSession();
-      const user = sess && sess.type === 'user' ? getUsers()[sess.email] : null;
-      openClassroom(user && user.receipts.free ? user.receipts.free.receiptNo : 'ACTIVE');
+      const cloud = window.__ADA_CLOUD_STATE__;
+      openClassroom(cloud?.freeEnrollment?.receipt_no || 'ACTIVE');
     });
 
     /* Coming Soon Waitlist Notification Form */
@@ -2228,9 +2216,14 @@ Founder, Abinash Dash Academy & PelMach Private Limited`
       requestAnimationFrame(drawWaves);
     }
 
+    window.onAdaCloudSession = () => {
+      renderAppState();
+    };
+
     renderAppState();
     waveIds.forEach(sizeWave);
     requestAnimationFrame(drawWaves);
   </script>
 </body>
 </html>
+```[cite: 3]
