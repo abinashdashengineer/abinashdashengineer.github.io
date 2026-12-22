@@ -1426,7 +1426,7 @@
       await syncProfile(user);
       const { data: profile } = await supabase
         .from('profiles')
-        .select('full_name, phone')
+        .select('full_name, phone, welcome_sent_at')
         .eq('id', user.id)
         .maybeSingle();
 
@@ -1489,6 +1489,25 @@
       async updatePassword(newPassword) {
         const { error } = await supabase.auth.updateUser({ password: newPassword });
         if (error) throw error;
+      },
+      async markWelcomeSent() {
+        const user = window.__ADA_CLOUD_STATE__?.user;
+        if (!user) return;
+        const nowIso = new Date().toISOString();
+        const { error } = await supabase
+          .from('profiles')
+          .upsert(
+            {
+              id: user.id,
+              full_name: window.__ADA_CLOUD_STATE__?.profile?.full_name || user.user_metadata?.full_name || user.email,
+              phone: window.__ADA_CLOUD_STATE__?.profile?.phone || user.user_metadata?.phone || '',
+              welcome_sent_at: nowIso
+            },
+            { onConflict: 'id' }
+          );
+        if (!error && window.__ADA_CLOUD_STATE__?.profile) {
+          window.__ADA_CLOUD_STATE__.profile.welcome_sent_at = nowIso;
+        }
       }
     };
 
@@ -1765,7 +1784,7 @@ Powered by PelMach Private Limited`;
       }
 
       renderAppState();
-      triggerSignInWelcome(createdUser);
+      triggerSignInWelcome(createdUser, { isNewUser: true, showModal: true });
     });
 
     /* =====================================================================
@@ -1773,12 +1792,21 @@ Powered by PelMach Private Limited`;
     ====================================================================== */
     const welcomeModal = document.getElementById('welcome-modal');
 
-    async function triggerSignInWelcome(user) {
-      document.getElementById('welcome-user-sub').textContent = `User ID: ${user.email} • Verified Engineer`;
-      document.getElementById('welcome-salutation').textContent = `Dear ${user.name},`;
-      welcomeModal.classList.add('open');
+    async function triggerSignInWelcome(user, { isNewUser = false, showModal = true } = {}) {
+      const cloudProfile = window.__ADA_CLOUD_STATE__?.profile;
+      const alreadySent = Boolean(cloudProfile?.welcome_sent_at);
 
-      await sendRealEmail({
+      if (showModal) {
+        document.getElementById('welcome-user-sub').textContent = `User ID: ${user.email} • Verified Engineer`;
+        document.getElementById('welcome-salutation').textContent = `Dear ${user.name},`;
+        welcomeModal.classList.add('open');
+      }
+
+      if (!isNewUser || alreadySent) {
+        return;
+      }
+
+      const emailRes = await sendRealEmail({
         toEmail: user.email,
         toName: user.name,
         subject: 'Welcome to Abinash Dash Academy — EV Motor Control & Upcoming PMSM FOC Course!',
@@ -1798,6 +1826,10 @@ Warm regards,
 Abinash Dash
 Founder, PelMach Private Limited | Senior Discipline Engineer – Motor Control`
       });
+
+      if (emailRes.ok && window.adaCloudAuth?.markWelcomeSent) {
+        await window.adaCloudAuth.markWelcomeSent();
+      }
     }
 
     loginForm.addEventListener('submit', async (e) => {
@@ -1815,7 +1847,10 @@ Founder, PelMach Private Limited | Senior Discipline Engineer – Motor Control`
         const { user, profile } = await window.adaCloudAuth.signIn({ email, password: pass });
         setGuestMode(false);
         renderAppState();
-        triggerSignInWelcome({ name: profile?.full_name || user.email, email: user.email });
+        triggerSignInWelcome(
+          { name: profile?.full_name || user.email, email: user.email },
+          { isNewUser: false, showModal: false }
+        );
       } catch (err) {
         errEl.textContent = err.message || 'Invalid User ID (Email) or Password.';
       } finally {
@@ -2226,4 +2261,3 @@ Founder, Abinash Dash Academy & PelMach Private Limited`
   </script>
 </body>
 </html>
-```[cite: 3]
