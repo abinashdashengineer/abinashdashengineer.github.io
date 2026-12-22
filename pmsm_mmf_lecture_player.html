@@ -1,0 +1,3259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Abinash Dash Academy | 3-Phase PMSM Rotating MMF Fundamentals (15:00 LMS Lecture)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #070d19;
+      --bg-panel: #0f172a;
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-deep);
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    /* Custom thin dark scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1324;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+    /* Diagonal Academy Watermark Overlay */
+    .watermark-layer {
+      pointer-events: none;
+      user-select: none;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .watermark-text {
+      transform: rotate(-19deg);
+      white-space: nowrap;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    }
+    /* Formula styling */
+    .math-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(7, 13, 25, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .math-highlight {
+      border-color: rgba(56, 189, 248, 0.85);
+      background: linear-gradient(145deg, rgba(14, 116, 144, 0.22), rgba(15, 23, 42, 0.95));
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.88em;
+      margin: 0 3px;
+    }
+    .frac > span:first-child {
+      border-bottom: 1px solid currentColor;
+      padding: 0 3px 1px 3px;
+    }
+    .frac > span:last-child {
+      padding: 1px 3px 0 3px;
+    }
+    /* Custom range slider */
+    input[type="range"] {
+      accent-color: #38bdf8;
+    }
+    /* Sandboxed iframe Fullscreen Fallback (Cinema / Theater Mode) */
+    .cinema-fallback-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 9999 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      max-width: none !important;
+      border-radius: 0 !important;
+      border: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      background-color: #050a14 !important;
+    }
+    /* Live Word-by-Word Synchronized Caption Highlighting */
+    .cc-word-done {
+      color: #f8fafc;
+      transition: color 0.1s ease;
+    }
+    .cc-word-active {
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.24);
+      border-bottom: 2px solid #38bdf8;
+      border-radius: 4px;
+      padding: 0 3px;
+      font-weight: 600;
+    }
+    .cc-word-upcoming {
+      color: #94a3b8;
+    }
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar-anim {
+      animation: eqPulse 0.55s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+
+    /* Mobile-First LMS Layout Polish (<= 768px) */
+    @media (max-width: 768px) {
+      header .max-w-\[1640px\] {
+        padding: 10px 12px !important;
+        gap: 8px !important;
+      }
+      main.grid {
+        padding: 10px !important;
+        gap: 12px !important;
+      }
+      #videoStageShell {
+        border-radius: 14px !important;
+      }
+      #videoStageShell .grid.min-h-\[430px\] {
+        min-height: 0 !important;
+      }
+      #videoStageShell .lg\:col-span-7 {
+        min-height: 230px !important;
+        max-height: 260px !important;
+      }
+      #canvasTelemetry {
+        font-size: 9.5px !important;
+        padding: 4px 8px !important;
+        max-width: calc(100% - 24px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #videoStageShell .lg\:col-span-5 {
+        padding: 12px !important;
+      }
+      #equationsContainer .math-card {
+        padding: 10px !important;
+      }
+      #equationsContainer .mono {
+        font-size: 12px !important;
+      }
+      #subtitleOverlay {
+        padding: 8px 10px !important;
+        min-height: 52px !important;
+      }
+      #subtitleText {
+        font-size: 12px !important;
+        line-height: 1.45 !important;
+      }
+      #timelineTrack {
+        height: 18px !important;
+        touch-action: none;
+      }
+      #playPauseBtn {
+        padding: 8px 12px !important;
+        font-size: 12px !important;
+      }
+      #voiceSelect, #rateSelect {
+        max-width: 118px !important;
+        font-size: 11px !important;
+        padding: 6px 8px !important;
+      }
+      #sidebarColumn {
+        height: 400px !important;
+        border-radius: 14px !important;
+      }
+    }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- TOP ACADEMY BRANDING HEADER -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-[#070d19]/95 backdrop-blur-md">
+    <div class="max-w-[1640px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500/25 to-emerald-500/25 border border-sky-400/40 flex items-center justify-center shadow-inner">
+          <span class="mono font-extrabold text-sm text-sky-300">ADA</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">
+              Abinash Dash Academy
+            </h1>
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
+              Powered by PelMach Private Limited
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            Module 01 • 3-Phase PMSM Rotating MMF Fundamentals (15:00 Paid LMS Masterclass)
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Right Controls: Male Instructor Voice Engine, Watermark Opacity, Lab Tools -->
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+        <!-- Instant Male Instructor Persona Selector & Preview -->
+        <div class="flex items-center gap-1.5 bg-slate-900/95 border border-sky-500/35 rounded-lg px-2.5 py-1 shadow-sm">
+          <span id="voiceEngineDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="text-[11px] text-slate-400 hidden sm:inline">Instructor:</span>
+          <select id="engineModeSelect" class="bg-transparent text-xs font-semibold text-sky-300 focus:outline-none cursor-pointer" title="Choose Male Instructor Voice Persona (Instant Zero-Delay Sync)">
+            <option value="mentor" class="bg-slate-900 text-slate-100" selected>Male Mentor • Warm &amp; Clear (Instant)</option>
+            <option value="professor" class="bg-slate-900 text-slate-100">Male Professor • Crisp Articulation</option>
+            <option value="baritone" class="bg-slate-900 text-slate-100">Male Baritone • Calm Studio</option>
+          </select>
+          <button id="testMaleVoiceBtn" class="ml-1 px-2 py-0.5 rounded bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 border border-sky-400/30 text-[11px] font-medium transition" title="Hear an instant sample of the Male Instructor Voice">
+            Test Voice
+          </button>
+        </div>
+
+        <!-- Optional Lab Tools (Watermark & Strictly-Off-By-Default Lab Tone) -->
+        <details class="relative">
+          <summary class="list-none cursor-pointer px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 border border-slate-800 text-slate-300 hover:border-slate-600 transition select-none">
+            Lab Tools ▾
+          </summary>
+          <div class="absolute right-0 mt-2 w-64 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl p-3 space-y-3 z-50">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-slate-300">Watermark Opacity</span>
+              <input id="watermarkSlider" type="range" min="0.02" max="0.24" step="0.01" value="0.07" class="w-24 h-1.5 cursor-pointer" />
+            </div>
+            <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-slate-200 font-medium">Lab Acoustic Demo</div>
+                <div class="text-[10px] text-slate-400">Muted by default for clean speech</div>
+              </div>
+              <button id="motorToneBtn" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-950 border border-slate-700 text-slate-400 hover:text-amber-300 transition">
+                <span id="motorToneDot" class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+                <span>OFF</span>
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <!-- Course Completion Pill -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-lg px-3 py-1.5 flex items-center gap-2">
+          <span class="text-[11px] text-slate-400">Progress</span>
+          <span id="courseProgressPct" class="mono text-xs font-bold text-emerald-400">0%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LMS WORKSPACE -->
+  <main class="flex-1 max-w-[1640px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+    <!-- LEFT/CENTER COLUMN: 16:9 VIDEO STAGE + TRANSPORT CONTROLS -->
+    <section id="playerColumn" class="xl:col-span-8 flex flex-col gap-3">
+
+      <!-- VIDEO STAGE SHELL -->
+      <div id="videoStageShell" class="relative w-full rounded-2xl overflow-hidden border border-slate-800 bg-[#050a14] shadow-2xl flex flex-col">
+
+        <!-- Stage Top Status Ribbon -->
+        <div class="relative z-30 flex items-center justify-between px-4 py-2 bg-[#091224]/90 border-b border-slate-800/80 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="slideBadge" class="mono font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 shrink-0">
+              CHAPTER 01 / 12
+            </span>
+            <h2 id="stageSlideTitle" class="font-semibold text-slate-100 truncate">
+              Why Rotating MMF Matters &amp; Synchronous Speed
+            </h2>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span id="voiceSyncBadge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              STUDIO MALE AI READY
+            </span>
+            <button id="toggleSidebarBtn" class="px-2 py-1 rounded bg-slate-800/90 hover:bg-slate-700 text-slate-300 text-[11px] font-medium transition" title="Expand/Collapse Syllabus Panel">
+              Sidebar
+            </button>
+          </div>
+        </div>
+
+        <!-- SPLIT VIEWPORT: LEFT CANVAS (60%) + RIGHT EQUATION & DERIVATION SLIDE CARD (40%) -->
+        <div class="relative w-full grid grid-cols-1 lg:grid-cols-12 min-h-[430px] sm:min-h-[500px] bg-[#060b17]">
+
+          <!-- DIAGONAL ACADEMY WATERMARK OVERLAY -->
+          <div id="watermarkLayer" class="watermark-layer" style="opacity: 0.07;">
+            <div class="watermark-text text-base sm:text-xl md:text-2xl">
+              Abinash Dash Academy &nbsp;;&nbsp; Powered by PelMach Private Limited
+            </div>
+            <div class="watermark-text text-lg sm:text-2xl md:text-3xl">
+              Abinash Dash Academy &nbsp;;&nbsp; Powered by PelMach Private Limited
+            </div>
+            <div class="watermark-text text-base sm:text-xl md:text-2xl">
+              Abinash Dash Academy &nbsp;;&nbsp; Powered by PelMach Private Limited
+            </div>
+          </div>
+
+          <!-- LEFT/CENTER: 60FPS PHYSICS & VECTOR GRAPHICS CANVAS -->
+          <div class="lg:col-span-7 relative flex flex-col border-b lg:border-b-0 lg:border-r border-slate-800/80 min-h-[300px] sm:min-h-[430px]">
+            <canvas id="lectureCanvas" class="w-full h-full block flex-1"></canvas>
+            <!-- Live telemetry readout -->
+            <div id="canvasTelemetry" class="absolute top-3 left-3 z-20 mono text-[11px] bg-slate-950/80 border border-slate-800/90 rounded-lg px-2.5 py-1.5 text-slate-300 pointer-events-none">
+              θ_e: 0° | n_s: 1500 RPM
+            </div>
+          </div>
+
+          <!-- RIGHT: INTEGRATED EQUATION & ENGINEERING INSIGHT CARD -->
+          <div class="lg:col-span-5 p-4 sm:p-5 flex flex-col justify-between bg-gradient-to-b from-[#0b1426] to-[#070d19] z-20">
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between">
+                <span id="cardEyebrow" class="text-[11px] font-bold uppercase tracking-widest text-sky-400">
+                  Chapter 01 • Machine Topology
+                </span>
+                <span id="cardTimeRange" class="mono text-[11px] text-slate-400">
+                  00:00 – 01:15
+                </span>
+              </div>
+
+              <!-- Dynamic Mathematical Equations Container -->
+              <div id="equationsContainer" class="space-y-2.5"></div>
+
+              <!-- Key Engineering Takeaways -->
+              <div class="pt-1">
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 mb-2">
+                  Core Engineering Insights
+                </div>
+                <ul id="bulletsContainer" class="space-y-2 text-xs sm:text-[13px] text-slate-200 leading-relaxed"></ul>
+              </div>
+            </div>
+
+            <!-- Footer brand stamp inside slide card -->
+            <div class="mt-4 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-500">
+              <span>Abinash Dash Academy • PelMach Pvt. Ltd.</span>
+              <span id="cueCounterBadge" class="mono text-sky-400/90 font-semibold">Cue 1 / 7</span>
+            </div>
+          </div>
+
+          <!-- CINEMA CLOSED-CAPTION SUBTITLE BAR OVERLAY (LIVE WORD-SYNCED TO AUDIO) -->
+          <div id="subtitleOverlay" class="lg:col-span-12 relative z-30 px-4 py-3 bg-black/90 border-t border-slate-800/90 backdrop-blur-md flex items-center justify-center gap-3 min-h-[68px]">
+            <!-- Live Voice Activity Equalizer Indicator -->
+            <div id="voiceEqIndicator" class="hidden sm:flex items-end gap-0.5 h-4 shrink-0 opacity-40" title="Live Voice Audio Activity">
+              <span class="w-1 h-3 bg-sky-400 rounded-sm"></span>
+              <span class="w-1 h-4 bg-emerald-400 rounded-sm"></span>
+              <span class="w-1 h-2.5 bg-sky-400 rounded-sm"></span>
+            </div>
+            <p id="subtitleText" class="text-center text-xs sm:text-sm md:text-[15px] font-medium text-slate-100 max-w-4xl leading-relaxed tracking-wide">
+              Click <span class="text-sky-300 font-semibold">Play Lecture</span> (or <span class="text-sky-300 font-semibold">Test Voice</span> above) to start instant male voice narration with word-by-word synchronized subtitles.
+            </p>
+          </div>
+        </div>
+
+        <!-- LMS SEEKABLE TIMELINE WITH 12 CHAPTER MARKERS & HOVER TOOLTIP -->
+        <div class="relative z-30 bg-[#0b1324] px-4 pt-3 pb-2 border-t border-slate-800">
+          <!-- Hover Tooltip -->
+          <div id="timelineTooltip" class="hidden absolute -top-9 transform -translate-x-1/2 px-2.5 py-1 rounded bg-slate-900 border border-sky-400/50 text-[11px] text-slate-100 shadow-lg pointer-events-none whitespace-nowrap z-50">
+            00:00 • Slide 01
+          </div>
+
+          <!-- Interactive Track -->
+          <div id="timelineTrack" class="relative w-full h-3 bg-slate-800/90 rounded-full cursor-pointer group flex items-center">
+            <div id="timelineProgress" class="h-full bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 rounded-full relative transition-all duration-75" style="width: 0%;">
+              <div class="w-3.5 h-3.5 rounded-full bg-white shadow-md shadow-sky-400/60 border-2 border-sky-400 absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 scale-95 group-hover:scale-110 transition"></div>
+            </div>
+            <!-- 12 Chapter Tick Markers Container -->
+            <div id="chapterTicksContainer" class="absolute inset-0 pointer-events-none"></div>
+          </div>
+
+          <!-- Transport Controls Row -->
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Left Transport Buttons -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <button id="playPauseBtn" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-semibold text-xs sm:text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-md shadow-sky-500/20 transition">
+                <svg id="playIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                <span id="playBtnLabel">Play Lecture</span>
+              </button>
+
+              <button id="prevSlideBtn" class="p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-600 text-slate-300 hover:text-white transition" title="Previous Slide">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 20L9 12l10-8v16zM5 19V5"/></svg>
+              </button>
+
+              <button id="back10Btn" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-600 text-slate-300 hover:text-white text-xs mono transition" title="Step Back 10 Seconds">
+                -10s
+              </button>
+
+              <button id="fwd10Btn" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-600 text-slate-300 hover:text-white text-xs mono transition" title="Step Forward 10 Seconds">
+                +10s
+              </button>
+
+              <button id="nextSlideBtn" class="p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-600 text-slate-300 hover:text-white transition" title="Next Slide">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8V4zm14 1v14"/></svg>
+              </button>
+
+              <!-- Time Display -->
+              <div class="mono text-xs sm:text-sm text-slate-200 pl-1">
+                <span id="currentTimeDisplay" class="text-sky-300 font-semibold">00:00</span>
+                <span class="text-slate-500"> / </span>
+                <span id="totalTimeDisplay" class="text-slate-400">15:00</span>
+              </div>
+            </div>
+
+            <!-- Right Audio / Voice / CC / Speed / Fullscreen Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <!-- Male Voice Toggle -->
+              <button id="voiceToggleBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25 transition" title="Toggle Male Instructor Voiceover">
+                Male Voice: ON
+              </button>
+
+              <!-- System Male Voice Selector -->
+              <select id="voiceSelect" class="max-w-[165px] bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-sky-400" title="System Male Voice Selection">
+                <option value="">Auto Male HD Voice</option>
+              </select>
+
+              <!-- Volume Slider -->
+              <div class="hidden sm:flex items-center gap-1 bg-slate-900 border border-slate-800 rounded-lg px-2 py-1" title="Instructor Voice Volume">
+                <svg class="w-3.5 h-3.5 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.95" class="w-14 h-1.5 cursor-pointer" />
+              </div>
+
+              <!-- Speed Selector (Calm Explanatory Default 0.95x) -->
+              <select id="rateSelect" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs mono text-slate-200 focus:outline-none focus:border-sky-400" title="Instructor Delivery Pace">
+                <option value="0.8">0.80x Calm</option>
+                <option value="0.95" selected>0.95x Ideal</option>
+                <option value="1">1.00x Normal</option>
+                <option value="1.15">1.15x Brisk</option>
+              </select>
+
+              <!-- Closed Captions Toggle -->
+              <button id="ccToggleBtn" class="px-2.5 py-1.5 rounded-lg text-xs font-bold mono bg-sky-500/20 text-sky-300 border border-sky-400/40 hover:bg-sky-500/30 transition" title="Toggle Closed Captions">
+                CC
+              </button>
+
+              <!-- Fullscreen Toggle -->
+              <button id="fullscreenBtn" class="p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-600 text-slate-300 hover:text-white transition" title="Toggle Fullscreen Stage">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK MODULE METADATA BAR BELOW PLAYER -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-slate-900/70 border border-slate-800/90 rounded-xl p-3">
+          <div class="text-[11px] text-slate-400">Course Module</div>
+          <div class="text-xs sm:text-sm font-semibold text-white mt-0.5">12 Chapters • 15:00 Masterclass</div>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800/90 rounded-xl p-3">
+          <div class="text-[11px] text-slate-400">Mathematical Rigor</div>
+          <div class="text-xs sm:text-sm font-semibold text-sky-300 mt-0.5">Ampère Law → Clarke/Park → FOC</div>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800/90 rounded-xl p-3">
+          <div class="text-[11px] text-slate-400">Audio &amp; Subtitles</div>
+          <div id="speechEngineStatus" class="text-xs sm:text-sm font-semibold text-emerald-400 mt-0.5">Word-Level Cue Sync Active</div>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800/90 rounded-xl p-3">
+          <div class="text-[11px] text-slate-400">Studio Assets</div>
+          <button id="quickDownloadSrtBtn" class="text-xs sm:text-sm font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-2 mt-0.5 text-left">
+            Export .SRT + .TXT Pack →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT SIDEBAR: 12 CHAPTERS | LIVE TRANSCRIPT | PORTAL QUIZ & EXPORT -->
+    <aside id="sidebarColumn" class="xl:col-span-4 bg-[#0b1324] border border-slate-800 rounded-2xl overflow-hidden flex flex-col h-[680px] shadow-xl">
+      <!-- Tabs Header -->
+      <div class="grid grid-cols-3 border-b border-slate-800 bg-[#080f1e] p-1 gap-1">
+        <button data-tab="chapters" class="sidebar-tab-btn py-2 px-2 rounded-xl text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition">
+          12 Chapters
+        </button>
+        <button data-tab="transcript" class="sidebar-tab-btn py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
+          Live Transcript
+        </button>
+        <button data-tab="quiz" class="sidebar-tab-btn py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
+          Quiz &amp; Export
+        </button>
+      </div>
+
+      <!-- TAB 1: 12 CHAPTERS SYLLABUS -->
+      <div id="tab-chapters" class="sidebar-tab-pane flex-1 overflow-y-auto p-3 space-y-2"></div>
+
+      <!-- TAB 2: AUTO-SCROLLING CLICKABLE TRANSCRIPT -->
+      <div id="tab-transcript" class="sidebar-tab-pane hidden flex-1 overflow-y-auto p-3 space-y-2"></div>
+
+      <!-- TAB 3: PORTAL QUIZ & STUDIO SRT/TXT EXPORT -->
+      <div id="tab-quiz" class="sidebar-tab-pane hidden flex-1 overflow-y-auto p-4 space-y-5">
+        <!-- Studio Export Box -->
+        <div class="bg-slate-900/90 border border-sky-500/30 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-sky-300">
+              LMS Studio Production Exports
+            </h3>
+            <span class="mono text-[10px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">84 Cues • 900s</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Download the exact timestamped closed-caption <code class="text-amber-300">.SRT</code> file or the complete 15-minute word-for-word engineering narration script (<code class="text-emerald-300">.TXT</code>) branded for Abinash Dash Academy.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="downloadSrtBtn" class="py-2 px-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+              <span>Download .SRT</span>
+            </button>
+            <button id="downloadTxtBtn" class="py-2 px-3 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+              <span>Download Script .TXT</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Portal Verification Quiz -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">
+              Module 01 Certification Check
+            </h3>
+            <span id="quizScoreBadge" class="mono text-xs text-slate-300 bg-slate-800 px-2.5 py-0.5 rounded">
+              Score: 0 / 3
+            </span>
+          </div>
+          <div id="quizContainer" class="space-y-3"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- SUPABASE DIRECT CLOUD PROGRESS PERSISTENCE FOR STANDALONE & EMBEDDED LMS -->
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://fndedsbmzerjgifehnlt.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_gY9YjPMFRZlJnPqyQjzSSA_UZ6gYpOM';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const CERT_PROGRESS_PREFIX = 'ada_course_progress_v1_';
+    const CERT_META_PREFIX = 'ada_cert_meta_v1_';
+    const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('ada_progress_channel_v1') : null;
+
+    let activeUser = null;
+    let activeProfile = null;
+    let lastSavedCloudPct = -1;
+    let saveInFlight = false;
+
+    async function computeCertId(userId, email) {
+      const raw = `${userId || 'anon'}::${(email || '').toLowerCase()}::ADA_CERT_2026`;
+      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+      const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      return `CERT-ADA-${hex.slice(0, 12).toUpperCase()}`;
+    }
+
+    function getBestKnownPct(userId, cloudPct) {
+      if (!userId) {
+        const guestGuest = Number(localStorage.getItem(CERT_PROGRESS_PREFIX + 'guest') || '0');
+        return Number.isFinite(guestGuest) ? Math.max(0, Math.min(100, guestGuest)) : 0;
+      }
+      const localVal = Number(localStorage.getItem(CERT_PROGRESS_PREFIX + userId) || '0');
+      const best = Math.max(
+        Number.isFinite(localVal) ? localVal : 0,
+        Number.isFinite(cloudPct) ? cloudPct : 0
+      );
+      return Math.max(0, Math.min(100, Math.round(best)));
+    }
+
+    async function hydrateFromCloud() {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const user = sessionData?.session?.user || null;
+      activeUser = user;
+
+      if (!user) {
+        const isGuest = sessionStorage.getItem('ada_guest_mode_v1') === '1';
+        if (isGuest) {
+          const gPct = getBestKnownPct(null, 0);
+          window.__adaSetHydratedProgress?.('guest', gPct);
+        }
+        return;
+      }
+
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('full_name, phone, progress_pct, cert_id, cert_issued_at')
+        .eq('id', user.id)
+        .maybeSingle();
+
+      activeProfile = profile || null;
+      const cloudPct = profile?.cert_id ? 100 : Number(profile?.progress_pct || 0);
+      const bestPct = getBestKnownPct(user.id, cloudPct);
+      lastSavedCloudPct = cloudPct;
+
+      localStorage.setItem(CERT_PROGRESS_PREFIX + user.id, String(bestPct));
+      window.__adaSetHydratedProgress?.(user.id, bestPct);
+
+      // If local progress is ahead of cloud, push it up right away
+      if (bestPct > cloudPct || (bestPct >= 100 && !profile?.cert_id)) {
+        await persistPctToCloud(bestPct);
+      }
+    }
+
+    async function persistPctToCloud(pct) {
+      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+      if (!activeUser) {
+        if (sessionStorage.getItem('ada_guest_mode_v1') === '1') {
+          localStorage.setItem(CERT_PROGRESS_PREFIX + 'guest', String(clamped));
+          bc?.postMessage({ key: 'guest', progressPct: clamped });
+        }
+        return;
+      }
+
+      const uid = activeUser.id;
+      const prevLocal = Number(localStorage.getItem(CERT_PROGRESS_PREFIX + uid) || '0');
+      const best = Math.max(prevLocal, lastSavedCloudPct, clamped);
+      localStorage.setItem(CERT_PROGRESS_PREFIX + uid, String(best));
+      bc?.postMessage({ key: uid, progressPct: best });
+
+      const needsCert = best >= 100 && !activeProfile?.cert_id;
+      if (!needsCert && best <= lastSavedCloudPct) return;
+      if (saveInFlight && best < 100) return;
+
+      saveInFlight = true;
+      try {
+        const updateFields = {
+          full_name: activeProfile?.full_name || activeUser.user_metadata?.full_name || activeUser.email,
+          phone: activeProfile?.phone || activeUser.user_metadata?.phone || '',
+          progress_pct: best
+        };
+
+        if (best >= 100) {
+          const certId = activeProfile?.cert_id || await computeCertId(uid, activeUser.email);
+          const issuedIso = activeProfile?.cert_issued_at || new Date().toISOString();
+          updateFields.cert_id = certId;
+          updateFields.cert_issued_at = issuedIso;
+
+          const record = {
+            certId,
+            ownerKey: uid,
+            name: updateFields.full_name,
+            email: activeUser.email,
+            issuedAt: new Date(issuedIso).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+          };
+          localStorage.setItem(CERT_META_PREFIX + uid, JSON.stringify(record));
+        }
+
+        let { data, error } = await supabase
+          .from('profiles')
+          .update(updateFields)
+          .eq('id', uid)
+          .select('full_name, phone, progress_pct, cert_id, cert_issued_at')
+          .maybeSingle();
+
+        if (!error && !data) {
+          const res = await supabase
+            .from('profiles')
+            .upsert({ id: uid, ...updateFields }, { onConflict: 'id' })
+            .select('full_name, phone, progress_pct, cert_id, cert_issued_at')
+            .single();
+          data = res.data;
+          error = res.error;
+        }
+
+        if (!error && data) {
+          activeProfile = data;
+          lastSavedCloudPct = Number(data.progress_pct || best);
+          bc?.postMessage({ key: uid, progressPct: lastSavedCloudPct });
+        } else if (error) {
+          console.warn('LMS Supabase progress save error:', error.message);
+        }
+      } finally {
+        saveInFlight = false;
+      }
+    }
+
+    window.__adaSaveProgressFromLms = (pct) => {
+      void persistPctToCloud(pct);
+    };
+
+    supabase.auth.onAuthStateChange(() => {
+      void hydrateFromCloud();
+    });
+    void hydrateFromCloud();
+  </script>
+
+  <script>
+    /**
+     * ========================================================================
+     * ABINASH DASH ACADEMY (POWERED BY PELMACH PRIVATE LIMITED)
+     * FULL 15-MINUTE (900-SECOND) INTERACTIVE LMS VIDEO LECTURE ENGINE
+     * INSTANT SYNCHRONOUS MALE INSTRUCTOR VOICE + WORD-BY-WORD CAPTION SYNC
+     * ========================================================================
+     */
+
+    const TOTAL_DURATION = 900; // 15 minutes = 900.0 seconds
+
+    // 12 In-Depth Chapters (75s each = 900s, 7 cues per chapter = 84 cues)
+    const SLIDES = [
+      {
+        id: 1,
+        start: 0,
+        end: 75,
+        eyebrow: 'Chapter 01 • Why Rotating MMF Matters',
+        title: 'Why Rotating MMF Matters & Synchronous Speed (ns = 120f / P)',
+        equations: [
+          {
+            label: 'Synchronous Mechanical Speed (RPM)',
+            html: 'n<sub>s</sub> = <span class="frac"><span>120 &middot; f<sub>e</sub></span><span>P</span></span> = <span class="frac"><span>60 &middot; f<sub>e</sub></span><span>p</span></span>',
+            cueRange: [0, 3]
+          },
+          {
+            label: 'Locked Rotor-Field Synchronization',
+            html: '&omega;<sub>m</sub> = <span class="frac"><span>&omega;<sub>e</sub></span><span>p</span></span> , &nbsp; P = 2p',
+            cueRange: [4, 6]
+          }
+        ],
+        bullets: [
+          'Stator windings carry no moving parts, yet create a smoothly spinning magnetic wave in the air gap.',
+          'Permanent magnets on the rotor lock onto this travelling stator wave like invisible magnetic gears.',
+          'More magnetic poles give higher low-speed torque density at a proportionally lower shaft RPM.'
+        ],
+        cues: [
+          {
+            caption: 'Welcome to Abinash Dash Academy, powered by PelMach Private Limited — Module 01: 3-Phase PMSM Rotating MMF.',
+            spoken: 'Welcome to Abinash Dash Academy, powered by PelMach Private Limited. In this fifteen-minute masterclass, we are going to build an intuitive, crystal-clear understanding of how a three-phase Permanent Magnet Synchronous Motor creates smooth, continuous rotation.'
+          },
+          {
+            caption: 'How do stationary copper coils spin a solid steel rotor without brushes or physical contact?',
+            spoken: 'Think about the core mystery of an electric motor for a moment. The outer stator coils never move—they are bolted firmly inside the housing. Yet somehow, they grab hold of a magnetic rotor and spin it silently at thousands of revolutions per minute.'
+          },
+          {
+            caption: 'The secret is a Rotating Magnetomotive Force (MMF) travelling cleanly around the narrow air gap.',
+            spoken: 'The secret is what engineers call a rotating magnetomotive force, or M-M-F. By timing the currents in our stationary coils just right, we make the magnetic North and South poles glide smoothly around the air gap.'
+          },
+          {
+            caption: 'Rotor permanent magnets lock onto the stator magnetic wave — zero slip, high efficiency.',
+            spoken: 'Unlike an induction motor, our rotor already carries strong permanent magnets. Those rotor magnets lock directly onto our travelling stator field, turning at the exact same speed with zero slip and virtually zero rotor heat.'
+          },
+          {
+            caption: 'Synchronous speed law: ns = 120 · fe / P (where fe is electrical frequency and P is pole count).',
+            spoken: 'How fast does that magnetic field spin? You can see the classic speed formula on the right. Synchronous speed equals one hundred and twenty, times the inverter frequency, divided by the total number of magnetic poles.'
+          },
+          {
+            caption: 'Example: At fe = 50 Hz in a 4-pole motor (p = 2 pole pairs), synchronous speed is 1500 RPM.',
+            spoken: 'For instance, if our inverter feeds fifty Hertz into the four-pole motor spinning on your canvas, one-twenty times fifty divided by four gives us right at fifteen hundred R-P-M.'
+          },
+          {
+            caption: 'To produce steady shaft torque, the stator MMF wave and rotor magnets must stay locked in step.',
+            spoken: 'Keep one golden rule in mind as we go forward: to produce steady, smooth shaft torque, our stator magnetic wave and the physical rotor magnets must stay locked together in perfect synchronism.'
+          }
+        ]
+      },
+      {
+        id: 2,
+        start: 75,
+        end: 150,
+        eyebrow: 'Chapter 02 • Spatial vs. Electrical Angles',
+        title: 'Stator Spatial Geometry (120° Mechanical vs. Electrical Displacement)',
+        equations: [
+          {
+            label: 'Electrical Angle vs. Mechanical Shaft Angle',
+            html: '&theta;<sub>e</sub> = p &middot; &theta;<sub>m</sub> = <span class="frac"><span>P</span><span>2</span></span> &theta;<sub>m</sub>',
+            cueRange: [0, 3]
+          },
+          {
+            label: 'Three-Phase Magnetic Axis Locations (Electrical)',
+            html: 'Axis A = 0&deg; , &nbsp; Axis B = +120&deg; , &nbsp; Axis C = +240&deg;',
+            cueRange: [4, 6]
+          }
+        ],
+        bullets: [
+          'One N–S pole pair spans a full 360° electrical magnetic cycle, regardless of physical pole count.',
+          'In a 4-pole motor (p = 2), 180° mechanical rotation already completes 360° electrical.',
+          'Phase belts A, B, and C are always spaced 120° apart on the electrical circle.'
+        ],
+        cues: [
+          {
+            caption: 'Before writing any wave equations, let us clarify mechanical degrees versus electrical degrees.',
+            spoken: 'Before we combine any magnetic waves, let us clear up a concept that trips up many engineers early on: the difference between mechanical angle and electrical angle.'
+          },
+          {
+            caption: 'Mechanical angle θm measures physical shaft rotation from 0° to 360°.',
+            spoken: 'Mechanical angle is simply what your eyes see when looking at the motor shaft. One full physical turn of the shaft is always three hundred and sixty mechanical degrees.'
+          },
+          {
+            caption: 'Electrical angle θe tracks magnetic N–S cycles: one North-South pair equals 360° electrical.',
+            spoken: 'Electrical angle, on the other hand, follows the magnets. Every time a sensor passes one North pole and one South pole, it has experienced one full magnetic cycle—or three hundred and sixty electrical degrees.'
+          },
+          {
+            caption: 'With p = 2 pole pairs (4 poles), θe = 2 · θm — one shaft turn covers 720° electrical.',
+            spoken: 'So if our rotor has four poles—meaning two pole pairs—a single physical turn sweeps past two complete North-South cycles. That means electrical angle is simply pole-pairs times mechanical angle.'
+          },
+          {
+            caption: 'Stator phase windings A, B, and C are placed 120° electrical apart around the bore.',
+            spoken: 'Why does that matter for winding layout? Because to build a symmetric three-phase stator, we always place our three phase coils—A, B, and C—one hundred and twenty electrical degrees apart.'
+          },
+          {
+            caption: 'Look at the color-coded slots: Cyan (Phase A at 0°), Amber (Phase B at 120°), Emerald (Phase C at 240°).',
+            spoken: 'Look at the color-coded axes on your screen. Phase A points along zero degrees, Phase B sits at one hundred and twenty electrical degrees, and Phase C sits at two hundred and forty degrees.'
+          },
+          {
+            caption: 'This symmetric 120° spatial geometry forms the physical stage for a rotating magnetic field.',
+            spoken: 'Think of these three stationary axes like three speakers arranged evenly around a circular room. Next, let us see what happens when just one of those coils is energized by itself.'
+          }
+        ]
+      },
+      {
+        id: 3,
+        start: 150,
+        end: 225,
+        eyebrow: 'Chapter 03 • Single-Phase Standing Wave',
+        title: 'Single-Phase Pulsating MMF (Forward & Backward Counter-Rotating Waves)',
+        equations: [
+          {
+            label: 'Single-Phase Standing Pulsating MMF',
+            html: 'F<sub>a</sub>(&theta;, t) = F<sub>m</sub> cos(&theta;) cos(&omega;<sub>e</sub>t)',
+            cueRange: [0, 3]
+          },
+          {
+            label: 'Counter-Rotating Half-Amplitude Decomposition',
+            html: 'F<sub>a</sub> = <span class="frac"><span>1</span><span>2</span></span>F<sub>m</sub> cos(&theta; &minus; &omega;<sub>e</sub>t) + <span class="frac"><span>1</span><span>2</span></span>F<sub>m</sub> cos(&theta; + &omega;<sub>e</sub>t)',
+            cueRange: [4, 6]
+          }
+        ],
+        bullets: [
+          'Ampère’s Law drives air-gap MMF proportional to enclosed coil turns times instantaneous current.',
+          'A single AC phase creates a stationary breathing wave whose peak never changes angle.',
+          'Any pulsating wave equals two equal half-strength waves spinning in opposite directions.'
+        ],
+        cues: [
+          {
+            caption: 'Energizing Phase A alone with AC current creates a stationary, breathing magnetic wave.',
+            spoken: 'Suppose we disconnect Phases B and C, and feed an alternating sinusoidal current into Phase A alone. What kind of magnetic field appears inside the air gap?'
+          },
+          {
+            caption: 'By Ampère’s Law, air-gap MMF follows spatial cosine cos(θ) scaled by current cos(ωt).',
+            spoken: 'Because Phase A is bolted down at zero degrees, its magnetic axis cannot move. When current rises to a positive peak, a strong North pole swells up along zero degrees.'
+          },
+          {
+            caption: 'Half a cycle later, current reverses sign — flipping North into South along the same fixed axis.',
+            spoken: 'Half a cycle later, the current reverses, and that exact same spot flips into a South pole. Watch the blue wave at the top of the diagram: it breathes up and down in place, like a guitar string.'
+          },
+          {
+            caption: 'A pure standing wave cannot self-start a motor in a single deterministic direction.',
+            spoken: 'Engineers call this a pulsating standing wave. Because it pushes equally clockwise and counter-clockwise, a single pulsating phase cannot smoothly start a synchronous rotor on its own.'
+          },
+          {
+            caption: 'Trigonometric insight: a standing wave splits into two counter-rotating waves of 0.5 Fm each!',
+            spoken: 'Here comes a beautiful piece of physical intuition. Look at the bottom circle on the canvas. Using a simple cosine identity, that breathing standing wave splits into twins spinning in opposite directions.'
+          },
+          {
+            caption: 'Green vector (0.5 F+) spins forward at +ωe; Rose vector (0.5 F−) spins backward at −ωe.',
+            spoken: 'Notice the green vector and the red vector, each carrying half the peak amplitude. One spins forward, the other spins backward at the exact same speed. Their vertical parts always cancel, leaving only the horizontal pulse!'
+          },
+          {
+            caption: 'Goal of 3-phase design: cancel the unwanted backward wave while reinforcing the forward wave.',
+            spoken: 'So the backward wave is already hiding inside a single phase. Our mission with three phases is simple: destroy that backward-spinning twin, and triple the forward-spinning wave.'
+          }
+        ]
+      },
+      {
+        id: 4,
+        start: 225,
+        end: 300,
+        eyebrow: 'Chapter 04 • The 1.5 Fm Superposition Proof',
+        title: 'Three-Phase Superposition & The 1.5 Fm Constant-Amplitude Proof',
+        equations: [
+          {
+            label: 'Balanced 3-Phase Spatial + Temporal Superposition',
+            html: 'F<sub>res</sub>(&theta;, t) = F<sub>a</sub>(&theta;, t) + F<sub>b</sub>(&theta;, t) + F<sub>c</sub>(&theta;, t)',
+            cueRange: [0, 2]
+          },
+          {
+            label: 'Backward Waves Vanish → Pure 1.5 Fm Forward Wave',
+            html: 'F<sub>res</sub>(&theta;, t) = <span class="frac"><span>3</span><span>2</span></span> F<sub>m</sub> cos(&theta; &minus; &omega;<sub>e</sub>t)',
+            cueRange: [3, 6]
+          }
+        ],
+        bullets: [
+          '120° spatial placement + 120° time delay causes all three forward half-waves to align in phase.',
+          'The three backward half-waves stay 120° apart from one another and cancel identically to zero.',
+          'Resultant MMF has constant magnitude 1.5 Fm at every instant and every angle.'
+        ],
+        cues: [
+          {
+            caption: 'Now excite all three 120°-spaced coils with balanced currents delayed by 120° in time.',
+            spoken: 'Now let us turn on all three phases together. Remember our symmetry: the coils sit one hundred and twenty degrees apart in space, and we feed them currents delayed by one hundred and twenty degrees in time.'
+          },
+          {
+            caption: 'Each phase launches its own 0.5 Fm forward wave and its own 0.5 Fm backward wave.',
+            spoken: 'Just like Phase A did, Phase B and Phase C each launch a half-strength forward wave and a half-strength backward wave into the air gap.'
+          },
+          {
+            caption: 'Look at the right-hand inset: the three backward vectors point 120° apart — summing to zero!',
+            spoken: 'Look over at the small vector cluster on the right of your canvas. For the backward waves, the spatial shift and the time shift add together, keeping those three backward arrows fanned out at one-twenty degrees. They cancel out completely to zero!'
+          },
+          {
+            caption: 'Meanwhile, in the forward waves, the 120° spatial shift and 120° time lag subtract and vanish!',
+            spoken: 'Now see what happens to the forward waves. Because Phase B sits one-twenty degrees ahead in space, waiting one-twenty degrees in time catches the forward wave right as it arrives! All three forward waves line up perfectly.'
+          },
+          {
+            caption: 'Three aligned 0.5 Fm forward waves add head-to-tail: 0.5 + 0.5 + 0.5 = 1.5 Fm!',
+            spoken: 'Add three aligned half-amplitude waves together—one-half plus one-half plus one-half—and we get a rock-steady resultant wave of one point five times F-max.'
+          },
+          {
+            caption: 'Watch the green resultant arrow trace a flawless constant-radius circle at speed ωe.',
+            spoken: 'Watch how the blue, amber, and purple phase arrows grow and shrink on the canvas, yet their head-to-tail green sum never flickers in length. It glides around a smooth circle.'
+          },
+          {
+            caption: 'Need to reverse motor direction? Simply swap any two phase leads (ABC → ACB).',
+            spoken: 'And if you ever want to spin the motor backward? You just swap any two phase wires. That flips the cancellation so the forward waves vanish and the backward waves team up instead.'
+          }
+        ]
+      },
+      {
+        id: 5,
+        start: 300,
+        end: 375,
+        eyebrow: 'Chapter 05 • Instantaneous Vector Snapshots',
+        title: 'Space-Vector Locus & Instantaneous Phase Snapshots (ωt = 0°, 90°, 180°)',
+        equations: [
+          {
+            label: 'Snapshot 1 (ωt = 0°): Phase A Peak',
+            html: 'i<sub>a</sub> = +I<sub>m</sub> , &nbsp; i<sub>b</sub> = &minus;0.5I<sub>m</sub> , &nbsp; i<sub>c</sub> = &minus;0.5I<sub>m</sub> &rArr; <b>F</b><sub>res</sub> = 1.5F<sub>m</sub> &ang;0&deg;',
+            cueRange: [0, 3]
+          },
+          {
+            label: 'Snapshot 2 (ωt = 90°) & Snapshot 3 (ωt = 120°)',
+            html: '&omega;t = 90&deg;: i<sub>a</sub> = 0, i<sub>b</sub> = +0.866I<sub>m</sub>, i<sub>c</sub> = &minus;0.866I<sub>m</sub> &rArr; 1.5F<sub>m</sub> &ang;90&deg;',
+            cueRange: [4, 6]
+          }
+        ],
+        bullets: [
+          'Freezing time at specific angles confirms why the field rotates physically without math guesswork.',
+          'At ωt = 0°, B and C pull backward along −60°/+60° axes, adding +0.5 Fm onto A’s +1.0 Fm.',
+          'At ωt = 90°, Phase A current is zero, yet B and C alone synthesize the full 1.5 Fm vertical peak!'
+        ],
+        cues: [
+          {
+            caption: 'Let us verify our formula visually by freezing time at three clear snapshots.',
+            spoken: 'Formulas are great, but nothing beats seeing why this works at a single frozen instant. Let us check three snapshots around the circle so you can verify it in your head anytime.'
+          },
+          {
+            caption: 'Snapshot 1 (ωt = 0°): Phase A is at +1.0 peak, while Phases B and C both carry −0.5 current.',
+            spoken: 'First, freeze time at zero degrees. Phase A is right at its full positive peak, pushing forward along zero degrees. At that exact moment, Phases B and C are both negative one-half.'
+          },
+          {
+            caption: 'Negative current in B (120°) and C (240°) pulls forward along 0°, adding +0.25 + 0.25 = +0.5 Fm!',
+            spoken: 'Because Phases B and C point backward on the left side of the circle, putting negative current into them actually flips their vectors forward toward Phase A! Each adds a quarter, giving one plus a half—one point five along zero degrees.'
+          },
+          {
+            caption: 'Snapshot 2 (ωt = 90°): Phase A passes through zero current (ia = 0). Does the field drop?',
+            spoken: 'Now roll forward a quarter cycle to ninety degrees. At ninety degrees, Phase A current drops completely to zero. Does our magnetic field weaken when Phase A turns off? Not at all!'
+          },
+          {
+            caption: 'At ωt = 90°, ib = +√3/2 Im and ic = −√3/2 Im — projecting purely vertically to 1.5 Fm ∠90°!',
+            spoken: 'At that moment, Phase B is strongly positive and Phase C is equally negative. Their horizontal parts cancel, and their vertical parts stack up to the exact same one point five amplitude, pointing straight up at ninety degrees.'
+          },
+          {
+            caption: 'Snapshot 3 (ωt = 180°): ia = −Im, ib = +0.5 Im, ic = +0.5 Im → 1.5 Fm pointing left at 180°.',
+            spoken: 'Move ahead to one hundred and eighty degrees, and Phase A hits its negative peak, pulling the full one point five vector cleanly over to the left.'
+          },
+          {
+            caption: 'Every phase smoothly hands the baton to its neighbor — creating a seamless circular locus.',
+            spoken: 'You can think of the three phases like runners passing a baton around a circular track—smoothly, continuously, without ever dropping speed or strength.'
+          }
+        ]
+      },
+      {
+        id: 6,
+        start: 375,
+        end: 450,
+        eyebrow: 'Chapter 06 • Practical Winding Design',
+        title: 'Winding Factor kw (Distribution kd × Pitch kp) & Practical Stator Slots',
+        equations: [
+          {
+            label: 'Combined Fundamental Winding Factor',
+            html: 'k<sub>w1</sub> = k<sub>d1</sub> &middot; k<sub>p1</sub> = <span class="frac"><span>sin(q&gamma;/2)</span><span>q sin(&gamma;/2)</span></span> &middot; sin<span class="frac"><span>&beta;&pi;</span><span>2</span></span>',
+            cueRange: [0, 3]
+          },
+          {
+            label: 'Practical 3-Phase Peak Air-Gap MMF',
+            html: 'F<sub>s1</sub> = <span class="frac"><span>3</span><span>2</span></span> &middot; <span class="frac"><span>4</span><span>&pi;</span></span> <span class="frac"><span>k<sub>w1</sub> N<sub>ph</sub></span><span>P</span></span> &radic;2 I<sub>rms</sub> &approx; 0.9 <span class="frac"><span>k<sub>w1</sub> N<sub>ph</sub> I<sub>rms</sub></span><span>p</span></span>',
+            cueRange: [4, 6]
+          }
+        ],
+        bullets: [
+          'Concentrated single-slot coils make harsh rectangular MMF steps loaded with harmonics.',
+          'Spreading coils across q adjacent slots creates a smooth staircase wave (distribution factor kd).',
+          'Shortening coil pitch to ~5/6 pole span cuts 5th and 7th harmonics dramatically (pitch factor kp).'
+        ],
+        cues: [
+          {
+            caption: 'How do real stator slots turn discrete copper wires into a smooth sinusoidal air-gap wave?',
+            spoken: 'Up to now, we assumed each phase naturally creates a smooth cosine wave in space. Let us look inside a real laminated stator core to see how motor designers actually shape that wave.'
+          },
+          {
+            caption: 'Putting all turns in one slot per pole makes a square MMF wave (~48% spatial THD).',
+            spoken: 'If we crammed all the copper turns of Phase A into a single big slot per pole, the magnetic field across the air gap would look like the jagged amber square wave on your canvas—full of rough harmonics.'
+          },
+          {
+            caption: 'Solution 1 — Distributed Windings: spread turns across q slots per pole per phase.',
+            spoken: 'To smooth that out, engineers spread each phase across several neighboring slots. Watch how the cyan staircase wave immediately begins to hug the green ideal sine wave.'
+          },
+          {
+            caption: 'Distribution factor kd (typically ~0.96) accounts for the slight angle offset between adjacent slots.',
+            spoken: 'Because neighboring slots sit at slightly different angles, their magnetic vectors add at a tiny angle rather than in a straight line. That slight geometric reduction is called the distribution factor, usually around point nine-six.'
+          },
+          {
+            caption: 'Solution 2 — Short-Pitching (Chording): coil span β ≈ 5/6 of a pole pitch targets 5th & 7th harmonics.',
+            spoken: 'Designers use a second clever trick called short-pitching, or chording. Instead of spanning a full hundred and eighty degrees from slot to return slot, they narrow the coil span slightly—often to five-sixths of a pole.'
+          },
+          {
+            caption: 'Total winding factor kw = kd · kp (typically 0.92–0.95) trades 5% peak for >70% harmonic reduction!',
+            spoken: 'Why give up three or four percent of peak field? Because that tiny pitch adjustment wipes out more than seventy percent of the troublesome fifth and seventh space harmonics. It is one of the best bargains in machine design.'
+          },
+          {
+            caption: 'Practical engineering rule: Resultant 3-phase fundamental MMF ≈ 0.9 · kw1 · Nph · Irms / p.',
+            spoken: 'Multiply the distribution factor and the pitch factor together, and you have the winding factor k-w—giving you an exact bridge from real copper turns and R-M-S current to air-gap magnetic strength.'
+          }
+        ]
+      },
+      {
+        id: 7,
+        start: 450,
+        end: 525,
+        eyebrow: 'Chapter 07 • Stationary α–β Frame',
+        title: 'Stationary Clarke Transformation (abc to alpha-beta Projection)',
+        equations: [
+          {
+            label: 'Stator Space Vector & Amplitude-Invariant Clarke Transform',
+            html: 'i<sub>&alpha;</sub> = i<sub>a</sub> , &nbsp;&nbsp; i<sub>&beta;</sub> = <span class="frac"><span>1</span><span>&radic;3</span></span>(i<sub>a</sub> + 2i<sub>b</sub>)',
+            cueRange: [0, 3]
+          },
+          {
+            label: '2/3 Scaling Keeps Vector Length Equal to Phase Peak Im',
+            html: '|<b>i</b><sub>&alpha;&beta;</sub>| = &radic;<span style="text-decoration:overline;">i<sub>&alpha;</sub><sup>2</sup> + i<sub>&beta;</sub><sup>2</sup></span> = I<sub>m</sub>',
+            cueRange: [4, 6]
+          }
+        ],
+        bullets: [
+          'In an isolated star winding, ia + ib + ic = 0, meaning only two currents are truly independent.',
+          'Clarke projection replaces three 120° axes (a, b, c) with two 90° stationary axes (alpha, beta).',
+          'Amplitude-invariant scaling (2/3) keeps the α–β vector radius equal to single-phase peak current.'
+        ],
+        cues: [
+          {
+            caption: 'Inverter microcontrollers need a simpler way to control 3 coupled AC phases in real time.',
+            spoken: 'Now let us step into the shoes of a control engineer programming the motor inverter. Trying to regulate three separate, coupled sine waves every fifty microseconds is awkward and unnecessary.'
+          },
+          {
+            caption: 'In a star-connected PMSM without a neutral wire, ia + ib + ic = 0 at every instant.',
+            spoken: 'Because our motor phases meet at an isolated star point, the three currents always add up to zero. That means if you know two currents, the third is already fixed—we really only have two degrees of freedom.'
+          },
+          {
+            caption: 'Edith Clarke’s insight: project the 3-phase 120° system onto 2 perpendicular stationary axes (α, β).',
+            spoken: 'Power systems pioneer Edith Clarke gave us a clean geometric shortcut. Instead of tracking three axes tilted at one-twenty degrees, we project our rotating space vector onto simple horizontal and vertical axes, called alpha and beta.'
+          },
+          {
+            caption: 'Alpha aligns with Phase A (0°); Beta points 90° ahead vertically.',
+            spoken: 'Look at the canvas diagram. The horizontal alpha axis lines right up with Phase A, while the vertical beta axis points straight up at ninety degrees.'
+          },
+          {
+            caption: 'With 2/3 amplitude-invariant scaling, iα = ia and iβ = (ia + 2ib) / √3.',
+            spoken: 'By multiplying by two-thirds, we offset that one-point-five three-phase gain we derived earlier. That keeps the length of our alpha-beta current vector nicely equal to the peak current in a single phase.'
+          },
+          {
+            caption: 'Watch the right-hand scope: three 120° waves collapse cleanly into cosine (iα) and sine (iβ).',
+            spoken: 'Watch the waveform trace on the right: three overlapping phase currents simplify into two clean ninety-degree cosine and sine waves—alpha and beta.'
+          },
+          {
+            caption: 'Next question: iα and iβ are still AC waves at high speed — how do we turn them into steady DC?',
+            spoken: 'That is much cleaner, yet alpha and beta are still oscillating AC signals. In the next chapter, one clever coordinate rotation turns those AC waves into flat, effortless DC lines.'
+          }
+        ]
+      },
+      {
+        id: 8,
+        start: 525,
+        end: 600,
+        eyebrow: 'Chapter 08 • Rotor-Locked d–q Frame',
+        title: 'Synchronous Park Transformation (alpha-beta to Rotor-Locked d-q Frame)',
+        equations: [
+          {
+            label: 'Park Rotation onto Rotor Electrical Angle θe',
+            html: 'i<sub>d</sub> = i<sub>&alpha;</sub> cos(&theta;<sub>e</sub>) + i<sub>&beta;</sub> sin(&theta;<sub>e</sub>)',
+            cueRange: [0, 3]
+          },
+          {
+            label: 'Quadrature Torque Current Component',
+            html: 'i<sub>q</sub> = &minus;i<sub>&alpha;</sub> sin(&theta;<sub>e</sub>) + i<sub>&beta;</sub> cos(&theta;<sub>e</sub>)',
+            cueRange: [4, 6]
+          }
+        ],
+        bullets: [
+          'The d-axis (direct) locks onto the rotor Permanent Magnet North pole flux vector ψpm.',
+          'The q-axis (quadrature) leads the d-axis by +90° electrical in the direction of rotation.',
+          'Viewed from the spinning rotor, the synchronously rotating stator MMF stands completely still!'
+        ],
+        cues: [
+          {
+            caption: 'Imagine standing on a spinning carousel watching a runner jog alongside you at the same speed.',
+            spoken: 'Imagine standing on a spinning playground carousel while a friend jogs around the outside at your exact same speed. To someone on the ground, your friend is moving fast. To you on the carousel, your friend looks completely still.'
+          },
+          {
+            caption: 'Robert Park’s transformation puts our coordinate axes directly onto the spinning PMSM rotor!',
+            spoken: 'That is the entire physical idea behind the Park Transformation. Instead of watching the magnetic vector spin past stationary stator coils, we mount our coordinate axes directly onto the spinning rotor!'
+          },
+          {
+            caption: 'Convention: Lock the d-axis (direct axis) right along the rotor magnet North flux ψpm.',
+            spoken: 'We call these two spinning axes d and q. By universal convention, we point the direct axis—the d-axis—straight through the center of the rotor’s permanent magnet North pole.'
+          },
+          {
+            caption: 'Place the q-axis (quadrature axis) 90° electrical ahead of the d-axis.',
+            spoken: 'Then we draw the quadrature axis—the q-axis—ninety electrical degrees ahead of the magnet pole in the direction of rotation.'
+          },
+          {
+            caption: 'Using rotor sensor angle θe, Park rotation projects (iα, iβ) onto (id, iq).',
+            spoken: 'An encoder or resolver tells our microcontroller the exact rotor angle at every instant. Feeding that angle into the cosine and sine rotation on your screen projects alpha and beta onto d and q.'
+          },
+          {
+            caption: 'Look at the bottom-right graph: AC stator currents become rock-steady, flat DC values id and iq!',
+            spoken: 'Look at the bottom-right plot on your canvas. Even though the physical wires carry fast alternating currents, inside the d-q frame, i-d and i-q become completely flat, steady DC numbers!'
+          },
+          {
+            caption: 'Decoupled control achieved: id governs magnetizing flux, while iq directly commands shaft torque.',
+            spoken: 'Suddenly, an AC synchronous motor behaves as simply as a classic DC motor: i-d shapes the magnetic flux along the magnet axis, and i-q pulls sideways at ninety degrees to create pure torque.'
+          }
+        ]
+      },
+      {
+        id: 9,
+        start: 600,
+        end: 675,
+        eyebrow: 'Chapter 09 • Torque & Rotor Saliency',
+        title: 'Electromagnetic Torque Production (SPM vs. IPMSM Reluctance Saliency)',
+        equations: [
+          {
+            label: 'Master PMSM Electromagnetic Torque Equation',
+            html: 'T<sub>e</sub> = <span class="frac"><span>3</span><span>2</span></span> p [ &psi;<sub>pm</sub> i<sub>q</sub> + (L<sub>d</sub> &minus; L<sub>q</sub>) i<sub>d</sub> i<sub>q</sub> ]',
+            cueRange: [0, 3]
+          },
+          {
+            label: 'Surface PMSM (Ld = Lq) vs. Interior PMSM (Lq > Ld)',
+            html: 'SPM: i<sub>d</sub> = 0 &rArr; T<sub>e</sub> = <span class="frac"><span>3</span><span>2</span></span>p&psi;<sub>pm</sub>i<sub>q</sub> &nbsp;|&nbsp; IPM: i<sub>d</sub> &lt; 0 adds Reluctance Torque!',
+            cueRange: [4, 6]
+          }
+        ],
+        bullets: [
+          'Magnet Torque (ψpm · iq) peaks when stator MMF pulls 90° ahead of the rotor magnet.',
+          'Surface PMSM (SPM): surface magnets act like wide air gaps on both axes, so Ld ≈ Lq.',
+          'Interior PMSM (IPM): buried magnets leave low-reluctance iron paths along q-axis, making Lq > Ld.'
+        ],
+        cues: [
+          {
+            caption: 'How do id and iq combine with rotor magnets to produce mechanical shaft Newton-meters?',
+            spoken: 'Now that we have steady DC currents i-d and i-q, let us look at the master torque equation on the right—arguably the most important equation in modern electric vehicle and servo design.'
+          },
+          {
+            caption: 'Term 1 — Magnet Alignment Torque: (3/2) · p · ψpm · iq.',
+            spoken: 'Inside the brackets, you see two distinct sources of torque. The first term—permanent magnet flux times i-q—is pure magnetic attraction, pulling the rotor magnet toward the quadrature stator field.'
+          },
+          {
+            caption: 'In a Surface PMSM (SPM), magnets sit on the outer rotor rim, making Ld equal to Lq.',
+            spoken: 'If your motor glues its magnets onto the outside surface of the rotor, rare-earth magnet material looks magnetically almost like air. That makes d-axis inductance and q-axis inductance equal, so the second term drops to zero.'
+          },
+          {
+            caption: 'For Surface PMSMs, setting id = 0 puts 100% of current onto iq (90° torque angle).',
+            spoken: 'So for a surface-magnet motor, control is wonderfully straightforward: we command i-d to zero, and put every single ampere into i-q right at ninety degrees.'
+          },
+          {
+            caption: 'In an Interior PMSM (IPMSM), magnets are buried inside steel slots, creating reverse saliency (Lq > Ld).',
+            spoken: 'Now consider an Interior P-M-S-M, the workhorse of modern electric cars. Here, the magnets are buried inside pockets cut into the steel rotor. Flux along the q-axis flows easily through solid steel, whereas d-axis flux has to jump across those magnet barriers.'
+          },
+          {
+            caption: 'Because Lq > Ld, (Ld − Lq) is negative — so injecting negative id (< 0) makes reluctance torque POSITIVE!',
+            spoken: 'That geometry makes q-axis inductance noticeably larger than d-axis inductance! Notice the signs in the second term: since L-d minus L-q is negative, feeding in a negative i-d current makes the reluctance product positive—giving us free bonus reluctance torque!'
+          },
+          {
+            caption: 'Watch the green IPMSM curve peak near 115°–125° instead of 90°, boosting torque per ampere!',
+            spoken: 'Look at the green total-torque curve on the canvas. Adding that amber double-angle reluctance wave pushes peak torque past ninety degrees out toward one-fifteen degrees—squeezing significantly more torque out of the exact same inverter current.'
+          }
+        ]
+      },
+      {
+        id: 10,
+        start: 675,
+        end: 750,
+        eyebrow: 'Chapter 10 • High-Speed EV Operation',
+        title: 'MTPA Trajectory & Flux-Weakening Speed Extension Circles',
+        equations: [
+          {
+            label: 'Inverter Thermal Current Limit Circle',
+            html: 'i<sub>d</sub><sup>2</sup> + i<sub>q</sub><sup>2</sup> &le; I<sub>max</sub><sup>2</sup>',
+            cueRange: [0, 2]
+          },
+          {
+            label: 'Speed-Dependent Voltage Limit Ellipse (Vmax = Vdc / √3)',
+            html: '(&psi;<sub>pm</sub> + L<sub>d</sub>i<sub>d</sub>)<sup>2</sup> + (L<sub>q</sub>i<sub>q</sub>)<sup>2</sup> &le; <span class="frac"><span>V<sub>max</sub><sup>2</sup></span><span>&omega;<sub>e</sub><sup>2</sup></span></span>',
+            cueRange: [3, 6]
+          }
+        ],
+        bullets: [
+          'Below base speed, the drive follows the amber MTPA curve for maximum torque with minimum copper loss.',
+          'As RPM climbs, spinning magnets generate higher back-EMF until terminal voltage hits DC-bus ceiling Vmax.',
+          'Flux weakening steers current deeper into negative id to oppose ψpm and unlock high cruising speeds.'
+        ],
+        cues: [
+          {
+            caption: 'How does a single PMSM deliver huge launch torque at 0 RPM and still cruise at 15,000+ RPM?',
+            spoken: 'Here is a practical engineering puzzle: permanent magnets cannot be turned off. As a motor spins faster and faster, those spinning magnets induce higher and higher back-voltage in the stator coils. So how does an electric car cruise at fifteen thousand R-P-M without exceeding its battery voltage?'
+          },
+          {
+            caption: 'Map operation on the id–iq plane: the red circle marks maximum inverter current Imax.',
+            spoken: 'We answer that using the i-d versus i-q map on your canvas. First, notice the red boundary circle. That is our thermal current limit—we can never push total current outside that red circle without overheating the switches or windings.'
+          },
+          {
+            caption: 'Below base speed, the controller rides the amber MTPA curve (Maximum Torque Per Ampere).',
+            spoken: 'From standstill up to base speed, voltage is plentiful. So our controller rides along the amber M-T-P-A curve—picking the exact mix of i-q and negative i-d that produces maximum torque for the lowest possible copper heat.'
+          },
+          {
+            caption: 'Now watch the dashed cyan Voltage Ellipse: its size Vmax / ωe shrinks as speed ωe rises!',
+            spoken: 'Now watch the dashed blue ellipse as motor speed climbs. That ellipse represents the maximum voltage our DC battery bus can supply. The faster the rotor spins, the tighter that blue voltage boundary shrinks!'
+          },
+          {
+            caption: 'At Base Speed, the shrinking voltage ellipse touches our operating point — voltage is saturated.',
+            spoken: 'Right at base speed, the shrinking blue voltage boundary collides with our operating point. We have run out of battery voltage headroom.'
+          },
+          {
+            caption: 'Solution — Flux Weakening: steer current left along the red circle into stronger negative id.',
+            spoken: 'To spin even faster, watch how the green current vector slides leftward into deeper negative i-d. Physically, negative i-d creates a stator magnetic field pointing directly against the rotor permanent magnets.'
+          },
+          {
+            caption: 'Demagnetizing d-axis MMF reduces net air-gap flux linkage (ψpm + Ld·id), capping terminal voltage!',
+            spoken: 'We are not harming the magnets permanently—we are simply shielding part of their flux across the air gap so terminal voltage stays safely below the battery ceiling, unlocking a wide constant-power highway speed range.'
+          }
+        ]
+      },
+      {
+        id: 11,
+        start: 750,
+        end: 825,
+        eyebrow: 'Chapter 11 • Harmonics & Torque Ripple',
+        title: 'Space & Time Harmonics (Star Triplen Cancellation, 5th & 7th Torque Ripple)',
+        equations: [
+          {
+            label: 'Zero-Sequence Triplens Blocked; 5th (−) & 7th (+) Persist',
+            html: 'h = 3, 9, 15 &rArr; 0 (Isolated Star) &nbsp;|&nbsp; h = 5 (Backward), h = 7 (Forward)',
+            cueRange: [0, 3]
+          },
+          {
+            label: 'Both 5th & 7th Meet the Rotor at 6× Electrical Frequency!',
+            html: '&Delta;&omega;<sub>5</sub> = &omega;<sub>e</sub> &minus; (&minus;5&omega;<sub>e</sub>) = 6&omega;<sub>e</sub> , &nbsp; &Delta;&omega;<sub>7</sub> = 7&omega;<sub>e</sub> &minus; &omega;<sub>e</sub> = 6&omega;<sub>e</sub>',
+            cueRange: [4, 6]
+          }
+        ],
+        bullets: [
+          'Triplen harmonics (3rd, 9th, 15th) sit in-phase across A, B, and C, so isolated star wiring blocks them.',
+          '5th harmonic behaves like ACB negative sequence (spins backward); 7th spins forward.',
+          'Relative to the spinning rotor magnet, both 5th and 7th harmonics create a 6·fe torque ripple!'
+        ],
+        cues: [
+          {
+            caption: 'Why do real PMSM torque traces often show a small oscillation at 6× fundamental frequency?',
+            spoken: 'If you ever put a high-resolution torque sensor on a real P-M-S-M test bench, you will almost always spot a gentle ripple at exactly six times the electrical frequency. Where does that number six come from?'
+          },
+          {
+            caption: 'First, even harmonics cancel by North–South pole symmetry, leaving odd orders (3, 5, 7, 9, 11, 13...).',
+            spoken: 'First, because North and South poles are symmetric mirror images, even harmonics vanish. That leaves only odd harmonics—third, fifth, seventh, ninth, and so on.'
+          },
+          {
+            caption: 'What happens to 3rd and 9th (triplen) harmonics? 3 × 120° = 360°, so all 3 phases pulse together!',
+            spoken: 'What happens to the third harmonic and its multiples, called triplens? Multiply our one-twenty-degree phase shift by three and you get three hundred and sixty degrees—meaning all three phases try to push current in the exact same direction at once.'
+          },
+          {
+            caption: 'In an isolated-neutral star winding, zero-sequence triplen currents have no return path and vanish!',
+            spoken: 'In an isolated star-connected stator with no neutral wire, current cannot flow into all three leads simultaneously with nowhere to exit! So the star connection automatically blocks triplen current harmonics for free.'
+          },
+          {
+            caption: 'That leaves 5th and 7th as the dominant culprits (look at the red and amber spectrum bars).',
+            spoken: 'Look at the spectrum bars at the bottom of your canvas. With the third and ninth gone, the fifth and seventh harmonics are the biggest troublemakers left standing.'
+          },
+          {
+            caption: '5 × 120° = 600° (−120°), so the 5th harmonic spins BACKWARD! 7 × 120° = 840° (+120°), spinning FORWARD.',
+            spoken: 'Now check their direction. Five times one-twenty degrees lands at minus one-twenty—reversing the phase sequence so the fifth harmonic wave spins backward! Meanwhile, seven times one-twenty lands at plus one-twenty, spinning forward.'
+          },
+          {
+            caption: 'Relative to a rotor at +1ωe: (−5ωe) meets it at 6ωe, and (+7ωe) overtakes it at 6ωe — pure 6th-harmonic ripple!',
+            spoken: 'Think about relative speed from the rotor’s point of view: a fifth-harmonic time wave running backward at minus five meets a forward-moving rotor at a relative speed of six! And a seventh-harmonic wave running forward at seven overtakes the rotor at seven minus one—also six! Both join forces to create sixth-harmonic torque ripple.'
+          }
+        ]
+      },
+      {
+        id: 12,
+        start: 825,
+        end: 900,
+        eyebrow: 'Chapter 12 • Diagnostics & FOC Synthesis',
+        title: 'Fault Signatures (Open-Phase Ellipse, Sensor Offset) & Closed-Loop FOC Recap',
+        equations: [
+          {
+            label: 'Unbalanced / Open-Phase Elliptical Locus & 2fe Vibration',
+            html: '<b>F</b><sub>s</sub>(t) = F<sub>+</sub>e<sup>+j&omega;<sub>e</sub>t</sup> + F<sub>&minus;</sub>e<sup>&minus;j&omega;<sub>e</sub>t</sup> &rArr; 2f<sub>e</sub> Torque Pulsation',
+            cueRange: [0, 3]
+          },
+          {
+            label: 'Encoder Angle Offset Δθe & Closed-Loop FOC Architecture',
+            html: 'i<sub>q,true</sub> = I<sub>cmd</sub>cos(&Delta;&theta;<sub>e</sub>) , &nbsp; i<sub>d,true</sub> = &minus;I<sub>cmd</sub>sin(&Delta;&theta;<sub>e</sub>)',
+            cueRange: [4, 6]
+          }
+        ],
+        bullets: [
+          'Phase unbalance introduces a backward negative-sequence wave, squashing the circular locus into an ellipse.',
+          'Rotor angle calibration offset Δθe diverts torque current into d-axis flux and reduces output torque.',
+          'Closed-loop FOC unites current sensing, Clarke/Park, PI control, and SVPWM to command rotating MMF.'
+        ],
+        cues: [
+          {
+            caption: 'In industrial diagnostics, inspecting the MMF locus immediately reveals stator or sensor faults.',
+            spoken: 'In our final chapter, let us bring everything together for real-world drive commissioning and diagnostics—something our engineering team at PelMach Private Limited uses every day.'
+          },
+          {
+            caption: 'Fault 1 — Unbalanced Phases or Open-Phase Fault: the circular MMF locus deforms into an ellipse!',
+            spoken: 'First, what happens if one phase connection loosens, a current sensor drifts, or an inverter switch opens? Without balanced three-phase symmetry, that backward-spinning wave we canceled in Chapter Four comes roaring back to life.'
+          },
+          {
+            caption: 'Backward negative-sequence flux sweeps past the forward rotor at 2·ωe, causing heavy 2fe vibration.',
+            spoken: 'Adding a forward wave and a smaller backward wave squashes our clean green circle into a tilted red ellipse, hammering the motor shaft with a heavy vibration at twice the fundamental electrical frequency.'
+          },
+          {
+            caption: 'Fault 2 — Rotor Encoder Zero-Offset Error (Δθe): Park axes misalign with actual rotor magnets.',
+            spoken: 'Second, consider what happens during commissioning if your rotor position sensor has an alignment offset error. Even if your controller commands pure q-axis torque current, its coordinate map is tilted!'
+          },
+          {
+            caption: 'An offset Δθe cuts actual torque by cos(Δθe) and spills unintended current into the d-axis!',
+            spoken: 'As you can see in the vector diagram, part of your torque current spills straight into the d-axis—weakening or over-fluxing the air gap while cutting shaft torque.'
+          },
+          {
+            caption: 'Complete Closed-Loop FOC: Measure ia, ib → Clarke (αβ) → Park (dq) → PI Controllers → Inverse Park → SVPWM.',
+            spoken: 'When everything is calibrated properly, closed-loop Field-Oriented Control runs like clockwork: measure two phase currents, run Clarke and Park into DC d-q values, regulate them with simple P-I loops, rotate back, and fire the three-phase inverter.'
+          },
+          {
+            caption: 'Masterclass Complete! Take the Certification Check or download the full .SRT & Script pack.',
+            spoken: 'And every single microsecond of that loop exists for one physical purpose: holding our one-point-five F-max rotating magnetic wave at the ideal angle ahead of the spinning rotor. Thank you for learning with Abinash Dash Academy, powered by PelMach Private Limited. Try the certification quiz on the right whenever you are ready!'
+          }
+        ]
+      }
+    ];
+
+    // Helper: Tokenize spoken mentor narration into exact sentences & weighted words
+    function buildSpeechSyncTokens(spokenText) {
+      const text = spokenText.trim();
+      const words = [];
+      let totalWeight = 0;
+      const wordRegex = /\S+/g;
+      let wMatch;
+      while ((wMatch = wordRegex.exec(text)) !== null) {
+        const wStr = wMatch[0];
+        let pauseBonus = 1.4;
+        if (/[.!?]["')]*$/.test(wStr)) pauseBonus = 6.2;
+        else if (/[,;:—–]["')]*$/.test(wStr)) pauseBonus = 3.4;
+        const weight = Math.max(2, wStr.length) + pauseBonus;
+        words.push({
+          word: wStr,
+          charStart: wMatch.index,
+          charEnd: wMatch.index + wStr.length,
+          weightStart: totalWeight,
+          weightEnd: totalWeight + weight,
+          weight
+        });
+        totalWeight += weight;
+      }
+
+      // Split into short single-sentence chunks (< 8s each) so Chrome never cuts off speech
+      const sentences = [];
+      const sentRegex = /[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g;
+      let sMatch;
+      while ((sMatch = sentRegex.exec(text)) !== null) {
+        const rawChunk = sMatch[0];
+        const trimmed = rawChunk.trim();
+        if (!trimmed) continue;
+        const leadSpaces = rawChunk.indexOf(trimmed);
+        const cStart = sMatch.index + leadSpaces;
+        const cEnd = cStart + trimmed.length;
+        const sentWords = words.filter(w => w.charStart >= cStart && w.charStart < cEnd);
+        const wStart = sentWords.length ? sentWords[0].weightStart : 0;
+        const wEnd = sentWords.length ? sentWords[sentWords.length - 1].weightEnd : totalWeight;
+        sentences.push({
+          index: sentences.length,
+          text: trimmed,
+          charStart: cStart,
+          charEnd: cEnd,
+          weightStart: wStart,
+          weightEnd: wEnd,
+          weightSpan: Math.max(1, wEnd - wStart),
+          words: sentWords
+        });
+      }
+
+      return { text, words, sentences, totalWeight: Math.max(1, totalWeight) };
+    }
+
+    // Flatten all 84 cues into a globally indexed timeline array with exact timestamps
+    const ALL_CUES = [];
+    SLIDES.forEach((slide, sIdx) => {
+      const slideDuration = slide.end - slide.start;
+      const nCues = slide.cues.length;
+      const tokensList = slide.cues.map(cObj => buildSpeechSyncTokens(cObj.spoken));
+      const totalSlideWeight = tokensList.reduce((acc, tk) => acc + tk.totalWeight, 0);
+      let cursor = slide.start;
+      slide.cues.forEach((cObj, cIdx) => {
+        const tk = tokensList[cIdx];
+        const dur = (cIdx === nCues - 1)
+          ? (slide.end - cursor)
+          : (slideDuration * (tk.totalWeight / totalSlideWeight));
+        ALL_CUES.push({
+          globalIndex: ALL_CUES.length,
+          slideIndex: sIdx,
+          cueIndexInSlide: cIdx,
+          totalCuesInSlide: nCues,
+          start: cursor,
+          end: cursor + dur,
+          duration: dur,
+          summaryNote: cObj.caption,
+          caption: tk.text,
+          spoken: tk.text,
+          text: tk.text,
+          words: tk.words,
+          sentences: tk.sentences,
+          totalWeight: tk.totalWeight
+        });
+        cursor += dur;
+      });
+    });
+
+    // Quiz Questions for Tab 3
+    const QUIZ_DATA = [
+      {
+        q: '1. When balanced 3-phase currents excite windings displaced by 120° electrical, what happens to the backward-rotating MMF components?',
+        opts: [
+          'They add up to 1.5 Fm in reverse',
+          'They cancel identically to zero, leaving a pure 1.5 Fm forward wave',
+          'They create a 3rd-harmonic zero-sequence flux',
+          'They double the stator copper losses'
+        ],
+        ans: 1,
+        explain: 'Backward waves carry phase shifts of 0°, −240°, and −480° (−120°), forming a balanced 3-phasor set summing to zero.'
+      },
+      {
+        q: '2. Why do Interior PMSM (IPMSM) drives inject negative d-axis current (id < 0) during MTPA operation below base speed?',
+        opts: [
+          'To overheat the permanent magnets intentionally',
+          'Because Lq > Ld makes (Ld − Lq)·id·iq positive when id < 0, adding reluctance torque',
+          'Because iq cannot produce any torque in an IPMSM',
+          'To convert star connection into delta connection'
+        ],
+        ans: 1,
+        explain: 'Reverse saliency (Lq > Ld) means (Ld − Lq) < 0; multiplying by negative id and positive iq yields positive reluctance torque.'
+      },
+      {
+        q: '3. Relative to the synchronously rotating d-q rotor frame, both the 5th (backward) and 7th (forward) stator harmonics produce torque ripple at:',
+        opts: [
+          '1× fundamental electrical frequency (ωe)',
+          '3× fundamental electrical frequency (3·ωe)',
+          '6× fundamental electrical frequency (6·ωe)',
+          '12× fundamental electrical frequency (12·ωe)'
+        ],
+        ans: 2,
+        explain: 'Relative speed: ωe − (−5ωe) = 6ωe for the 5th, and 7ωe − ωe = 6ωe for the 7th harmonic.'
+      }
+    ];
+
+    // =========================================================================
+    // PLAYER STATE & DOM REFERENCES
+    // =========================================================================
+    const state = {
+      isPlaying: false,
+      currentTime: 0,
+      maxReachedTime: 0,
+      playbackRate: 0.95,
+      volume: 0.95,
+      voiceEnabled: true,
+      engineMode: 'mentor',
+      ccEnabled: true,
+      motorToneEnabled: false,
+      selectedVoiceURI: '',
+      activeCueIndex: 0,
+      activeSlideIndex: 0,
+      speakingCueIndex: -1,
+      activeSentenceIndex: 0,
+      activeCharIndex: -1,
+      utteranceActive: false,
+      speechStarted: false,
+      hasBoundaryEvents: false,
+      sentenceStartPerf: 0,
+      quizAnswers: {}
+    };
+
+    const canvas = document.getElementById('lectureCanvas');
+    const ctx = canvas.getContext('2d');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const playBtnLabel = document.getElementById('playBtnLabel');
+    const prevSlideBtn = document.getElementById('prevSlideBtn');
+    const nextSlideBtn = document.getElementById('nextSlideBtn');
+    const back10Btn = document.getElementById('back10Btn');
+    const fwd10Btn = document.getElementById('fwd10Btn');
+    const currentTimeDisplay = document.getElementById('currentTimeDisplay');
+    const timelineTrack = document.getElementById('timelineTrack');
+    const timelineProgress = document.getElementById('timelineProgress');
+    const timelineTooltip = document.getElementById('timelineTooltip');
+    const chapterTicksContainer = document.getElementById('chapterTicksContainer');
+    const slideBadge = document.getElementById('slideBadge');
+    const stageSlideTitle = document.getElementById('stageSlideTitle');
+    const cardEyebrow = document.getElementById('cardEyebrow');
+    const cardTimeRange = document.getElementById('cardTimeRange');
+    const equationsContainer = document.getElementById('equationsContainer');
+    const bulletsContainer = document.getElementById('bulletsContainer');
+    const cueCounterBadge = document.getElementById('cueCounterBadge');
+    const subtitleOverlay = document.getElementById('subtitleOverlay');
+    const subtitleText = document.getElementById('subtitleText');
+    const voiceEqIndicator = document.getElementById('voiceEqIndicator');
+    const canvasTelemetry = document.getElementById('canvasTelemetry');
+    const voiceToggleBtn = document.getElementById('voiceToggleBtn');
+    const voiceSelect = document.getElementById('voiceSelect');
+    const engineModeSelect = document.getElementById('engineModeSelect');
+    const voiceEngineDot = document.getElementById('voiceEngineDot');
+    const testMaleVoiceBtn = document.getElementById('testMaleVoiceBtn');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const rateSelect = document.getElementById('rateSelect');
+    const ccToggleBtn = document.getElementById('ccToggleBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const videoStageShell = document.getElementById('videoStageShell');
+    const watermarkSlider = document.getElementById('watermarkSlider');
+    const watermarkLayer = document.getElementById('watermarkLayer');
+    const motorToneBtn = document.getElementById('motorToneBtn');
+    const motorToneDot = document.getElementById('motorToneDot');
+    const courseProgressPct = document.getElementById('courseProgressPct');
+    const speechEngineStatus = document.getElementById('speechEngineStatus');
+    const voiceSyncBadge = document.getElementById('voiceSyncBadge');
+    const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
+    const sidebarColumn = document.getElementById('sidebarColumn');
+    const playerColumn = document.getElementById('playerColumn');
+
+    function formatMMSS(sec) {
+      const clamped = Math.max(0, Math.min(TOTAL_DURATION, sec));
+      const m = Math.floor(clamped / 60);
+      const s = Math.floor(clamped % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function formatSRTTime(sec) {
+      const clamped = Math.max(0, sec);
+      const h = Math.floor(clamped / 3600);
+      const m = Math.floor((clamped % 3600) / 60);
+      const s = Math.floor(clamped % 60);
+      const ms = Math.floor((clamped - Math.floor(clamped)) * 1000);
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')},${String(ms).padStart(3, '0')}`;
+    }
+
+    // Render live word-by-word synchronized closed captions for the active sentence
+    function renderSyncedCaption(cue, globalCharIdx, sentIdx = 0) {
+      if (!cue || !cue.sentences || cue.sentences.length === 0) return;
+      const clampedSentIdx = Math.max(0, Math.min(cue.sentences.length - 1, sentIdx));
+      const sent = cue.sentences[clampedSentIdx];
+      const multiSentenceTag = cue.sentences.length > 1
+        ? `<span class="mono text-[10px] text-sky-400/80 bg-sky-500/10 border border-sky-500/20 rounded px-1.5 py-0.5 mr-2 align-middle">${clampedSentIdx + 1}/${cue.sentences.length}</span>`
+        : '';
+
+      if (globalCharIdx < 0 || !state.isPlaying) {
+        subtitleText.innerHTML = multiSentenceTag + sent.words.map(w => `<span class="text-slate-100">${w.word}</span>`).join(' ');
+        return;
+      }
+
+      const htmlWords = sent.words.map((w) => {
+        if (globalCharIdx >= w.charEnd) {
+          return `<span class="cc-word-done">${w.word}</span>`;
+        } else if (globalCharIdx >= w.charStart && globalCharIdx < w.charEnd) {
+          return `<span class="cc-word-active">${w.word}</span>`;
+        }
+        return `<span class="cc-word-upcoming">${w.word}</span>`;
+      });
+
+      subtitleText.innerHTML = multiSentenceTag + htmlWords.join(' ');
+    }
+
+    function setVoiceEqualizerActive(active) {
+      if (!voiceEqIndicator) return;
+      const bars = voiceEqIndicator.querySelectorAll('span');
+      if (active) {
+        voiceEqIndicator.classList.remove('opacity-40');
+        voiceEqIndicator.classList.add('opacity-100');
+        bars.forEach((b, idx) => {
+          b.classList.add('eq-bar-anim');
+          b.style.animationDelay = `${idx * 0.14}s`;
+        });
+      } else {
+        voiceEqIndicator.classList.add('opacity-40');
+        voiceEqIndicator.classList.remove('opacity-100');
+        bars.forEach((b) => b.classList.remove('eq-bar-anim'));
+      }
+    }
+
+    // =========================================================================
+    // INSTANT SYNCHRONOUS MALE INSTRUCTOR SPEECH ENGINE (ZERO DELAY + WORD SYNC)
+    // =========================================================================
+    const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+    let availableVoices = [];
+    let speechSessionToken = 0;
+    let breathPauseTimer = null;
+    let startWatchdogTimer = null;
+    let chromeKeepAliveTimer = null;
+
+    const MALE_PERSONAS = {
+      mentor: { label: 'Male Mentor', pitch: 0.98, rateFactor: 0.98, voicePrefOffset: 0 },
+      professor: { label: 'Male Professor', pitch: 1.02, rateFactor: 0.95, voicePrefOffset: 1 },
+      baritone: { label: 'Male Baritone', pitch: 0.90, rateFactor: 0.94, voicePrefOffset: 0 }
+    };
+
+    const PREFERRED_MALE_PATTERNS = [
+      /Microsoft Andrew Online \(Natural\)/i,
+      /Microsoft Guy Online \(Natural\)/i,
+      /Microsoft Ryan Online \(Natural\)/i,
+      /Microsoft Brian Online \(Natural\)/i,
+      /Microsoft Christopher Online \(Natural\)/i,
+      /Microsoft Prabhat Online \(Natural\)/i,
+      /Microsoft Eric Online \(Natural\)/i,
+      /Google UK English Male/i,
+      /Daniel/i,
+      /Alex/i,
+      /Oliver/i,
+      /Arthur/i,
+      /Rishi/i,
+      /Aaron/i,
+      /Microsoft David/i,
+      /Microsoft Mark/i,
+      /David/i,
+      /Mark/i,
+      /George/i,
+      /James/i,
+      /\bMale\b/i
+    ];
+
+    const FEMALE_VOICE_PATTERNS = /\b(Female|Zira|Hazel|Susan|Samantha|Victoria|Karen|Moira|Tessa|Veena|Aria|Jenny|Sonia|Libby|Natasha|Clara|Neerja|Heera|Linda|Catherine|Fiona|Ava|Emma|Michelle)\b/i;
+
+    function scoreMaleVoice(v) {
+      if (!v || !v.name) return -100;
+      if (FEMALE_VOICE_PATTERNS.test(v.name)) return -100;
+      let score = 0;
+      for (let i = 0; i < PREFERRED_MALE_PATTERNS.length; i++) {
+        if (PREFERRED_MALE_PATTERNS[i].test(v.name)) {
+          score += (70 - i * 2);
+          break;
+        }
+      }
+      if (/Natural|Online|Neural|Premium|Enhanced/i.test(v.name)) score += 25;
+      if (/^en-(US|GB|IN|AU|CA)/i.test(v.lang)) score += 15;
+      else if (/^en/i.test(v.lang)) score += 8;
+      if (v.localService) score += 6;
+      return score;
+    }
+
+    function populateVoices() {
+      if (!synth) return;
+      const rawVoices = synth.getVoices() || [];
+      if (rawVoices.length === 0) return;
+
+      const englishVoices = rawVoices.filter(v => /^en/i.test(v.lang));
+      const pool = englishVoices.length > 0 ? englishVoices : rawVoices;
+
+      const maleRanked = pool
+        .map(v => ({ voice: v, score: scoreMaleVoice(v) }))
+        .filter(item => item.score >= 0)
+        .sort((a, b) => b.score - a.score)
+        .map(item => item.voice);
+
+      availableVoices = maleRanked.length > 0 ? maleRanked : pool;
+
+      const prevVal = state.selectedVoiceURI || voiceSelect.value;
+      voiceSelect.innerHTML = '';
+      availableVoices.forEach((v) => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        const cleanLabel = v.name.replace(/Microsoft | - English.*$/g, '');
+        opt.textContent = `♂ ${cleanLabel} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+
+      if (prevVal && availableVoices.some(v => v.voiceURI === prevVal)) {
+        voiceSelect.value = prevVal;
+        state.selectedVoiceURI = prevVal;
+      } else if (availableVoices.length > 0) {
+        state.selectedVoiceURI = availableVoices[0].voiceURI;
+        voiceSelect.value = state.selectedVoiceURI;
+      }
+    }
+
+    if (synth) {
+      populateVoices();
+      if (typeof synth.onvoiceschanged !== 'undefined') {
+        synth.onvoiceschanged = populateVoices;
+      }
+    }
+
+    function getActiveMaleVoice() {
+      if (availableVoices.length === 0) populateVoices();
+      if (availableVoices.length === 0) return null;
+      const explicit = availableVoices.find(v => v.voiceURI === voiceSelect.value);
+      if (explicit) return explicit;
+      const persona = MALE_PERSONAS[state.engineMode] || MALE_PERSONAS.mentor;
+      const idx = Math.min(availableVoices.length - 1, persona.voicePrefOffset);
+      return availableVoices[idx] || availableVoices[0];
+    }
+
+    function stopSpeech(cancelSynth = true) {
+      speechSessionToken++;
+      if (breathPauseTimer) {
+        clearTimeout(breathPauseTimer);
+        breathPauseTimer = null;
+      }
+      if (startWatchdogTimer) {
+        clearTimeout(startWatchdogTimer);
+        startWatchdogTimer = null;
+      }
+      if (chromeKeepAliveTimer) {
+        clearInterval(chromeKeepAliveTimer);
+        chromeKeepAliveTimer = null;
+      }
+      if (cancelSynth && synth) {
+        try {
+          if (synth.speaking || synth.pending || synth.paused) {
+            synth.cancel();
+          }
+        } catch (e) {}
+      }
+      window.__activeUtterance = null;
+      state.utteranceActive = false;
+      state.speechStarted = false;
+      state.speakingCueIndex = -1;
+      state.activeCharIndex = -1;
+      setVoiceEqualizerActive(false);
+    }
+
+    function speakSentenceInCue(cueIdx, sentIdx, sessionToken, isDirectUserGesture = false) {
+      if (!state.isPlaying || !state.voiceEnabled || sessionToken !== speechSessionToken) return;
+      const cue = ALL_CUES[cueIdx];
+      if (!cue) return;
+
+      if (!synth) {
+        state.utteranceActive = false;
+        voiceSyncBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> VISUAL CAPTION TIMER`;
+        speechEngineStatus.textContent = 'Browser TTS Unavailable (Timer Mode)';
+        return;
+      }
+
+      if (availableVoices.length === 0) populateVoices();
+
+      const sent = cue.sentences[sentIdx];
+      if (!sent) return;
+
+      state.speakingCueIndex = cueIdx;
+      state.activeSentenceIndex = sentIdx;
+      state.activeCharIndex = sent.charStart;
+      state.utteranceActive = true;
+      state.speechStarted = false;
+      state.hasBoundaryEvents = false;
+      state.sentenceStartPerf = performance.now();
+
+      renderSyncedCaption(cue, sent.charStart, sentIdx);
+
+      const persona = MALE_PERSONAS[state.engineMode] || MALE_PERSONAS.mentor;
+      const utter = new SpeechSynthesisUtterance(sent.text);
+      // Pin globally so Chromium V8 never garbage-collects active SpeechSynthesisUtterance mid-sentence
+      window.__activeUtterance = utter;
+
+      const chosenVoice = getActiveMaleVoice();
+      if (chosenVoice) {
+        utter.voice = chosenVoice;
+        utter.lang = chosenVoice.lang || 'en-US';
+      } else {
+        utter.lang = 'en-US';
+      }
+
+      utter.rate = Math.min(1.4, Math.max(0.75, state.playbackRate * persona.rateFactor));
+      utter.pitch = persona.pitch;
+      utter.volume = state.volume;
+
+      utter.onstart = () => {
+        if (sessionToken !== speechSessionToken) return;
+        if (startWatchdogTimer) {
+          clearTimeout(startWatchdogTimer);
+          startWatchdogTimer = null;
+        }
+        state.speechStarted = true;
+        state.sentenceStartPerf = performance.now();
+        setVoiceEqualizerActive(true);
+        voiceEngineDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        const vLabel = chosenVoice ? chosenVoice.name.replace(/Microsoft |Online \(Natural\)| - English.*$/g, '').trim() : persona.label;
+        voiceSyncBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> VOICE + TEXT SYNCED (${vLabel.slice(0, 18)})`;
+        speechEngineStatus.textContent = `Synced: ${vLabel}`;
+      };
+
+      utter.onboundary = (event) => {
+        if (sessionToken !== speechSessionToken) return;
+        if (typeof event.charIndex === 'number') {
+          state.hasBoundaryEvents = true;
+          state.speechStarted = true;
+          const globalChar = sent.charStart + event.charIndex;
+          state.activeCharIndex = globalChar;
+          renderSyncedCaption(cue, globalChar, sentIdx);
+
+          let matchedWord = sent.words[0];
+          for (let i = 0; i < sent.words.length; i++) {
+            if (globalChar >= sent.words[i].charStart) matchedWord = sent.words[i];
+            else break;
+          }
+          if (matchedWord) {
+            const cueFrac = Math.min(0.995, matchedWord.weightStart / cue.totalWeight);
+            state.currentTime = cue.start + cueFrac * cue.duration;
+            syncUIWithTime(true);
+          }
+        }
+      };
+
+      utter.onend = () => {
+        if (sessionToken !== speechSessionToken) return;
+        if (startWatchdogTimer) {
+          clearTimeout(startWatchdogTimer);
+          startWatchdogTimer = null;
+        }
+        renderSyncedCaption(cue, sent.charEnd, sentIdx);
+
+        const nextSentIdx = sentIdx + 1;
+        if (nextSentIdx < cue.sentences.length) {
+          const nextSent = cue.sentences[nextSentIdx];
+          state.currentTime = cue.start + (nextSent.weightStart / cue.totalWeight) * cue.duration;
+          syncUIWithTime(true);
+          breathPauseTimer = setTimeout(() => {
+            speakSentenceInCue(cueIdx, nextSentIdx, sessionToken, false);
+          }, 140);
+        } else {
+          setVoiceEqualizerActive(false);
+          breathPauseTimer = setTimeout(() => {
+            if (!state.isPlaying || sessionToken !== speechSessionToken) return;
+            const nextCueIdx = cueIdx + 1;
+            if (nextCueIdx < ALL_CUES.length) {
+              state.currentTime = ALL_CUES[nextCueIdx].start + 0.01;
+              syncUIWithTime(true);
+              speakCue(nextCueIdx, false);
+            } else {
+              state.currentTime = TOTAL_DURATION;
+              pauseLecture();
+              syncUIWithTime(false);
+            }
+          }, 300);
+        }
+      };
+
+      utter.onerror = (ev) => {
+        if (sessionToken !== speechSessionToken) return;
+        if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+        state.utteranceActive = false;
+        setVoiceEqualizerActive(false);
+      };
+
+      const launchSpeak = () => {
+        if (sessionToken !== speechSessionToken || !state.isPlaying) return;
+        try {
+          if (synth.paused) synth.resume();
+          synth.speak(utter);
+        } catch (err) {
+          state.utteranceActive = false;
+        }
+      };
+
+      if (isDirectUserGesture && !synth.speaking && !synth.pending) {
+        launchSpeak();
+      } else {
+        setTimeout(launchSpeak, 25);
+      }
+
+      startWatchdogTimer = setTimeout(() => {
+        if (sessionToken === speechSessionToken && !state.speechStarted) {
+          state.utteranceActive = false;
+          setVoiceEqualizerActive(false);
+          voiceEngineDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          speechEngineStatus.textContent = 'Check OS/Browser Volume or Select Another Voice';
+        }
+      }, 2400);
+    }
+
+    function speakCue(cueIdx, isDirectUserGesture = false) {
+      if (!state.isPlaying || !state.voiceEnabled || cueIdx < 0 || cueIdx >= ALL_CUES.length) {
+        return;
+      }
+      const hadActiveSpeech = synth ? (synth.speaking || synth.pending) : false;
+      stopSpeech(hadActiveSpeech || !isDirectUserGesture);
+
+      const sessionToken = speechSessionToken;
+      if (synth) {
+        chromeKeepAliveTimer = setInterval(() => {
+          if (state.isPlaying && synth.paused) {
+            try { synth.resume(); } catch (e) {}
+          }
+        }, 3000);
+      }
+
+      speakSentenceInCue(cueIdx, 0, sessionToken, isDirectUserGesture && !hadActiveSpeech);
+    }
+
+    // Instant Synchronous Male Voice Test Button Handler
+    function testMaleVoicePreview() {
+      if (state.isPlaying) pauseLecture();
+      stopSpeech(true);
+
+      if (!synth) {
+        speechEngineStatus.textContent = 'Web Speech Not Supported in This Browser';
+        return;
+      }
+      if (availableVoices.length === 0) populateVoices();
+
+      const sampleText = 'Hello, and welcome to Abinash Dash Academy. Notice how each word on screen highlights in real time right as I speak it.';
+      const sampleTokens = buildSpeechSyncTokens(sampleText);
+      const sampleSent = sampleTokens.sentences[0];
+
+      testMaleVoiceBtn.textContent = 'Speaking...';
+      testMaleVoiceBtn.disabled = true;
+
+      const restoreBtn = () => {
+        testMaleVoiceBtn.textContent = 'Test Voice';
+        testMaleVoiceBtn.disabled = false;
+        setVoiceEqualizerActive(false);
+      };
+
+      const persona = MALE_PERSONAS[state.engineMode] || MALE_PERSONAS.mentor;
+      const u = new SpeechSynthesisUtterance(sampleText);
+      window.__activeUtterance = u;
+      const chosen = getActiveMaleVoice();
+      if (chosen) {
+        u.voice = chosen;
+        u.lang = chosen.lang || 'en-US';
+      }
+      u.rate = Math.min(1.35, Math.max(0.75, state.playbackRate * persona.rateFactor));
+      u.pitch = persona.pitch;
+      u.volume = state.volume;
+
+      subtitleText.innerHTML = sampleSent.words.map(w => `<span class="cc-word-upcoming">${w.word}</span>`).join(' ');
+
+      u.onstart = () => {
+        setVoiceEqualizerActive(true);
+        voiceEngineDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+      };
+      u.onboundary = (e) => {
+        if (typeof e.charIndex === 'number') {
+          const cIdx = e.charIndex;
+          subtitleText.innerHTML = sampleSent.words.map(w => {
+            if (cIdx >= w.charEnd) return `<span class="cc-word-done">${w.word}</span>`;
+            if (cIdx >= w.charStart) return `<span class="cc-word-active">${w.word}</span>`;
+            return `<span class="cc-word-upcoming">${w.word}</span>`;
+          }).join(' ');
+        }
+      };
+      u.onend = () => {
+        subtitleText.innerHTML = sampleSent.words.map(w => `<span class="cc-word-done">${w.word}</span>`).join(' ');
+        restoreBtn();
+      };
+      u.onerror = restoreBtn;
+
+      try {
+        if (synth.paused) synth.resume();
+        synth.speak(u);
+      } catch (err) {
+        restoreBtn();
+      }
+    }
+
+    // =========================================================================
+    // OPTIONAL WEB AUDIO API SYNTHESIZED MOTOR / HARMONIC SOUND DEMO (OFF BY DEFAULT)
+    // =========================================================================
+    let audioCtx = null;
+    let fundOsc = null;
+    let fifthOsc = null;
+    let seventhOsc = null;
+    let masterAudioGain = null;
+    let harmGain = null;
+
+    function initMotorAudio() {
+      if (audioCtx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      masterAudioGain = audioCtx.createGain();
+      masterAudioGain.gain.value = 0.0;
+      masterAudioGain.connect(audioCtx.destination);
+
+      fundOsc = audioCtx.createOscillator();
+      fundOsc.type = 'sine';
+      fundOsc.frequency.value = 100;
+
+      harmGain = audioCtx.createGain();
+      harmGain.gain.value = 0.15;
+      harmGain.connect(masterAudioGain);
+
+      fifthOsc = audioCtx.createOscillator();
+      fifthOsc.type = 'triangle';
+      fifthOsc.frequency.value = 250;
+
+      seventhOsc = audioCtx.createOscillator();
+      seventhOsc.type = 'sine';
+      seventhOsc.frequency.value = 300;
+
+      fundOsc.connect(masterAudioGain);
+      fifthOsc.connect(harmGain);
+      seventhOsc.connect(harmGain);
+
+      fundOsc.start();
+      fifthOsc.start();
+      seventhOsc.start();
+    }
+
+    function updateMotorAudio() {
+      if (!audioCtx || !masterAudioGain) return;
+      if (audioCtx.state === 'suspended' && state.motorToneEnabled && state.isPlaying) {
+        audioCtx.resume();
+      }
+      const target = (state.motorToneEnabled && state.isPlaying) ? (0.045 * state.volume) : 0.0001;
+      masterAudioGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.08);
+
+      const sId = SLIDES[state.activeSlideIndex]?.id || 1;
+      const baseFreq = sId === 10 ? 165 : 100;
+      const hLevel = (sId === 11 || sId === 12) ? 0.55 : 0.12;
+      fundOsc.frequency.setTargetAtTime(baseFreq, audioCtx.currentTime, 0.12);
+      seventhOsc.frequency.setTargetAtTime(sId === 12 ? baseFreq * 2 : baseFreq * 3, audioCtx.currentTime, 0.12);
+      harmGain.gain.setTargetAtTime(hLevel, audioCtx.currentTime, 0.12);
+    }
+
+    // =========================================================================
+    // UI POPULATION: CHAPTER TICKS, SYLLABUS LIST, TRANSCRIPT, SLIDE CARDS, QUIZ
+    // =========================================================================
+    function buildStaticUI() {
+      chapterTicksContainer.innerHTML = '';
+      SLIDES.forEach((s, idx) => {
+        if (idx === 0) return;
+        const pct = (s.start / TOTAL_DURATION) * 100;
+        const tick = document.createElement('div');
+        tick.className = 'absolute top-0 bottom-0 w-[2px] bg-slate-950/90';
+        tick.style.left = `${pct}%`;
+        chapterTicksContainer.appendChild(tick);
+      });
+
+      const chContainer = document.getElementById('tab-chapters');
+      chContainer.innerHTML = '';
+      SLIDES.forEach((s, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `chapter-card-${idx}`;
+        btn.className = 'w-full text-left p-3 rounded-xl border border-slate-800/90 bg-slate-900/60 hover:bg-slate-800/70 transition flex flex-col gap-1.5';
+        btn.innerHTML = `
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="mono font-bold text-sky-400">CHAPTER ${String(s.id).padStart(2, '0')}</span>
+            <span class="mono text-slate-400">${formatMMSS(s.start)} – ${formatMMSS(s.end)}</span>
+          </div>
+          <div class="text-xs sm:text-[13px] font-semibold text-slate-100 leading-snug">${s.title}</div>
+          <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden mt-0.5">
+            <div id="chapter-prog-${idx}" class="h-full bg-sky-400 transition-all" style="width:0%"></div>
+          </div>
+        `;
+        btn.addEventListener('click', () => seekTo(s.start + 0.02));
+        chContainer.appendChild(btn);
+      });
+
+      const trContainer = document.getElementById('tab-transcript');
+      trContainer.innerHTML = '';
+      ALL_CUES.forEach((cue) => {
+        const row = document.createElement('div');
+        row.id = `transcript-cue-${cue.globalIndex}`;
+        row.className = 'p-2.5 rounded-xl border border-transparent hover:border-slate-700 hover:bg-slate-900/80 cursor-pointer transition flex gap-2.5 items-start';
+        row.innerHTML = `
+          <span class="mono text-[11px] text-sky-400 bg-sky-500/10 px-1.5 py-0.5 rounded shrink-0 mt-0.5">${formatMMSS(cue.start)}</span>
+          <div class="space-y-1">
+            <p class="text-xs text-slate-200 leading-relaxed">${cue.spoken}</p>
+            <p class="text-[10px] mono text-slate-500">Key Point: ${cue.summaryNote}</p>
+          </div>
+        `;
+        row.addEventListener('click', () => seekTo(cue.start + 0.02));
+        trContainer.appendChild(row);
+      });
+
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const qBox = document.getElementById('quizContainer');
+      const scoreBadge = document.getElementById('quizScoreBadge');
+      qBox.innerHTML = '';
+      let score = 0;
+      QUIZ_DATA.forEach((item, qIdx) => {
+        const chosen = state.quizAnswers[qIdx];
+        if (chosen === item.ans) score++;
+        const card = document.createElement('div');
+        card.className = 'bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 space-y-2.5';
+        let optsHTML = '';
+        item.opts.forEach((optText, oIdx) => {
+          let style = 'border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-600';
+          if (chosen !== undefined) {
+            if (oIdx === item.ans) style = 'border-emerald-500/60 bg-emerald-500/15 text-emerald-200 font-medium';
+            else if (oIdx === chosen) style = 'border-rose-500/60 bg-rose-500/15 text-rose-200';
+          }
+          optsHTML += `<button data-q="${qIdx}" data-o="${oIdx}" class="quiz-opt-btn w-full text-left text-xs p-2 rounded-lg border transition ${style}">${optText}</button>`;
+        });
+        card.innerHTML = `
+          <div class="text-xs font-semibold text-slate-100 leading-relaxed">${item.q}</div>
+          <div class="space-y-1.5">${optsHTML}</div>
+          ${chosen !== undefined ? `<div class="text-[11px] text-sky-300 bg-sky-500/10 border border-sky-500/20 rounded-lg p-2">${item.explain}</div>` : ''}
+        `;
+        qBox.appendChild(card);
+      });
+      scoreBadge.textContent = `Score: ${score} / ${QUIZ_DATA.length}`;
+      qBox.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qi = Number(btn.getAttribute('data-q'));
+          const oi = Number(btn.getAttribute('data-o'));
+          state.quizAnswers[qi] = oi;
+          renderQuiz();
+        });
+      });
+    }
+
+    function renderSlideCard(slideIdx, cueInSlide) {
+      const s = SLIDES[slideIdx];
+      if (!s) return;
+      if (slideBadge) slideBadge.textContent = `CHAPTER ${String(s.id).padStart(2, '0')} / 12`;
+      if (stageSlideTitle) stageSlideTitle.textContent = s.title;
+      if (cardEyebrow) cardEyebrow.textContent = s.eyebrow;
+      if (cardTimeRange) cardTimeRange.textContent = `${formatMMSS(s.start)} – ${formatMMSS(s.end)}`;
+      if (cueCounterBadge) cueCounterBadge.textContent = `Cue ${cueInSlide + 1} / ${s.cues.length}`;
+
+      equationsContainer.innerHTML = s.equations.map((eq) => {
+        const active = cueInSlide >= eq.cueRange[0] && cueInSlide <= eq.cueRange[1];
+        return `
+          <div class="math-card ${active ? 'math-highlight' : ''} rounded-xl p-3 transition-all duration-300">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] uppercase tracking-wider font-semibold ${active ? 'text-sky-300' : 'text-slate-400'}">${eq.label}</span>
+              ${active ? '<span class="text-[9px] mono px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300">ACTIVE STEP</span>' : ''}
+            </div>
+            <div class="mono text-xs sm:text-sm md:text-[15px] text-white font-semibold overflow-x-auto py-0.5">${eq.html}</div>
+          </div>
+        `;
+      }).join('');
+
+      bulletsContainer.innerHTML = s.bullets.map((b) => `
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0"></span>
+          <span>${b}</span>
+        </li>
+      `).join('');
+    }
+
+    function findCueAtTime(t) {
+      const clamped = Math.max(0, Math.min(TOTAL_DURATION - 0.001, t));
+      for (let i = 0; i < ALL_CUES.length; i++) {
+        if (clamped >= ALL_CUES[i].start && clamped < ALL_CUES[i].end) return i;
+      }
+      return ALL_CUES.length - 1;
+    }
+
+    let lastRenderedSlide = -1;
+    let lastRenderedCue = -1;
+
+    let lastReportedPct = -1;
+
+    window.__adaSetHydratedProgress = function (learnerKey, savedPct) {
+      const cleanPct = Math.max(0, Math.min(100, Math.round(Number(savedPct) || 0)));
+      const hydratedSec = (cleanPct / 100) * TOTAL_DURATION;
+      if (hydratedSec > state.maxReachedTime) {
+        state.maxReachedTime = hydratedSec;
+      }
+      courseProgressPct.textContent = `${Math.min(100, Math.round((state.maxReachedTime / TOTAL_DURATION) * 100))}%`;
+    };
+
+    function syncUIWithTime(fromSpeechCallback = false) {
+      const t = Math.max(0, Math.min(TOTAL_DURATION, state.currentTime));
+      // Snap near-end completion (>= 892s out of 900s, i.e. >99.1%) cleanly to 100%
+      const effectiveReached = t >= TOTAL_DURATION - 8 ? TOTAL_DURATION : t;
+      if (effectiveReached > state.maxReachedTime) state.maxReachedTime = effectiveReached;
+
+      currentTimeDisplay.textContent = formatMMSS(t);
+      const pct = (t / TOTAL_DURATION) * 100;
+      timelineProgress.style.width = `${pct}%`;
+
+      const computedPct = Math.min(100, Math.round((state.maxReachedTime / TOTAL_DURATION) * 100));
+      courseProgressPct.textContent = `${computedPct}%`;
+
+      if (computedPct !== lastReportedPct) {
+        lastReportedPct = computedPct;
+        window.__adaSaveProgressFromLms?.(computedPct);
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            type: 'ADA_LMS_PROGRESS',
+            progressPct: computedPct
+          }, '*');
+        }
+      }
+
+
+      const cueIdx = findCueAtTime(t);
+      const cue = ALL_CUES[cueIdx];
+      state.activeCueIndex = cueIdx;
+      state.activeSlideIndex = cue.slideIndex;
+
+      SLIDES.forEach((s, idx) => {
+        const bar = document.getElementById(`chapter-prog-${idx}`);
+        const card = document.getElementById(`chapter-card-${idx}`);
+        if (bar) {
+          const cPct = t <= s.start ? 0 : t >= s.end ? 100 : ((t - s.start) / (s.end - s.start)) * 100;
+          bar.style.width = `${cPct}%`;
+        }
+        if (card) {
+          if (idx === state.activeSlideIndex) {
+            card.className = 'w-full text-left p-3 rounded-xl border border-sky-400/60 bg-sky-500/15 transition flex flex-col gap-1.5 shadow-md';
+          } else {
+            card.className = 'w-full text-left p-3 rounded-xl border border-slate-800/90 bg-slate-900/60 hover:bg-slate-800/70 transition flex flex-col gap-1.5';
+          }
+        }
+      });
+
+      if (state.activeSlideIndex !== lastRenderedSlide || cue.cueIndexInSlide !== lastRenderedCue) {
+        renderSlideCard(state.activeSlideIndex, cue.cueIndexInSlide);
+        if (!state.utteranceActive) {
+          renderSyncedCaption(cue, state.isPlaying ? 0 : -1, 0);
+        }
+
+        if (lastRenderedCue !== -1) {
+          document.querySelectorAll('[id^="transcript-cue-"]').forEach(el => {
+            el.classList.remove('bg-sky-500/15', 'border-sky-400/50');
+          });
+        }
+        const activeRow = document.getElementById(`transcript-cue-${cueIdx}`);
+        if (activeRow) {
+          activeRow.classList.add('bg-sky-500/15', 'border-sky-400/50');
+          const trPane = document.getElementById('tab-transcript');
+          if (!trPane.classList.contains('hidden')) {
+            activeRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+
+        lastRenderedSlide = state.activeSlideIndex;
+        lastRenderedCue = cue.cueIndexInSlide;
+      }
+
+      updateMotorAudio();
+    }
+
+    // =========================================================================
+    // TRANSPORT CONTROLS (PLAY, PAUSE, SEEK)
+    // =========================================================================
+    function playLecture(isDirectUserGesture = false) {
+      if (state.currentTime >= TOTAL_DURATION - 0.1) {
+        state.currentTime = 0;
+      }
+      state.isPlaying = true;
+      playIcon.classList.add('hidden');
+      pauseIcon.classList.remove('hidden');
+      playBtnLabel.textContent = 'Pause';
+      syncUIWithTime();
+      if (state.voiceEnabled) {
+        speakCue(state.activeCueIndex, isDirectUserGesture);
+      }
+      updateMotorAudio();
+    }
+
+    function pauseLecture() {
+      state.isPlaying = false;
+      playIcon.classList.remove('hidden');
+      pauseIcon.classList.add('hidden');
+      playBtnLabel.textContent = 'Resume';
+      stopSpeech();
+      updateMotorAudio();
+    }
+
+    function seekTo(targetSec) {
+      const clamped = Math.max(0, Math.min(TOTAL_DURATION - 0.05, targetSec));
+      state.currentTime = clamped;
+      stopSpeech();
+      lastRenderedCue = -1;
+      syncUIWithTime();
+      if (state.isPlaying && state.voiceEnabled) {
+        speakCue(state.activeCueIndex, true);
+      }
+    }
+
+    // =========================================================================
+    // 60FPS PHYSICS & VECTOR GRAPHICS CANVAS RENDERER
+    // =========================================================================
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const targetW = Math.max(1, Math.floor(rect.width * dpr));
+      const targetH = Math.max(1, Math.floor(rect.height * dpr));
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+    }
+
+    function drawVectorArrow(c, x1, y1, x2, y2, color, lineWidth = 2.5, label = '') {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 2) return;
+      c.save();
+      c.strokeStyle = color;
+      c.fillStyle = color;
+      c.lineWidth = lineWidth;
+      c.beginPath();
+      c.moveTo(x1, y1);
+      c.lineTo(x2, y2);
+      c.stroke();
+
+      const ang = Math.atan2(dy, dx);
+      const head = Math.min(10, len * 0.45);
+      c.beginPath();
+      c.moveTo(x2, y2);
+      c.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
+      c.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+      c.closePath();
+      c.fill();
+
+      if (label) {
+        c.font = '600 12px "JetBrains Mono", monospace';
+        c.fillText(label, x2 + 7 * Math.cos(ang), y2 + 7 * Math.sin(ang));
+      }
+      c.restore();
+    }
+
+    function drawGridBackground(c, w, h) {
+      c.fillStyle = '#060b17';
+      c.fillRect(0, 0, w, h);
+      c.strokeStyle = 'rgba(51, 65, 85, 0.25)';
+      c.lineWidth = 1;
+      const step = 36;
+      c.beginPath();
+      for (let x = step; x < w; x += step) {
+        c.moveTo(x, 0);
+        c.lineTo(x, h);
+      }
+      for (let y = step; y < h; y += step) {
+        c.moveTo(0, y);
+        c.lineTo(w, y);
+      }
+      c.stroke();
+    }
+
+    function renderSlideVisuals(animSec) {
+      resizeCanvas();
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
+      if (w < 20 || h < 20) return;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      drawGridBackground(ctx, w, h);
+
+      const slideNum = SLIDES[state.activeSlideIndex]?.id || 1;
+      const omega = 2.1;
+      const thetaE = (animSec * omega) % (Math.PI * 2);
+      const degStr = Math.round((thetaE * 180) / Math.PI);
+
+      if (slideNum === 1) {
+        const cx = w * 0.5, cy = h * 0.53;
+        const rOut = Math.min(w, h) * 0.38;
+        const rStatorIn = rOut * 0.72;
+        const rRotor = rOut * 0.48;
+        const mechAngle = thetaE / 2;
+
+        canvasTelemetry.textContent = `P = 4 Poles (p = 2) | f_e = 50 Hz | n_s = 120·50/4 = 1500 RPM | Zero Slip`;
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, rOut, 0, Math.PI * 2);
+        ctx.arc(cx, cy, rStatorIn, 0, Math.PI * 2, true);
+        ctx.fillStyle = '#1e293b';
+        ctx.fill();
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const colors = ['#38bdf8', '#f59e0b', '#10b981'];
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          const sx = cx + Math.cos(a) * (rStatorIn + (rOut - rStatorIn) * 0.42);
+          const sy = cy - Math.sin(a) * (rStatorIn + (rOut - rStatorIn) * 0.42);
+          ctx.beginPath();
+          ctx.arc(sx, sy, rOut * 0.055, 0, Math.PI * 2);
+          ctx.fillStyle = colors[i % 3];
+          ctx.fill();
+        }
+
+        for (let k = 0; k < 24; k++) {
+          const phi = (k / 24) * Math.PI * 2 + mechAngle;
+          const strength = Math.cos(2 * (phi - mechAngle));
+          ctx.strokeStyle = strength >= 0 ? `rgba(244, 63, 94, ${0.25 + 0.6 * Math.abs(strength)})` : `rgba(56, 189, 248, ${0.25 + 0.6 * Math.abs(strength)})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(phi) * rRotor, cy - Math.sin(phi) * rRotor);
+          ctx.lineTo(cx + Math.cos(phi) * rStatorIn, cy - Math.sin(phi) * rStatorIn);
+          ctx.stroke();
+        }
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-mechAngle);
+        ctx.beginPath();
+        ctx.arc(0, 0, rRotor * 0.84, 0, Math.PI * 2);
+        ctx.fillStyle = '#0f172a';
+        ctx.fill();
+        ctx.strokeStyle = '#64748b';
+        ctx.stroke();
+
+        for (let pole = 0; pole < 4; pole++) {
+          const a0 = pole * (Math.PI / 2) - 0.52;
+          const a1 = pole * (Math.PI / 2) + 0.52;
+          ctx.beginPath();
+          ctx.arc(0, 0, rRotor, a0, a1);
+          ctx.arc(0, 0, rRotor * 0.83, a1, a0, true);
+          ctx.closePath();
+          ctx.fillStyle = pole % 2 === 0 ? '#f43f5e' : '#38bdf8';
+          ctx.fill();
+          const mid = pole * (Math.PI / 2);
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 11px Inter';
+          ctx.fillText(pole % 2 === 0 ? 'N' : 'S', Math.cos(mid) * rRotor * 0.88 - 4, Math.sin(mid) * rRotor * 0.88 + 4);
+        }
+        ctx.restore();
+
+        drawVectorArrow(ctx, cx, cy, cx + Math.cos(mechAngle) * rStatorIn * 0.92, cy - Math.sin(mechAngle) * rStatorIn * 0.92, '#10b981', 3.5, 'Rotating MMF');
+      }
+
+      else if (slideNum === 2) {
+        const mechDeg = Math.round(((thetaE / 2) * 180) / Math.PI);
+        canvasTelemetry.textContent = `4-Pole Geometry (p = 2): Mechanical θ_m = ${mechDeg}° ⇔ Electrical θ_e = ${degStr}° (2× Faster!)`;
+
+        const c1x = w * 0.27, cy = h * 0.54, R = Math.min(w, h) * 0.27;
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(c1x, cy, R, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '600 11px Inter';
+        ctx.fillText('Mechanical Circle (θ_m)', c1x - 62, cy - R - 14);
+        ['N (0°)', 'S (90°m)', 'N (180°m)', 'S (270°m)'].forEach((lbl, idx) => {
+          const a = idx * (Math.PI / 2);
+          ctx.fillStyle = idx % 2 === 0 ? '#f43f5e' : '#38bdf8';
+          ctx.fillText(lbl, c1x + Math.cos(a) * (R * 0.68) - 22, cy - Math.sin(a) * (R * 0.68));
+        });
+        drawVectorArrow(ctx, c1x, cy, c1x + Math.cos(thetaE / 2) * R * 0.9, cy - Math.sin(thetaE / 2) * R * 0.9, '#f59e0b', 3.2, `θ_m=${mechDeg}°`);
+
+        const c2x = w * 0.73;
+        ctx.strokeStyle = '#475569';
+        ctx.beginPath(); ctx.arc(c2x, cy, R, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText('Electrical Circle (θ_e = 2·θ_m)', c2x - 76, cy - R - 14);
+        [
+          { ang: 0, col: '#38bdf8', lbl: 'Axis A (0°e)' },
+          { ang: (2 * Math.PI) / 3, col: '#f59e0b', lbl: 'Axis B (120°e)' },
+          { ang: (4 * Math.PI) / 3, col: '#10b981', lbl: 'Axis C (240°e)' }
+        ].forEach(ax => {
+          drawVectorArrow(ctx, c2x, cy, c2x + Math.cos(ax.ang) * R * 0.92, cy - Math.sin(ax.ang) * R * 0.92, ax.col, 2.5, ax.lbl);
+        });
+        drawVectorArrow(ctx, c2x, cy, c2x + Math.cos(thetaE) * R * 0.75, cy - Math.sin(thetaE) * R * 0.75, '#ffffff', 3, `θ_e=${degStr}°`);
+      }
+
+      else if (slideNum === 3) {
+        const cosWt = Math.cos(thetaE);
+        canvasTelemetry.textContent = `Phase A Only: i_a(t) = ${cosWt.toFixed(2)} I_m | Forward = 0.5 F_m (+ω) | Backward = 0.5 F_m (-ω)`;
+
+        const gx = w * 0.08, gy = h * 0.28, gw = w * 0.84, gh = h * 0.16;
+        ctx.strokeStyle = '#475569';
+        ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.stroke();
+
+        const drawSpatialWave = (fn, col, width, dash = []) => {
+          ctx.save(); ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = width;
+          ctx.beginPath();
+          for (let i = 0; i <= 120; i++) {
+            const th = (i / 120) * Math.PI * 2;
+            const px = gx + (i / 120) * gw;
+            const py = gy - fn(th) * gh;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke(); ctx.restore();
+        };
+        drawSpatialWave((th) => 0.5 * Math.cos(th - thetaE), '#10b981', 1.8, [5, 4]);
+        drawSpatialWave((th) => 0.5 * Math.cos(th + thetaE), '#f43f5e', 1.8, [5, 4]);
+        drawSpatialWave((th) => Math.cos(th) * cosWt, '#38bdf8', 3.2);
+
+        ctx.font = '600 11px Inter';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('Standing F_a(θ,t)', gx, gy - gh - 12);
+        ctx.fillStyle = '#10b981'; ctx.fillText('Forward +0.5 F_m', gx + 135, gy - gh - 12);
+        ctx.fillStyle = '#f43f5e'; ctx.fillText('Backward +0.5 F_m', gx + 270, gy - gh - 12);
+
+        const cx = w * 0.5, cy = h * 0.72, R = Math.min(w, h) * 0.21;
+        ctx.strokeStyle = 'rgba(148,163,184,0.25)';
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+        drawVectorArrow(ctx, cx, cy, cx + Math.cos(thetaE) * (R * 0.5), cy - Math.sin(thetaE) * (R * 0.5), '#10b981', 2.5, '0.5 F+');
+        drawVectorArrow(ctx, cx, cy, cx + Math.cos(-thetaE) * (R * 0.5), cy - Math.sin(-thetaE) * (R * 0.5), '#f43f5e', 2.5, '0.5 F-');
+        drawVectorArrow(ctx, cx, cy, cx + cosWt * R, cy, '#38bdf8', 4, 'F_a (Pulsating)');
+      }
+
+      else if (slideNum === 4) {
+        const cx = w * 0.37, cy = h * 0.54, R = Math.min(w, h) * 0.24;
+        canvasTelemetry.textContent = `|F_res| = 1.50 F_m (Constant Circle!) | Backward Sum = 0.00 | Angle = ${degStr}°`;
+
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+        ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.arc(cx, cy, R * 1.5, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+
+        const ia = Math.cos(thetaE);
+        const ib = Math.cos(thetaE - (2 * Math.PI) / 3);
+        const ic = Math.cos(thetaE - (4 * Math.PI) / 3);
+
+        const vAx = ia * R, vAy = 0;
+        const vBx = ib * Math.cos((2 * Math.PI) / 3) * R, vBy = -ib * Math.sin((2 * Math.PI) / 3) * R;
+        const vCx = ic * Math.cos((4 * Math.PI) / 3) * R, vCy = -ic * Math.sin((4 * Math.PI) / 3) * R;
+
+        drawVectorArrow(ctx, cx, cy, cx + vAx, cy + vAy, '#38bdf8', 2.5, 'F_a');
+        drawVectorArrow(ctx, cx + vAx, cy + vAy, cx + vAx + vBx, cy + vAy + vBy, '#f59e0b', 2.5, 'F_b');
+        drawVectorArrow(ctx, cx + vAx + vBx, cy + vAy + vBy, cx + vAx + vBx + vCx, cy + vAy + vBy + vCy, '#c084fc', 2.5, 'F_c');
+        drawVectorArrow(ctx, cx, cy, cx + vAx + vBx + vCx, cy + vAy + vBy + vCy, '#10b981', 4.2, '1.5 F_m');
+
+        const bx = w * 0.80, by = h * 0.54, br = R * 0.65;
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 11px Inter';
+        ctx.fillText('Backward Waves Cancel = 0', bx - 70, by - br - 18);
+        [0, (2 * Math.PI) / 3, (4 * Math.PI) / 3].forEach((sh, idx) => {
+          const cols = ['#38bdf8', '#f59e0b', '#c084fc'];
+          const a = -thetaE + sh;
+          drawVectorArrow(ctx, bx, by, bx + Math.cos(a) * br, by - Math.sin(a) * br, cols[idx], 2.2);
+        });
+      }
+
+      else if (slideNum === 5) {
+        const ia = Math.cos(thetaE);
+        const ib = Math.cos(thetaE - (2 * Math.PI) / 3);
+        const ic = Math.cos(thetaE - (4 * Math.PI) / 3);
+        canvasTelemetry.textContent = `ωt = ${degStr}° | i_a=${ia.toFixed(2)}, i_b=${ib.toFixed(2)}, i_c=${ic.toFixed(2)} ⇒ |F_res| = 1.50 F_m ∠${degStr}°`;
+
+        const cx = w * 0.31, cy = h * 0.55, R = Math.min(w, h) * 0.28;
+        ctx.strokeStyle = 'rgba(16,185,129,0.4)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+        [
+          { deg: 0, lbl: '0° (ia=+1)' },
+          { deg: 90, lbl: '90° (ia=0)' },
+          { deg: 180, lbl: '180° (ia=-1)' }
+        ].forEach(pt => {
+          const rad = (pt.deg * Math.PI) / 180;
+          const px = cx + Math.cos(rad) * R, py = cy - Math.sin(rad) * R;
+          ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2);
+          ctx.fillStyle = '#f59e0b'; ctx.fill();
+          ctx.fillStyle = '#cbd5e1'; ctx.font = '600 10px "JetBrains Mono"';
+          ctx.fillText(pt.lbl, px - 26, py - 10);
+        });
+
+        drawVectorArrow(ctx, cx, cy, cx + Math.cos(thetaE) * R, cy - Math.sin(thetaE) * R, '#10b981', 4, '1.5 F_m');
+
+        const ox = w * 0.58, oy = h * 0.55, ow = w * 0.36, oh = h * 0.27;
+        ctx.strokeStyle = '#334155'; ctx.strokeRect(ox, oy - oh, ow, oh * 2);
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + ow, oy); ctx.stroke();
+        [
+          { shift: 0, col: '#38bdf8' },
+          { shift: (2 * Math.PI) / 3, col: '#f59e0b' },
+          { shift: (4 * Math.PI) / 3, col: '#c084fc' }
+        ].forEach(ch => {
+          ctx.strokeStyle = ch.col; ctx.lineWidth = 2.2; ctx.beginPath();
+          for (let i = 0; i <= 100; i++) {
+            const ph = (i / 100) * Math.PI * 2 - ch.shift;
+            const px = ox + (i / 100) * ow;
+            const py = oy - Math.cos(ph) * (oh * 0.8);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        });
+        const curX = ox + (thetaE / (Math.PI * 2)) * ow;
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(curX, oy - oh); ctx.lineTo(curX, oy + oh); ctx.stroke();
+      }
+
+      else if (slideNum === 6) {
+        canvasTelemetry.textContent = `q = 3 slots/pole/phase | Pitch β = 5/6 (150°) | k_d1 = 0.960 | k_p1 = 0.966 | k_w1 = 0.927`;
+        const gx = w * 0.08, gy = h * 0.54, gw = w * 0.84, gh = h * 0.31;
+
+        ctx.strokeStyle = '#334155';
+        ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.stroke();
+
+        const shift = thetaE;
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i <= 180; i++) {
+          const x = (i / 180) * Math.PI * 2;
+          const sq = Math.sin(x - shift) >= 0 ? 0.78 : -0.78;
+          const px = gx + (i / 180) * gw, py = gy - sq * gh;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 220; i++) {
+          const x = (i / 220) * Math.PI * 2 - shift;
+          const stepSlot = (ang) => (Math.sin(ang) >= 0 ? 1 : -1);
+          const val = (stepSlot(x - 0.32) + stepSlot(x - 0.16) + stepSlot(x) + stepSlot(x + 0.16) + stepSlot(x + 0.32)) / 5 * 0.88;
+          const px = gx + (i / 220) * gw, py = gy - val * gh;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let i = 0; i <= 160; i++) {
+          const x = (i / 160) * Math.PI * 2 - shift;
+          const px = gx + (i / 160) * gw, py = gy - Math.sin(x) * 0.93 * gh;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        ctx.font = '600 11px Inter';
+        ctx.fillStyle = '#f59e0b'; ctx.fillText('Single-Slot Square Wave', gx, gy - gh - 14);
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('Distributed + 5/6 Short-Pitched Stepped MMF', gx + 175, gy - gh - 14);
+        ctx.fillStyle = '#10b981'; ctx.fillText('Smooth Fundamental', gx + 455, gy - gh - 14);
+      }
+
+      else if (slideNum === 7) {
+        const iAlpha = Math.cos(thetaE);
+        const iBeta = Math.sin(thetaE);
+        canvasTelemetry.textContent = `Clarke (abc → αβ): i_α = ${iAlpha.toFixed(2)} I_m | i_β = ${iBeta.toFixed(2)} I_m | |i_αβ| = 1.00 I_m`;
+
+        const cx = w * 0.34, cy = h * 0.54, R = Math.min(w, h) * 0.31;
+        [0, (2 * Math.PI) / 3, (4 * Math.PI) / 3].forEach(a => {
+          ctx.strokeStyle = 'rgba(148,163,184,0.18)';
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * R, cy - Math.sin(a) * R); ctx.stroke();
+        });
+        drawVectorArrow(ctx, cx - R, cy, cx + R * 1.08, cy, '#64748b', 1.5, 'α');
+        drawVectorArrow(ctx, cx, cy + R, cx, cy - R * 1.08, '#64748b', 1.5, 'β');
+
+        const vx = cx + iAlpha * R * 0.88, vy = cy - iBeta * R * 0.88;
+        ctx.save(); ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#38bdf8'; ctx.beginPath(); ctx.moveTo(vx, vy); ctx.lineTo(vx, cy); ctx.stroke();
+        ctx.strokeStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(vx, vy); ctx.lineTo(cx, vy); ctx.stroke();
+        ctx.restore();
+
+        drawVectorArrow(ctx, cx, cy, vx, cy, '#38bdf8', 3.2, 'i_α');
+        drawVectorArrow(ctx, cx, cy, cx, vy, '#f59e0b', 3.2, 'i_β');
+        drawVectorArrow(ctx, cx, cy, vx, vy, '#10b981', 3.8, 'i_s');
+
+        const ox = w * 0.63, oy = h * 0.54, ow = w * 0.31, oh = h * 0.25;
+        ctx.strokeStyle = '#334155'; ctx.strokeRect(ox, oy - oh, ow, oh * 2);
+        [{ fn: Math.cos, col: '#38bdf8' }, { fn: Math.sin, col: '#f59e0b' }].forEach(tr => {
+          ctx.strokeStyle = tr.col; ctx.lineWidth = 2.4; ctx.beginPath();
+          for (let i = 0; i <= 90; i++) {
+            const ph = thetaE - (1 - i / 90) * Math.PI * 2;
+            const px = ox + (i / 90) * ow, py = oy - tr.fn(ph) * oh * 0.82;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        });
+      }
+
+      else if (slideNum === 8) {
+        canvasTelemetry.textContent = `Park (αβ → dq) | Rotor θ_e = ${degStr}° | Pure Steady DC: i_d = -0.25 I_m, i_q = +0.88 I_m`;
+        const cx = w * 0.33, cy = h * 0.54, R = Math.min(w, h) * 0.30;
+
+        ctx.strokeStyle = 'rgba(148,163,184,0.25)';
+        ctx.beginPath();
+        ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy);
+        ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R);
+        ctx.stroke();
+
+        const dAng = thetaE, qAng = thetaE + Math.PI / 2;
+        drawVectorArrow(ctx, cx, cy, cx + Math.cos(dAng) * R, cy - Math.sin(dAng) * R, '#f43f5e', 2.6, 'd-axis (ψ_pm)');
+        drawVectorArrow(ctx, cx, cy, cx + Math.cos(qAng) * R, cy - Math.sin(qAng) * R, '#38bdf8', 2.6, 'q-axis');
+
+        const idVal = -0.25, iqVal = 0.88;
+        const isX = cx + (idVal * Math.cos(dAng) + iqVal * Math.cos(qAng)) * R;
+        const isY = cy - (idVal * Math.sin(dAng) + iqVal * Math.sin(qAng)) * R;
+        drawVectorArrow(ctx, cx, cy, isX, isY, '#10b981', 3.8, 'i_s');
+
+        const ox = w * 0.62, ow = w * 0.32;
+        ctx.strokeStyle = '#334155'; ctx.strokeRect(ox, h * 0.16, ow, h * 0.30);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 11px Inter';
+        ctx.fillText('Stationary Frame: AC i_α, i_β', ox, h * 0.13);
+        [Math.cos, Math.sin].forEach((fn, idx) => {
+          ctx.strokeStyle = idx === 0 ? '#64748b' : '#94a3b8';
+          ctx.lineWidth = 1.8; ctx.beginPath();
+          for (let i = 0; i <= 70; i++) {
+            const ph = thetaE - (1 - i / 70) * Math.PI * 2;
+            const px = ox + (i / 70) * ow, py = h * 0.31 - fn(ph) * (h * 0.11);
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        });
+
+        ctx.strokeStyle = '#334155'; ctx.strokeRect(ox, h * 0.57, ow, h * 0.30);
+        ctx.fillStyle = '#10b981'; ctx.fillText('Spinning d-q Frame: Flat DC i_q & i_d!', ox, h * 0.54);
+        ctx.strokeStyle = 'rgba(148,163,184,0.3)';
+        ctx.beginPath(); ctx.moveTo(ox, h * 0.75); ctx.lineTo(ox + ow, h * 0.75); ctx.stroke();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(ox, h * 0.63); ctx.lineTo(ox + ow, h * 0.63); ctx.stroke();
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('i_q (Torque DC)', ox + 8, h * 0.61);
+        ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(ox, h * 0.80); ctx.lineTo(ox + ow, h * 0.80); ctx.stroke();
+        ctx.fillStyle = '#f43f5e'; ctx.fillText('i_d (Flux DC)', ox + 8, h * 0.85);
+      }
+
+      else if (slideNum === 9) {
+        const sweepDeg = 90 + 30 * Math.sin(animSec * 1.3);
+        const sweepRad = (sweepDeg * Math.PI) / 180;
+        const tMag = 0.75 * Math.sin(sweepRad);
+        const tRel = -0.32 * Math.sin(2 * sweepRad);
+        const tTot = tMag + tRel;
+        canvasTelemetry.textContent = `Current Angle δ = ${sweepDeg.toFixed(1)}° | Magnet = ${tMag.toFixed(2)} pu | Reluctance = ${tRel.toFixed(2)} pu | Total = ${tTot.toFixed(2)} pu`;
+
+        const gx = w * 0.10, gy = h * 0.70, gw = w * 0.82, gh = h * 0.45;
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(gx, gy - gh * 1.1); ctx.lineTo(gx, gy + gh * 0.45);
+        ctx.moveTo(gx, gy); ctx.lineTo(gx + gw, gy);
+        ctx.stroke();
+
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+        ctx.beginPath(); ctx.moveTo(gx + gw * 0.5, gy - gh * 1.1); ctx.lineTo(gx + gw * 0.5, gy + gh * 0.35); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#94a3b8'; ctx.font = '11px "JetBrains Mono"';
+        ctx.fillText('0°', gx - 4, gy + 18);
+        ctx.fillText('90° (SPM Peak)', gx + gw * 0.5 - 45, gy + 18);
+        ctx.fillText('180°', gx + gw - 20, gy + 18);
+
+        const plotCurve = (fn, col, lw, dash = []) => {
+          ctx.save(); ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = lw;
+          ctx.beginPath();
+          for (let i = 0; i <= 180; i++) {
+            const rad = (i * Math.PI) / 180;
+            const px = gx + (i / 180) * gw, py = gy - fn(rad) * gh;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke(); ctx.restore();
+        };
+
+        plotCurve((r) => 0.75 * Math.sin(r), '#38bdf8', 2.2, [5, 4]);
+        plotCurve((r) => -0.32 * Math.sin(2 * r), '#f59e0b', 2.2, [3, 3]);
+        plotCurve((r) => 0.75 * Math.sin(r) - 0.32 * Math.sin(2 * r), '#10b981', 3.6);
+
+        const opX = gx + (sweepDeg / 180) * gw, opY = gy - tTot * gh;
+        ctx.beginPath(); ctx.arc(opX, opY, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#10b981'; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+        ctx.font = '600 11px Inter';
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('Magnet Torque (ψ_pm·i_q)', gx + 14, gy - gh * 1.02);
+        ctx.fillStyle = '#f59e0b'; ctx.fillText('Reluctance Bonus', gx + 195, gy - gh * 1.02);
+        ctx.fillStyle = '#10b981'; ctx.fillText('Total IPMSM Torque (Peak ~114°)', gx + 325, gy - gh * 1.02);
+      }
+
+      else if (slideNum === 10) {
+        const speedCycle = (animSec % 10) / 10;
+        const rpm = Math.round(1200 + speedCycle * 10800);
+        canvasTelemetry.textContent = `Speed = ${rpm} RPM | Mode: ${speedCycle < 0.45 ? 'MTPA Constant Torque' : 'Flux Weakening (Negative i_d Shielding)'}`;
+
+        const ox = w * 0.62, oy = h * 0.76, R = Math.min(w, h) * 0.50;
+        drawVectorArrow(ctx, ox - R * 1.08, oy, ox + R * 0.35, oy, '#64748b', 1.5, '+i_d');
+        drawVectorArrow(ctx, ox, oy + R * 0.15, ox, oy - R * 1.08, '#64748b', 1.5, '+i_q');
+
+        ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(ox, oy, R * 0.85, Math.PI * 0.5, Math.PI * 1.05); ctx.stroke();
+
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        for (let k = 0; k <= 40; k++) {
+          const iqN = (k / 40) * 0.79;
+          const idN = -0.38 * iqN * iqN;
+          const px = ox + idN * R, py = oy - iqN * R;
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        const centerId = -0.72 * R;
+        const vScale = 1.25 - speedCycle * 0.68;
+        ctx.save(); ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.ellipse(ox + centerId, oy, R * 0.85 * vScale, R * 0.56 * vScale, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        let opId, opIq;
+        if (speedCycle < 0.45) {
+          const f = speedCycle / 0.45;
+          opIq = f * 0.79; opId = -0.38 * opIq * opIq;
+        } else {
+          const f = (speedCycle - 0.45) / 0.55;
+          const ang = Math.atan2(0.79, -0.24) + f * 0.62;
+          opId = Math.cos(ang) * 0.85; opIq = Math.sin(ang) * 0.85;
+        }
+        drawVectorArrow(ctx, ox, oy, ox + opId * R, oy - opIq * R, '#10b981', 3.5, 'i_s*');
+
+        ctx.font = '600 11px Inter';
+        ctx.fillStyle = '#f43f5e'; ctx.fillText('Current Limit Circle I_max', w * 0.08, h * 0.14);
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('Shrinking Voltage Ellipse (V_max / ω_e)', w * 0.08, h * 0.20);
+        ctx.fillStyle = '#f59e0b'; ctx.fillText('Amber MTPA Trajectory', w * 0.08, h * 0.26);
+      }
+
+      else if (slideNum === 11) {
+        const ripple = 1.0 + 0.12 * Math.cos(6 * thetaE);
+        canvasTelemetry.textContent = `3rd/9th Triplen = 0% (Star Blocked) | 5th (-ω) & 7th (+ω) ⇒ Shaft Torque = ${ripple.toFixed(2)} pu (6f_e Ripple)`;
+
+        const gx = w * 0.08, gy = h * 0.30, gw = w * 0.84, gh = h * 0.15;
+        ctx.strokeStyle = '#334155'; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.stroke();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let i = 0; i <= 160; i++) {
+          const ph = (i / 160) * Math.PI * 2 - thetaE;
+          const val = Math.sin(ph) + 0.14 * Math.sin(5 * ph) + 0.09 * Math.sin(7 * ph);
+          const px = gx + (i / 160) * gw, py = gy - val * gh;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.4; ctx.beginPath();
+        for (let i = 0; i <= 160; i++) {
+          const ph = (i / 160) * Math.PI * 2 + thetaE;
+          const py = gy - gh * 0.85 - 0.16 * Math.cos(6 * ph) * gh;
+          const px = gx + (i / 160) * gw;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#10b981'; ctx.font = '600 11px Inter';
+        ctx.fillText('Shaft Torque T_e(t) Showing 6·f_e Ripple', gx, gy - gh - 12);
+
+        const bars = [
+          { h: '1st', v: 1.0, col: '#10b981', note: '+1ω' },
+          { h: '3rd', v: 0.02, col: '#475569', note: 'Blocked' },
+          { h: '5th', v: 0.24, col: '#f43f5e', note: 'Back' },
+          { h: '7th', v: 0.17, col: '#f59e0b', note: 'Fwd' },
+          { h: '9th', v: 0.02, col: '#475569', note: 'Blocked' },
+          { h: '11th', v: 0.09, col: '#f43f5e', note: 'Back' },
+          { h: '13th', v: 0.07, col: '#f59e0b', note: 'Fwd' }
+        ];
+        const baseB = h * 0.86, maxH = h * 0.32;
+        const bw = (gw / bars.length) * 0.62;
+        bars.forEach((b, idx) => {
+          const bx = gx + idx * (gw / bars.length) + 10;
+          const bh = b.v * maxH;
+          ctx.fillStyle = b.col; ctx.fillRect(bx, baseB - bh, bw, bh);
+          ctx.fillStyle = '#cbd5e1'; ctx.font = '600 10px "JetBrains Mono"';
+          ctx.fillText(b.h, bx, baseB + 15);
+          ctx.fillStyle = '#94a3b8'; ctx.fillText(b.note, bx, baseB - bh - 6);
+        });
+      }
+
+      else if (slideNum === 12) {
+        const fPlus = 1.0, fMinus = 0.36;
+        const fx = fPlus * Math.cos(thetaE) + fMinus * Math.cos(-thetaE);
+        const fy = fPlus * Math.sin(thetaE) + fMinus * Math.sin(-thetaE);
+        canvasTelemetry.textContent = `Diagnostics & FOC Synthesis: Healthy Circle vs Unbalanced Ellipse (2f_e) + Closed-Loop SVPWM`;
+
+        const cx = w * 0.25, cy = h * 0.54, R = Math.min(w, h) * 0.22;
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = '#10b981';
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+
+        ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const a = (i / 100) * Math.PI * 2;
+          const ex = cx + (fPlus * Math.cos(a) + fMinus * Math.cos(-a)) * R * 0.85;
+          const ey = cy - (fPlus * Math.sin(a) + fMinus * Math.sin(-a)) * R * 0.85;
+          if (i === 0) ctx.moveTo(ex, ey); else ctx.lineTo(ex, ey);
+        }
+        ctx.closePath(); ctx.stroke();
+        drawVectorArrow(ctx, cx, cy, cx + fx * R * 0.85, cy - fy * R * 0.85, '#f43f5e', 3.2, 'Fault Locus');
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '600 11px Inter';
+        ctx.fillText('Healthy Circle vs Fault Ellipse', cx - 76, cy - R - 18);
+
+        const blocks = [
+          { x: 0.52, y: 0.22, w: 0.20, h: 0.18, title: 'PI Loop (dq)', sub: 'id*, iq* → vd, vq', col: '#38bdf8' },
+          { x: 0.75, y: 0.22, w: 0.21, h: 0.18, title: 'Inv Park+SVPWM', sub: 'vα*, vβ* → 3Φ', col: '#f59e0b' },
+          { x: 0.60, y: 0.62, w: 0.28, h: 0.18, title: 'Clarke & Park', sub: 'ia, ib, θe → id, iq', col: '#10b981' }
+        ];
+        blocks.forEach(b => {
+          const bx = b.x * w, by = b.y * h, bw = b.w * w, bh = b.h * h;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.95)'; ctx.strokeStyle = b.col; ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 8) : ctx.rect(bx, by, bw, bh);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Inter';
+          ctx.fillText(b.title, bx + 8, by + bh * 0.44);
+          ctx.fillStyle = '#94a3b8'; ctx.font = '9.5px "JetBrains Mono"';
+          ctx.fillText(b.sub, bx + 8, by + bh * 0.76);
+        });
+        drawVectorArrow(ctx, w * 0.72, h * 0.31, w * 0.75, h * 0.31, '#38bdf8', 2);
+        drawVectorArrow(ctx, w * 0.86, h * 0.40, w * 0.80, h * 0.62, '#10b981', 2);
+        drawVectorArrow(ctx, w * 0.60, h * 0.71, w * 0.58, h * 0.40, '#10b981', 2);
+      }
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // MAIN 60FPS ANIMATION & DRIFT-FREE LECTURE CLOCK LOOP
+    // =========================================================================
+    let lastFrameTime = performance.now();
+
+    function mainLoop(now) {
+      const dt = Math.min(0.1, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+
+      if (state.isPlaying) {
+        const activeCue = ALL_CUES[state.activeCueIndex];
+        if (state.voiceEnabled && state.utteranceActive && activeCue) {
+          if (state.speechStarted && !state.hasBoundaryEvents) {
+            const sent = activeCue.sentences[state.activeSentenceIndex] || activeCue.sentences[0];
+            if (sent) {
+              const persona = MALE_PERSONAS[state.engineMode] || MALE_PERSONAS.mentor;
+              const effectiveRate = state.playbackRate * persona.rateFactor;
+              const estSentSeconds = Math.max(1.4, sent.weightSpan / (17.2 * effectiveRate));
+              const elapsedSent = (now - state.sentenceStartPerf) / 1000;
+              const sentFrac = Math.min(0.98, Math.max(0, elapsedSent / estSentSeconds));
+              const targetWeight = sent.weightStart + sentFrac * sent.weightSpan;
+
+              let currentWord = sent.words[0];
+              for (let i = 0; i < sent.words.length; i++) {
+                if (targetWeight >= sent.words[i].weightStart) currentWord = sent.words[i];
+                else break;
+              }
+              if (currentWord && currentWord.charStart !== state.activeCharIndex) {
+                state.activeCharIndex = currentWord.charStart;
+                renderSyncedCaption(activeCue, currentWord.charStart, state.activeSentenceIndex);
+              }
+
+              const cueFrac = Math.min(0.995, targetWeight / activeCue.totalWeight);
+              state.currentTime = activeCue.start + cueFrac * activeCue.duration;
+              syncUIWithTime(true);
+            }
+          }
+        } else {
+          const prevCueIdx = state.activeCueIndex;
+          state.currentTime += dt * state.playbackRate;
+          if (state.currentTime >= TOTAL_DURATION) {
+            state.currentTime = TOTAL_DURATION;
+            syncUIWithTime();
+            pauseLecture();
+          } else {
+            syncUIWithTime();
+            const curCue = ALL_CUES[state.activeCueIndex];
+            if (curCue) {
+              const cueProg = Math.max(0, Math.min(0.999, (state.currentTime - curCue.start) / curCue.duration));
+              const targetW = cueProg * curCue.totalWeight;
+              let sIdx = 0;
+              for (let i = 0; i < curCue.sentences.length; i++) {
+                if (targetW >= curCue.sentences[i].weightStart) sIdx = i;
+              }
+              const sent = curCue.sentences[sIdx];
+              let cChar = sent.charStart;
+              for (let i = 0; i < sent.words.length; i++) {
+                if (targetW >= sent.words[i].weightStart) cChar = sent.words[i].charStart;
+              }
+              renderSyncedCaption(curCue, cChar, sIdx);
+            }
+            if (state.voiceEnabled && state.activeCueIndex !== prevCueIdx) {
+              speakCue(state.activeCueIndex, false);
+            }
+          }
+        }
+      }
+
+      const visualClock = state.isPlaying ? state.currentTime : (state.currentTime + (now / 1000) * 0.25);
+      renderSlideVisuals(visualClock);
+
+      requestAnimationFrame(mainLoop);
+    }
+
+    // =========================================================================
+    // STUDIO EXPORT TOOLS: DOWNLOAD .SRT & .TXT CONVERSATIONAL MENTOR SCRIPT
+    // =========================================================================
+    function downloadTextFile(filename, content, mime = 'text/plain;charset=utf-8') {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportSRT() {
+      const blocks = ALL_CUES.map((c, idx) => {
+        return `${idx + 1}\n${formatSRTTime(c.start)} --> ${formatSRTTime(c.end)}\n${c.caption}\n`;
+      });
+      downloadTextFile('Abinash_Dash_Academy_Module01_PMSM_Rotating_MMF_15Min.srt', blocks.join('\n'));
+    }
+
+    function exportNarrationScript() {
+      let header = `================================================================================\n`;
+      header += `ABINASH DASH ACADEMY ; POWERED BY PELMACH PRIVATE LIMITED\n`;
+      header += `PAID COURSE MODULE 01: 3-PHASE PMSM ROTATING MMF FUNDAMENTALS\n`;
+      header += `COMPLETE 15-MINUTE (900-SECOND) CONVERSATIONAL MALE INSTRUCTOR SCRIPT & CAPTIONS\n`;
+      header += `================================================================================\n\n`;
+
+      const sections = SLIDES.map((s, sIdx) => {
+        const slideCues = ALL_CUES.filter(c => c.slideIndex === sIdx);
+        let sec = `--------------------------------------------------------------------------------\n`;
+        sec += `CHAPTER ${String(s.id).padStart(2, '0')}: ${s.title.toUpperCase()} [${formatMMSS(s.start)} - ${formatMMSS(s.end)}]\n`;
+        sec += `--------------------------------------------------------------------------------\n`;
+        slideCues.forEach(c => {
+          sec += `[${formatMMSS(c.start)} -> ${formatMMSS(c.end)}]\n`;
+          sec += `  SPOKEN (Male Mentor): ${c.spoken}\n`;
+          sec += `  KEY EQUATION NOTE   : ${c.summaryNote}\n\n`;
+        });
+        return sec;
+      });
+
+      downloadTextFile('Abinash_Dash_Academy_Module01_PMSM_15Min_Conversational_Script.txt', header + sections.join('\n'));
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    playPauseBtn.addEventListener('click', () => {
+      if (state.isPlaying) pauseLecture();
+      else playLecture(true);
+    });
+
+    prevSlideBtn.addEventListener('click', () => {
+      const curS = SLIDES[state.activeSlideIndex];
+      if (state.currentTime - curS.start > 3 && state.activeSlideIndex >= 0) {
+        seekTo(curS.start + 0.02);
+      } else {
+        const prevIdx = Math.max(0, state.activeSlideIndex - 1);
+        seekTo(SLIDES[prevIdx].start + 0.02);
+      }
+    });
+
+    nextSlideBtn.addEventListener('click', () => {
+      const nextIdx = Math.min(SLIDES.length - 1, state.activeSlideIndex + 1);
+      seekTo(SLIDES[nextIdx].start + 0.02);
+    });
+
+    back10Btn.addEventListener('click', () => {
+      seekTo(state.currentTime - 10);
+    });
+
+    fwd10Btn.addEventListener('click', () => {
+      seekTo(state.currentTime + 10);
+    });
+
+    let isScrubbing = false;
+    function scrubFromClientX(clientX) {
+      const rect = timelineTrack.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      seekTo(ratio * TOTAL_DURATION);
+    }
+
+    timelineTrack.addEventListener('mousedown', (e) => {
+      isScrubbing = true;
+      scrubFromClientX(e.clientX);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (isScrubbing) {
+        scrubFromClientX(e.clientX);
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      isScrubbing = false;
+    });
+
+    timelineTrack.addEventListener('touchstart', (e) => {
+      if (!e.touches || !e.touches.length) return;
+      isScrubbing = true;
+      scrubFromClientX(e.touches[0].clientX);
+    }, { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (!isScrubbing || !e.touches || !e.touches.length) return;
+      scrubFromClientX(e.touches[0].clientX);
+    }, { passive: true });
+    window.addEventListener('touchend', () => {
+      isScrubbing = false;
+    });
+
+
+    timelineTrack.addEventListener('mousemove', (e) => {
+      const rect = timelineTrack.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const hoverSec = ratio * TOTAL_DURATION;
+      const hoverCue = ALL_CUES[findCueAtTime(hoverSec)];
+      const hoverSlide = SLIDES[hoverCue.slideIndex];
+      timelineTooltip.textContent = `${formatMMSS(hoverSec)} • Ch ${String(hoverSlide.id).padStart(2, '0')}: ${hoverSlide.eyebrow.split('•')[1]?.trim() || hoverSlide.title}`;
+      timelineTooltip.style.left = `${ratio * 100}%`;
+      timelineTooltip.classList.remove('hidden');
+    });
+
+    timelineTrack.addEventListener('mouseleave', () => {
+      timelineTooltip.classList.add('hidden');
+    });
+
+    voiceToggleBtn.addEventListener('click', () => {
+      state.voiceEnabled = !state.voiceEnabled;
+      if (state.voiceEnabled) {
+        voiceToggleBtn.textContent = 'Male Voice: ON';
+        voiceToggleBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25 transition';
+        if (state.isPlaying) speakCue(state.activeCueIndex, true);
+      } else {
+        voiceToggleBtn.textContent = 'Voice: MUTED';
+        voiceToggleBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700 transition';
+        stopSpeech(true);
+      }
+    });
+
+    engineModeSelect.addEventListener('change', () => {
+      state.engineMode = engineModeSelect.value;
+      if (state.isPlaying && state.voiceEnabled) {
+        speakCue(state.activeCueIndex, true);
+      }
+    });
+
+    testMaleVoiceBtn.addEventListener('click', testMaleVoicePreview);
+
+    voiceSelect.addEventListener('change', () => {
+      state.selectedVoiceURI = voiceSelect.value;
+      if (state.isPlaying && state.voiceEnabled) {
+        speakCue(state.activeCueIndex, true);
+      }
+    });
+
+    volumeSlider.addEventListener('input', () => {
+      state.volume = Number(volumeSlider.value);
+      updateMotorAudio();
+    });
+
+    rateSelect.addEventListener('change', () => {
+      state.playbackRate = Number(rateSelect.value);
+      if (state.isPlaying && state.voiceEnabled) {
+        speakCue(state.activeCueIndex, true);
+      }
+    });
+
+    ccToggleBtn.addEventListener('click', () => {
+      state.ccEnabled = !state.ccEnabled;
+      subtitleOverlay.classList.toggle('hidden', !state.ccEnabled);
+      ccToggleBtn.className = state.ccEnabled
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold mono bg-sky-500/20 text-sky-300 border border-sky-400/40 transition'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-bold mono bg-slate-900 text-slate-500 border border-slate-800 transition';
+    });
+
+    watermarkSlider.addEventListener('input', () => {
+      watermarkLayer.style.opacity = watermarkSlider.value;
+    });
+
+    motorToneBtn.addEventListener('click', () => {
+      initMotorAudio();
+      state.motorToneEnabled = !state.motorToneEnabled;
+      motorToneBtn.querySelector('span:last-child').textContent = state.motorToneEnabled ? 'ON' : 'OFF';
+      motorToneDot.className = state.motorToneEnabled ? 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping' : 'w-1.5 h-1.5 rounded-full bg-slate-600';
+      updateMotorAudio();
+    });
+
+    function toggleCinemaFallback(forceState) {
+      const nextState = typeof forceState === 'boolean'
+        ? forceState
+        : !videoStageShell.classList.contains('cinema-fallback-fullscreen');
+      videoStageShell.classList.toggle('cinema-fallback-fullscreen', nextState);
+      document.body.style.overflow = nextState ? 'hidden' : '';
+      setTimeout(resizeCanvas, 50);
+    }
+
+    fullscreenBtn.addEventListener('click', async () => {
+      if (videoStageShell.classList.contains('cinema-fallback-fullscreen')) {
+        toggleCinemaFallback(false);
+        return;
+      }
+
+      if (document.fullscreenElement) {
+        try {
+          await document.exitFullscreen?.();
+        } catch (err) {
+          toggleCinemaFallback(false);
+        }
+        return;
+      }
+
+      if (document.fullscreenEnabled && videoStageShell.requestFullscreen) {
+        try {
+          await videoStageShell.requestFullscreen();
+          setTimeout(resizeCanvas, 50);
+        } catch (err) {
+          toggleCinemaFallback(true);
+        }
+      } else {
+        toggleCinemaFallback(true);
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && videoStageShell.classList.contains('cinema-fallback-fullscreen')) {
+        toggleCinemaFallback(false);
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      setTimeout(resizeCanvas, 50);
+    });
+
+    toggleSidebarBtn.addEventListener('click', () => {
+      const hidden = sidebarColumn.classList.toggle('hidden');
+      playerColumn.className = hidden ? 'xl:col-span-12 flex flex-col gap-3' : 'xl:col-span-8 flex flex-col gap-3';
+      resizeCanvas();
+    });
+
+    document.querySelectorAll('.sidebar-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.sidebar-tab-btn').forEach(b => {
+          b.className = 'sidebar-tab-btn py-2 px-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition';
+        });
+        btn.className = 'sidebar-tab-btn py-2 px-2 rounded-xl text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition';
+        document.querySelectorAll('.sidebar-tab-pane').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('downloadSrtBtn').addEventListener('click', exportSRT);
+    document.getElementById('quickDownloadSrtBtn').addEventListener('click', () => {
+      document.querySelector('[data-tab="quiz"]').click();
+      exportSRT();
+    });
+    document.getElementById('downloadTxtBtn').addEventListener('click', exportNarrationScript);
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('beforeunload', stopSpeech);
+
+    window.onload = function () {
+      buildStaticUI();
+      syncUIWithTime();
+      resizeCanvas();
+      requestAnimationFrame(mainLoop);
+    };
+  </script>
+</body>
+</html>
