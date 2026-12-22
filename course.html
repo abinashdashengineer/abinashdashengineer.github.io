@@ -1407,7 +1407,90 @@
   <footer class="footer">
     &copy; 2026 Abinash Dash Academy &bull; Powered by PelMach Private Limited &bull; <a href="index.html" style="color:var(--accent);text-decoration:none;font-weight:700;">← Main Portfolio</a>
   </footer>
+  <!-- 1. PASTE THE SUPABASE <script type="module"> BLOCK RIGHT HERE -->
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
+  const SUPABASE_URL = 'https://fndedsbmzerjgifehnlt.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_gY9YjPMFRZlJnPqyQjzSSA_UZ6gYpOM';
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  async function syncProfile(user) {
+    const full_name = user.user_metadata?.full_name || user.email;
+    const phone = user.user_metadata?.phone || '';
+    await supabase.from('profiles').upsert({ id: user.id, full_name, phone });
+  }
+
+  async function loadUserDashboard(user) {
+    await syncProfile(user);
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('full_name, phone')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    const { data: enrollments } = await supabase
+      .from('enrollments')
+      .select('course_id, receipt_no, txn_id, issued_at')
+      .eq('user_id', user.id);
+
+    const name = profile?.full_name || user.user_metadata?.full_name || user.email;
+    const freeEnrollment = enrollments?.find((r) => r.course_id === 'free') || null;
+    window.__ADA_CLOUD_STATE__ = { user, profile: { ...profile, full_name: name }, freeEnrollment };
+    return window.__ADA_CLOUD_STATE__;
+  }
+
+  window.adaCloudAuth = {
+    async signUp({ name, email, password, phone }) {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: name, phone },
+          emailRedirectTo: `${window.location.origin}/course.html`
+        }
+      });
+      if (error) throw error;
+      if (data.session?.user) await loadUserDashboard(data.session.user);
+      return data;
+    },
+    async signIn({ email, password }) {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      return loadUserDashboard(data.user);
+    },
+    async signOut() {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      window.__ADA_CLOUD_STATE__ = null;
+    },
+    async recordFreeEnrollment({ receiptNo, txnId }) {
+      const user = window.__ADA_CLOUD_STATE__?.user;
+      if (!user) throw new Error('Sign in required');
+      const { data, error } = await supabase
+        .from('enrollments')
+        .upsert(
+          { user_id: user.id, course_id: 'free', receipt_no: receiptNo, txn_id: txnId },
+          { onConflict: 'user_id,course_id' }
+        )
+        .select()
+        .single();
+      if (error) throw error;
+      window.__ADA_CLOUD_STATE__.freeEnrollment = data;
+      return data;
+    }
+  };
+
+  supabase.auth.onAuthStateChange(async (event, session) => {
+    if (session?.user) {
+      const state = await loadUserDashboard(session.user);
+      window.onAdaCloudSession?.(state, event);
+    } else {
+      window.__ADA_CLOUD_STATE__ = null;
+      window.onAdaCloudSession?.(null, event);
+    }
+  });
+</script>
   <script>
     /* =====================================================================
        LIVE PRODUCTION DISPATCH CONFIGURATION (EMAILJS)
@@ -1497,22 +1580,19 @@
     }
 
     /* Persistent User Registry & Active Session */
-    const USERS_KEY = 'ada_verified_users_v3';
-    const SESSION_KEY = 'ada_active_session_v3';
+  const GUEST_KEY = 'ada_guest_mode_v1';
 
-    function getUsers() {
-      try { return JSON.parse(localStorage.getItem(USERS_KEY)) || {}; }
-      catch { return {}; }
-    }
-    function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+function isGuestMode() {
+  return sessionStorage.getItem(GUEST_KEY) === '1';
+}
 
-    function getActiveSession() {
-      try { return JSON.parse(localStorage.getItem(SESSION_KEY)); }
-      catch { return null; }
-    }
-    function setActiveSession(sessObj) {
-      localStorage.setItem(SESSION_KEY, JSON.stringify(sessObj));
-    }
+function setGuestMode(enabled) {
+  if (enabled) {
+    sessionStorage.setItem(GUEST_KEY, '1');
+  } else {
+    sessionStorage.removeItem(GUEST_KEY);
+  }
+}
 
     /* =====================================================================
        SIGN UP + MANDATORY EMAIL OTP VERIFICATION
@@ -1741,10 +1821,11 @@ Founder, PelMach Private Limited | Senior Discipline Engineer – Motor Control`
 
     /* Guest User Mode (No Welcome Email, No Receipt & No Congratulation Mail Required) */
     document.getElementById('guest-login-btn').addEventListener('click', () => {
-      setActiveSession({ type: 'guest', name: 'Guest User', enrolled: {} });
-      renderAppState();
-      showToast('Browsing as Guest User');
-    });
+  sessionStorage.removeItem(GUEST_ENROLLED_KEY);
+  setGuestMode(true);
+  renderAppState();
+  showToast('Browsing as Guest User');
+});
 
     /* =====================================================================
        FORGOT PASSWORD FLOW (USER ID = REGISTERED EMAIL ADDRESS)
@@ -1900,11 +1981,23 @@ Abinash Dash Academy`
       setTimeout(() => sizeWave('foc-wave'), 30);
     }
 
-    logoutBtn.addEventListener('click', () => {
-      localStorage.removeItem(SESSION_KEY);
-      renderAppState();
-      showToast('Signed out successfully');
-    });
+ logoutBtn.addEventListener('click', async () => {
+  if (isGuestMode()) {
+    setGuestMode(false);
+    sessionStorage.removeItem(GUEST_ENROLLED_KEY);
+    renderAppState();
+    showToast('Signed out of Guest session');
+    return;
+  }
+
+  try {
+    await window.adaCloudAuth.signOut();
+    renderAppState();
+    showToast('Signed out successfully');
+  } catch (err) {
+    showToast(err.message || 'Could not sign out');
+  }
+});
 
     document.querySelectorAll('[data-cfilter]').forEach(pill => {
       pill.addEventListener('click', () => {
