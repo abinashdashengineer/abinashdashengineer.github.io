@@ -2760,16 +2760,33 @@
         window.__ADA_CLOUD_STATE__.profile = { ...window.__ADA_CLOUD_STATE__.profile, ...data };
       }
     }    ,
-    async getFlagshipSeatCount() {
-      // 1. Primary: exact count from public.flagship_registrations if table exists
+async getFlagshipSeatCount() {
+      // 1. Primary (100% Cross-Device Mobile + Desktop): Supabase RPC reading real seat count
+      try {
+        const { data: rpcCount, error: rpcErr } = await supabase.rpc('get_flagship_seat_count');
+        if (!rpcErr && typeof rpcCount === 'number' && rpcCount >= 0) {
+          const clean = Math.max(0, Math.min(100, rpcCount));
+          localStorage.setItem('ada_flagship_seats_taken_v1', String(clean));
+          return clean;
+        }
+      } catch {}
+
+      // 2. Secondary: direct count from public.flagship_registrations
       try {
         const { count, error } = await supabase
           .from('flagship_registrations')
           .select('*', { count: 'exact', head: true });
         if (!error && typeof count === 'number') {
-          return Math.max(0, Math.min(100, count));
+          const clean = Math.max(0, Math.min(100, count));
+          localStorage.setItem('ada_flagship_seats_taken_v1', String(clean));
+          return clean;
         }
       } catch {}
+
+      // 3. Fallback: localStorage cache
+      const cached = Number(localStorage.getItem('ada_flagship_seats_taken_v1') || '0');
+      return Number.isFinite(cached) ? Math.max(0, Math.min(100, cached)) : 0;
+    },
 
       // 2. Zero-SQL Global Fallback: CounterAPI shared seat counter across all devices
       try {
