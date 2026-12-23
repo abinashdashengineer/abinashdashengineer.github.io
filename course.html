@@ -2761,7 +2761,10 @@
       }
     }    ,
 async getFlagshipSeatCount() {
-      // 1. Primary (100% Cross-Device Mobile + Desktop): Supabase RPC reading real seat count
+      const cached = Number(localStorage.getItem('ada_flagship_seats_taken_v1') || '0');
+      const fallback = Number.isFinite(cached) ? Math.max(0, Math.min(100, cached)) : 0;
+
+      // 1. Primary: Supabase RPC (works for both logged-in and anon mobile/desktop)
       try {
         const { data: rpcCount, error: rpcErr } = await supabase.rpc('get_flagship_seat_count');
         if (!rpcErr && typeof rpcCount === 'number' && rpcCount >= 0) {
@@ -2771,7 +2774,7 @@ async getFlagshipSeatCount() {
         }
       } catch {}
 
-      // 2. Secondary: direct count from public.flagship_registrations
+      // 2. Secondary: direct count from flagship_registrations
       try {
         const { count, error } = await supabase
           .from('flagship_registrations')
@@ -2782,6 +2785,10 @@ async getFlagshipSeatCount() {
           return clean;
         }
       } catch {}
+
+      return fallback;
+    },
+
 
       // 3. Fallback: localStorage cache
       const cached = Number(localStorage.getItem('ada_flagship_seats_taken_v1') || '0');
@@ -2968,48 +2975,54 @@ async getFlagshipSeatCount() {
 
     // 2. Total Counter: Tries Supabase `increment_portal_visits` RPC first (if created),
     //    then falls back to CounterAPI (persistent cross-device counter) + localStorage cache.
-    async function loadTotalVisits() {
+async function loadTotalVisits() {
       const countedThisTab = sessionStorage.getItem('ada_visit_counted_v1') === '1';
       const cachedTotal = Number(localStorage.getItem('ada_total_visits_cache_v1') || '0');
+
+      const setTotal = (val) => {
+        const n = Math.max(0, Math.floor(Number(val) || 0));
+        localStorage.setItem('ada_total_visits_cache_v1', String(n));
+        if (totalEl) totalEl.textContent = n.toLocaleString('en-IN');
+      };
+
       if (cachedTotal > 0 && totalEl) {
         totalEl.textContent = cachedTotal.toLocaleString('en-IN');
+      } else if (totalEl && (!totalEl.textContent || totalEl.textContent === '—')) {
+        totalEl.textContent = '1';
       }
 
-      // Attempt 1: Supabase Postgres atomic RPC (optional, zero error impact if not installed)
+      // 1. Supabase RPC if installed
       try {
         const rpcName = countedThisTab ? 'get_portal_visits' : 'increment_portal_visits';
         const { data: rpcCount, error: rpcErr } = await supabase.rpc(rpcName);
         if (!rpcErr && typeof rpcCount === 'number' && rpcCount > 0) {
           sessionStorage.setItem('ada_visit_counted_v1', '1');
-          localStorage.setItem('ada_total_visits_cache_v1', String(rpcCount));
-          if (totalEl) totalEl.textContent = rpcCount.toLocaleString('en-IN');
+          setTotal(rpcCount);
           return;
         }
       } catch {}
 
-      // Attempt 2: Public CounterAPI REST endpoint (persistent global counter with zero SQL setup)
+      // 2. CounterAPI fallback
       try {
         const endpoint = countedThisTab
           ? 'https://api.counterapi.dev/v1/abinash_dash_academy/course_portal/'
           : 'https://api.counterapi.dev/v1/abinash_dash_academy/course_portal/up';
-        const res = await fetch(endpoint, { method: 'GET' });
+        const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
         if (res.ok) {
           const json = await res.json();
           const count = Number(json?.count || 0);
           if (count > 0) {
             sessionStorage.setItem('ada_visit_counted_v1', '1');
-            localStorage.setItem('ada_total_visits_cache_v1', String(count));
-            if (totalEl) totalEl.textContent = count.toLocaleString('en-IN');
+            setTotal(count);
             return;
           }
         }
       } catch {}
 
-      // Attempt 3: Graceful local fallback if offline / ad-blocker blocks third-party counter API
+      // 3. Guaranteed visible local fallback
       const nextLocal = Math.max(1, cachedTotal + (countedThisTab ? 0 : 1));
       sessionStorage.setItem('ada_visit_counted_v1', '1');
-      localStorage.setItem('ada_total_visits_cache_v1', String(nextLocal));
-      if (totalEl) totalEl.textContent = nextLocal.toLocaleString('en-IN');
+      setTotal(nextLocal);
     }
 
     void loadTotalVisits();
